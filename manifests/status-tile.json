@@ -1,0 +1,68 @@
+{
+  "name": "StatusTile",
+  "purpose": "One unit in the rack: a 48px tile whose border shows its health.",
+  "import": "import { StatusTile } from '@legend-ui/react';",
+  "source": "packages/react/src/StatusTile.tsx",
+  "add": "npx legend-ui add status-tile",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the unit: \"db-07\"."
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'caution' | 'critical'",
+      "required": false,
+      "default": "neutral",
+      "description": "Health. `neutral` is healthy."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "description": "Words for the health, read after the label. Defaults to \"healthy\", \"needs a look\" or \"critical\"."
+    },
+    {
+      "name": "onPress",
+      "type": "() => void",
+      "required": false,
+      "description": "Makes the tile a button."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Up to three characters shown in the tile."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "tone": [
+      "neutral",
+      "caution",
+      "critical"
+    ]
+  },
+  "whenToUse": [
+    "Many similar things whose health you scan at once: hosts, volumes, jobs.",
+    "Inside a TileGroup, which names the bay the tiles belong to."
+  ],
+  "whenNotToUse": [
+    "A single status. Use a Badge or plain text.",
+    "More than three characters inside a tile.",
+    "Green tiles for healthy. Healthy is neutral, so the rack stays calm until something is wrong."
+  ],
+  "accessibility": [
+    "Health is shown by border style as well as colour: thin solid is healthy, dashed needs a look, heavy solid is critical.",
+    "Named \"label, status\", for example \"db-07, critical\". Override the status words with `status`.",
+    "With `onPress` it is a button; without, an image."
+  ],
+  "example": "<StatusTile label=\"db-07\" tone=\"critical\" onPress={() => open('db-07')}>07</StatusTile>",
+  "mistake": "// Colour alone, set by hand, and no name for a screen reader.\n<div className=\"tile\" style={{ borderColor: 'red' }}>07</div>"
+}

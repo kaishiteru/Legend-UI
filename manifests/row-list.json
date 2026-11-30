@@ -1,0 +1,37 @@
+{
+  "name": "RowList",
+  "purpose": "A list of Rows, with a hairline between each.",
+  "import": "import { RowList } from '@legend-ui/react';",
+  "source": "packages/react/src/Row.tsx",
+  "add": "npx legend-ui add row",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name for the list, when no visible heading labels it."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Around Rows, usually inside a flush Card."
+  ],
+  "whenNotToUse": [
+    "Mixing Rows and LeadRows in one list."
+  ],
+  "accessibility": [
+    "Renders a list, so a screen reader announces how many items it has."
+  ],
+  "example": "<RowList label=\"Unowned resources\">\n  <Row name=\"vol-0a31f2\" detail=\"EBS volume\" />\n  <Row name=\"db-replica-7\" detail=\"RDS instance\" />\n</RowList>",
+  "mistake": "// Rows outside a RowList lose list semantics and their dividers.\n<div>\n  <Row name=\"vol-0a31f2\" />\n</div>"
+}

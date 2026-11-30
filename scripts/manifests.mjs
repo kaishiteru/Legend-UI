@@ -1,0 +1,136 @@
+// Generates manifests/<name>.json and llms.txt from the component source.
+// A manifest is read from the JSDoc on each `XProps` interface in packages/react/src, so it can't
+// drift from the code: `checks/generated.mjs` fails when the committed files are stale.
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import ts from 'typescript';
+import { root } from '../tokens/build.mjs';
+
+const SRC = 'packages/react/src';
+export const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+const clean = (text) => text.replace(/\s+/g, ' ').trim();
+const commentOf = (comment) => (ts.getTextOfJSDocComment(comment) ?? '').trim();
+
+function variantsOf(typeNode, aliases) {
+  let node = typeNode;
+  if (ts.isTypeReferenceNode(node) && aliases.has(node.typeName.getText())) node = aliases.get(node.typeName.getText());
+  if (!ts.isUnionTypeNode(node)) return null;
+  const values = node.types.map((t) => (ts.isLiteralTypeNode(t) && ts.isStringLiteral(t.literal) ? t.literal.text : null));
+  return values.every((v) => v !== null) ? values : null;
+}
+
+function readFile(file) {
+  const source = ts.createSourceFile(file, readFileSync(join(root, SRC, file), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const aliases = new Map();
+  source.forEachChild((node) => {
+    if (ts.isTypeAliasDeclaration(node)) aliases.set(node.name.text, node.type);
+  });
+
+  const manifests = [];
+  source.forEachChild((node) => {
+    if (!ts.isInterfaceDeclaration(node) || !node.name.text.endsWith('Props')) return;
+    const tags = ts.getJSDocTags(node);
+    const all = (name) => tags.filter((tag) => tag.tagName.text === name).map((tag) => commentOf(tag.comment));
+    const one = (name) => {
+      const found = all(name);
+      if (found.length !== 1 || !found[0]) throw new Error(`${file}: ${node.name.text} needs exactly one @${name}`);
+      return found[0];
+    };
+    const some = (name) => {
+      const found = all(name).map(clean);
+      if (found.length === 0) throw new Error(`${file}: ${node.name.text} needs at least one @${name}`);
+      return found;
+    };
+
+    const name = node.name.text.slice(0, -'Props'.length);
+    const variants = {};
+    const props = node.members.filter(ts.isPropertySignature).map((member) => {
+      const propName = member.name.getText(source).replace(/^['"]|['"]$/g, '');
+      const docs = ts.getJSDocCommentsAndTags(member).filter(ts.isJSDoc);
+      const fallback = ts.getJSDocTags(member).find((tag) => tag.tagName.text === 'default');
+      const values = member.type ? variantsOf(member.type, aliases) : null;
+      if (values) variants[propName] = values;
+      const prop = {
+        name: propName,
+        type: member.type ? clean(member.type.getText(source)) : 'unknown',
+        required: !member.questionToken,
+      };
+      if (fallback) prop.default = commentOf(fallback.comment).replace(/^"(.*)"$/, '$1');
+      const description = clean(docs.map((doc) => commentOf(doc.comment)).join(' '));
+      if (description) prop.description = description;
+      return prop;
+    });
+
+    const manifest = {
+      name,
+      purpose: clean(one('purpose')),
+      import: `import { ${name} } from '@legend-ui/react';`,
+      source: `${SRC}/${file}`,
+      add: `npx legend-ui add ${kebab(file.replace(/\.tsx$/, ''))}`,
+      props,
+      variants,
+      whenToUse: some('use'),
+      whenNotToUse: some('avoid'),
+      accessibility: some('a11y'),
+      example: one('example'),
+      mistake: one('mistake'),
+    };
+    const heritage = node.heritageClauses?.flatMap((clause) => clause.types.map((type) => clean(type.getText(source))));
+    if (heritage?.length) manifest.extends = heritage;
+    manifests.push(manifest);
+  });
+  return manifests;
+}
+
+export function buildManifests() {
+  const files = readdirSync(join(root, SRC)).filter((file) => file.endsWith('.tsx')).sort();
+  const manifests = files.flatMap(readFile).sort((a, b) => a.name.localeCompare(b.name));
+  const out = {};
+  for (const manifest of manifests) {
+    out[`manifests/${kebab(manifest.name)}.json`] = `${JSON.stringify(manifest, null, 2)}\n`;
+  }
+
+  const patterns = readdirSync(join(root, 'patterns')).filter((file) => file.endsWith('.md')).sort();
+  const patternLines = patterns.map((file) => {
+    const text = readFileSync(join(root, 'patterns', file), 'utf8');
+    const title = /^# (.+)$/m.exec(text)?.[1] ?? file;
+    const summary = clean(text.split(/\r?\n\r?\n/)[1] ?? '');
+    return `- [${title}](patterns/${file}): ${summary}`;
+  });
+
+  out['llms.txt'] = [
+    '# Legend UI',
+    '',
+    '> A UI kit for tech-focused apps: infrastructure, developer tools, data and AI products. Calm by default,',
+    '> outlined like an instrument, honest about AI, safe by design, and built so an agent can follow its rules.',
+    '',
+    'Read AGENTS.md first: twelve rules, each enforced by a check. Then read the manifest of each component you use.',
+    'Generated by scripts/manifests.mjs. Do not edit.',
+    '',
+    '## Start here',
+    '',
+    '- [AGENTS.md](AGENTS.md): The rules for agents, and the check that enforces each one',
+    '- [BRIEF.md](BRIEF.md): What Legend UI is and why each rule exists',
+    '- [Tokens](packages/core/tokens.flat.json): Every token with its CSS variable and its dark and light values',
+    '',
+    '## Components',
+    '',
+    ...manifests.map((m) => `- [${m.name}](manifests/${kebab(m.name)}.json): ${m.purpose}`),
+    '',
+    '## Patterns',
+    '',
+    ...patternLines,
+    '',
+  ].join('\n');
+  return out;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const files = buildManifests();
+  for (const stale of readdirSync(join(root, 'manifests'))) {
+    if (!files[`manifests/${stale}`]) rmSync(join(root, 'manifests', stale));
+  }
+  for (const [file, content] of Object.entries(files)) writeFileSync(join(root, file), content);
+  console.log(`wrote ${Object.keys(files).length - 1} manifests and llms.txt`);
+}

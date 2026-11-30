@@ -1,0 +1,53 @@
+{
+  "name": "Section",
+  "purpose": "A headed group of items, 12px apart, labelled by its heading.",
+  "import": "import { Section } from '@legend-ui/react';",
+  "source": "packages/react/src/Page.tsx",
+  "add": "npx legend-ui add page",
+  "props": [
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The section's name."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3",
+      "required": false,
+      "default": "2",
+      "description": "Heading level. Use 3 inside a Sheet or inside another Section."
+    },
+    {
+      "name": "ai",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks the content as AI-written and shows the AiLabel."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Each distinct part of a screen, under the PageHead.",
+    "With `ai` when the section's content was written by AI: it adds the AiLabel for you."
+  ],
+  "whenNotToUse": [
+    "A section with no heading. If it needs no name, it is part of the section above."
+  ],
+  "accessibility": [
+    "Renders a `section` labelled by its heading, so it shows up as a region.",
+    "`ai` sets `data-ai` and renders an AiLabel beside the heading."
+  ],
+  "example": "<Section heading=\"Suggested owner\" ai>\n  <Card>...</Card>\n</Section>",
+  "mistake": "// AI-written content in a plain section: nothing tells the reader it is a guess.\n<Section heading=\"Owner\">\n  <p>{aiGuess.name}</p>\n</Section>"
+}

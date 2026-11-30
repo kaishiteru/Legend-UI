@@ -1,0 +1,15 @@
+.lg-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-12);
+  min-width: 0;
+  padding: var(--lg-space-16);
+  border: var(--lg-border-width) solid var(--lg-color-border);
+  border-radius: var(--lg-radius-12);
+  background: var(--lg-color-surface);
+}
+
+.lg-card--flush {
+  gap: 0;
+  padding: 0;
+}

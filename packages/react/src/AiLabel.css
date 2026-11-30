@@ -1,0 +1,15 @@
+.lg-ai-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lg-space-4);
+  color: var(--lg-color-fg);
+  font: var(--lg-type-caption);
+  font-weight: var(--lg-font-weight-name);
+  white-space: nowrap;
+}
+
+.lg-ai-label svg {
+  width: var(--lg-size-icon);
+  height: var(--lg-size-icon);
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Avatar",
+  "purpose": "A person or team shown as initials in an outlined circle.",
+  "import": "import { Avatar } from '@legend-ui/react';",
+  "source": "packages/react/src/Avatar.tsx",
+  "add": "npx legend-ui add avatar",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The person's or team's full name. Initials are taken from it."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "required": false,
+      "default": "md",
+      "description": "`md` is 32px, `sm` is 24px."
+    },
+    {
+      "name": "standalone",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Set when no name is shown beside the avatar, so it is announced."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "whenToUse": [
+    "Beside a name in a row, so people are easy to tell from resources."
+  ],
+  "whenNotToUse": [
+    "Standing in for the name. Always show the name too.",
+    "Colour-coding people. Avatars are neutral."
+  ],
+  "accessibility": [
+    "Hidden from screen readers by default, because the name beside it says the same thing.",
+    "Set `standalone` when no name is shown next to it; it then reads as an image named after the person.",
+    "Strong text on the surface with a strong outline, so it holds 4.5:1 in dark and light."
+  ],
+  "example": "<Row leading={<Avatar name=\"Dana Okafor\" />} name=\"Dana Okafor\" detail=\"Payments\" />",
+  "mistake": "// An avatar alone: initials don't say who this is.\n<Avatar name=\"Dana Okafor\" />"
+}

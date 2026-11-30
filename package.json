@@ -1,0 +1,46 @@
+{
+  "name": "legend-ui-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "docs"
+  ],
+  "scripts": {
+    "tokens": "node tokens/build.mjs",
+    "manifests": "node scripts/manifests.mjs",
+    "generate": "npm run tokens && npm run manifests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint . && stylelint \"**/*.css\"",
+    "check:contrast": "node checks/contrast.mjs",
+    "check:manifests": "node checks/generated.mjs",
+    "check:browser": "playwright test -c checks/playwright.config.ts",
+    "check": "npm run check:contrast && npm run check:manifests && npm run typecheck && npm run lint && npm run test && npm run check:browser",
+    "docs:dev": "vite docs",
+    "docs:build": "vite build docs",
+    "build": "npm run generate && npm run build -w @legend-ui/react && npm run docs:build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "jsdom": "^29.1.1",
+    "marked": "^18.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stylelint": "^17.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

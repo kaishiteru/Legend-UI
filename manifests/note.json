@@ -1,0 +1,66 @@
+{
+  "name": "Note",
+  "purpose": "An inline warning or error with a plain-words title.",
+  "import": "import { Note } from '@legend-ui/react';",
+  "source": "packages/react/src/Note.tsx",
+  "add": "npx legend-ui add note",
+  "props": [
+    {
+      "name": "tone",
+      "type": "'caution' | 'critical'",
+      "required": false,
+      "default": "caution",
+      "description": "`caution` needs a look; `critical` has failed or will break something."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What happened, in plain words."
+    },
+    {
+      "name": "role",
+      "type": "'note' | 'alert' | 'status'",
+      "required": false,
+      "default": "note",
+      "description": "Use `alert` when the note appears because of something the person just did."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What worked, what did not, and what to do next. May include a Button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "tone": [
+      "caution",
+      "critical"
+    ],
+    "role": [
+      "note",
+      "alert",
+      "status"
+    ]
+  },
+  "whenToUse": [
+    "Something went wrong, or will, and the person should know before they go on.",
+    "Say what happened in the title, then what worked, what did not and what to do next."
+  ],
+  "whenNotToUse": [
+    "Success or general information. Calm is the default; say it in plain text.",
+    "Codes or blame in the title. \"3 owners were not notified\", not \"Error 502\".",
+    "Feedback after a reversible action. Use a Toast."
+  ],
+  "accessibility": [
+    "`role=\"note\"` by default. Pass `role=\"alert\"` when it appears in response to an action.",
+    "The tone is carried by a different icon shape as well as by colour."
+  ],
+  "example": "<Note tone=\"critical\" title=\"3 of 12 owners were not notified\" role=\"alert\">\n  Slack did not answer. The other 9 messages were sent. Try again in a minute.\n</Note>",
+  "mistake": "// A code for a title and no next step.\n<Note tone=\"critical\" title=\"Error 502\">Request failed.</Note>"
+}

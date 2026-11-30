@@ -1,0 +1,50 @@
+{
+  "name": "TabPanel",
+  "purpose": "The content that belongs to one tab.",
+  "import": "import { TabPanel } from '@legend-ui/react';",
+  "source": "packages/react/src/Tabs.tsx",
+  "add": "npx legend-ui add tabs",
+  "props": [
+    {
+      "name": "tabsId",
+      "type": "string",
+      "required": true,
+      "description": "The `id` of the Tabs this panel belongs to."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The `value` of the tab this panel belongs to."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether this panel's tab is selected."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "One per tab, with the same `tabsId` as the Tabs and the tab's `value`."
+  ],
+  "whenNotToUse": [
+    "Use without Tabs."
+  ],
+  "accessibility": [
+    "A `tabpanel` named by its tab. Hidden panels stay in the page so `aria-controls` always resolves.",
+    "Focusable, so keyboard users can move from the tab straight into the content."
+  ],
+  "example": "<TabPanel tabsId=\"resource\" value=\"history\" selected={tab === 'history'}>\n  <LeadList>...</LeadList>\n</TabPanel>",
+  "mistake": "// A different id from the Tabs: the panel is no longer linked to its tab.\n<TabPanel tabsId=\"other\" value=\"history\" selected>...</TabPanel>"
+}

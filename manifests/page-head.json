@@ -1,0 +1,45 @@
+{
+  "name": "PageHead",
+  "purpose": "The top of a screen: eyebrow, the one title, and a lede.",
+  "import": "import { PageHead } from '@legend-ui/react';",
+  "source": "packages/react/src/Page.tsx",
+  "add": "npx legend-ui add page",
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A short caption above the title: the product or area."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The screen's title. One per screen."
+    },
+    {
+      "name": "lede",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One or two sentences on what this screen is for or what state it is in."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Once per screen, first inside a Page."
+  ],
+  "whenNotToUse": [
+    "A second title on the same screen. Use Section headings below it.",
+    "Buttons in the head. Actions live with the content they act on."
+  ],
+  "accessibility": [
+    "The title is the page's only `h1`."
+  ],
+  "example": "<PageHead eyebrow=\"Terra One\" title=\"Unowned resources\" lede=\"4 resources have no owner.\" />",
+  "mistake": "// The eyebrow is doing the title's job, and the title is a sentence.\n<PageHead eyebrow=\"Unowned resources\" title=\"Here you can find resources with no owner\" />"
+}

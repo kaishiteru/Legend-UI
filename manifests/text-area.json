@@ -1,0 +1,44 @@
+{
+  "name": "TextArea",
+  "purpose": "A multi-line text input with its label inside the box.",
+  "import": "import { TextArea } from '@legend-ui/react';",
+  "source": "packages/react/src/Field.tsx",
+  "add": "npx legend-ui add field",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the field. Shown inside the box, above the text."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the box."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Free text of a sentence or more: a reason, a note, a message draft."
+  ],
+  "whenNotToUse": [
+    "A single short value. Use Field."
+  ],
+  "accessibility": [
+    "The label sits inside the box and stays visible while typing; it is the accessible name.",
+    "`error` sets `aria-invalid` and is tied to the textarea with `aria-describedby`.",
+    "The focus ring is drawn around the whole box."
+  ],
+  "example": "<TextArea label=\"Reason for the change\" hint=\"Shown in the resource's history.\" />",
+  "mistake": "// A placeholder instead of a label: it vanishes as soon as the person types.\n<textarea placeholder=\"Reason for the change\" />",
+  "extends": [
+    "TextareaHTMLAttributes<HTMLTextAreaElement>"
+  ]
+}

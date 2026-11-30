@@ -1,0 +1,84 @@
+{
+  "$description": "Legend UI design tokens. The only place raw values live. $value is the dark (default) theme; $extensions.legend.light is the light theme.",
+  "color": {
+    "$type": "color",
+    "page": { "$value": "#000000", "$description": "Page background", "$extensions": { "legend": { "light": "#f4f4f4" } } },
+    "surface": { "$value": "#000000", "$description": "Cards and sheets", "$extensions": { "legend": { "light": "#ffffff" } } },
+    "border": { "$value": "#393939", "$description": "Card and row outlines. Decorative: never the only cue for a control's boundary.", "$extensions": { "legend": { "light": "#e0e0e0" } } },
+    "border-strong": { "$value": "#8d8d8d", "$description": "Inputs, groups, anything that must read as a boundary", "$extensions": { "legend": { "light": "#8d8d8d" } } },
+    "fg-strong": { "$value": "#f4f4f4", "$description": "Titles, names, values", "$extensions": { "legend": { "light": "#161616" } } },
+    "fg": { "$value": "#e0e0e0", "$description": "Body text", "$extensions": { "legend": { "light": "#393939" } } },
+    "fg-faint": { "$value": "#a8a8a8", "$description": "Captions and metadata", "$extensions": { "legend": { "light": "#525252" } } },
+    "action": { "$value": "#a067da", "$description": "Fill of the primary button", "$extensions": { "legend": { "light": "#8f5ccf" } } },
+    "on-action": { "$value": "#000000", "$description": "Text and icons on the action fill", "$extensions": { "legend": { "light": "#ffffff" } } },
+    "action-text": { "$value": "#b48aea", "$description": "Links, selected tab, focus ring", "$extensions": { "legend": { "light": "#7b42bc" } } },
+    "critical": { "$value": "#ff6467", "$description": "Critical or failed", "$extensions": { "legend": { "light": "#c10007" } } },
+    "caution": { "$value": "#fe9a00", "$description": "Needs a look", "$extensions": { "legend": { "light": "#bb4d00" } } },
+    "success": { "$value": "#00d492", "$description": "Goal reached", "$extensions": { "legend": { "light": "#007a55" } } },
+    "chart-fill": { "$value": "#f4f4f4", "$description": "Chart marks", "$extensions": { "legend": { "light": "#161616" } } },
+    "chart-outline": { "$value": "#a8a8a8", "$description": "Chart tracks", "$extensions": { "legend": { "light": "#525252" } } },
+    "scrim": { "$value": "#161616cc", "$description": "Dims the page behind a sheet", "$extensions": { "legend": { "light": "#16161680" } } }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "The 4px scale. No other spacing values exist.",
+    "4": { "$value": "4px" },
+    "8": { "$value": "8px", "$description": "Inside a header" },
+    "12": { "$value": "12px", "$description": "Between items in a section" },
+    "16": { "$value": "16px", "$description": "Card padding and phone gutter" },
+    "24": { "$value": "24px" },
+    "32": { "$value": "32px", "$description": "Between sections" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "2": { "$value": "2px", "$description": "Tiles, charts" },
+    "6": { "$value": "6px", "$description": "Controls" },
+    "8": { "$value": "8px" },
+    "12": { "$value": "12px", "$description": "Cards" }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": { "$value": "44px", "$description": "Height of controls and the minimum touch target" },
+    "lead": { "$value": "88px", "$description": "The lead column" },
+    "tile": { "$value": "48px", "$description": "Status tile" },
+    "icon": { "$value": "16px" },
+    "check": { "$value": "20px", "$description": "Checkbox box" },
+    "avatar": { "$value": "32px" },
+    "avatar-sm": { "$value": "24px" },
+    "meter": { "$value": "16px", "$description": "Meter track height" },
+    "page": { "$value": "720px", "$description": "Widest a page column gets" },
+    "panel": { "$value": "416px", "$description": "Side panel width on desktop" },
+    "bubble": { "$value": "240px", "$description": "Widest a tooltip gets" }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": { "$value": "1px" },
+    "width-strong": { "$value": "2px", "$description": "Focus ring, selected state, meter inset" },
+    "width-heavy": { "$value": "4px", "$description": "Critical status tile" }
+  },
+  "font": {
+    "family": { "$type": "fontFamily", "$value": ["Manrope", "system-ui", "sans-serif"] },
+    "mono": { "$type": "fontFamily", "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"], "$description": "Only inside code" }
+  },
+  "type": {
+    "$type": "typography",
+    "title": { "$value": { "fontFamily": "{font.family}", "fontSize": "24px", "lineHeight": "32px", "fontWeight": 700 }, "$description": "One per screen" },
+    "heading": { "$value": { "fontFamily": "{font.family}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 600 }, "$description": "Section headings" },
+    "name": { "$value": { "fontFamily": "{font.family}", "fontSize": "15px", "lineHeight": "22px", "fontWeight": 600 }, "$description": "The first thing to read in a row" },
+    "body": { "$value": { "fontFamily": "{font.family}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400 }, "$description": "Everything you read" },
+    "caption": { "$value": { "fontFamily": "{font.family}", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 400 }, "$description": "Sources, times, eyebrows" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "float": {
+      "$value": { "color": "#00000099", "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "0px" },
+      "$description": "Only for things that float above the page: sheets, toasts, tooltips",
+      "$extensions": { "legend": { "light": { "color": "#16161633", "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "0px" } } }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": "160ms" },
+    "toast": { "$value": "10000ms", "$description": "How long a toast with another way back stays" }
+  }
+}

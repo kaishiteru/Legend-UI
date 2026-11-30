@@ -1,0 +1,71 @@
+{
+  "name": "Row",
+  "purpose": "One item in a list: a name first, then detail, then metadata.",
+  "import": "import { Row } from '@legend-ui/react';",
+  "source": "packages/react/src/Row.tsx",
+  "add": "npx legend-ui add row",
+  "props": [
+    {
+      "name": "name",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The first thing to read."
+    },
+    {
+      "name": "detail",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Body text under the name."
+    },
+    {
+      "name": "meta",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Caption under the detail: a source, time or cost."
+    },
+    {
+      "name": "leading",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A control or Avatar before the text, such as a Checkbox."
+    },
+    {
+      "name": "trailing",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A Badge or small action after the text."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Makes the row a link."
+    },
+    {
+      "name": "onPress",
+      "type": "() => void",
+      "required": false,
+      "description": "Makes the row a button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Things you scan and pick from: resources, people, alerts.",
+    "With `href` or `onPress` when the whole row opens something."
+  ],
+  "whenNotToUse": [
+    "A label paired with text. That is a LeadRow.",
+    "A Badge in every row. Add one only to the rows that need action."
+  ],
+  "accessibility": [
+    "With `href` or `onPress`, the name is the link or button and its target covers the whole row.",
+    "Controls in `leading` and `trailing` stay separately focusable."
+  ],
+  "example": "<Row\n  name=\"vol-0a31f2\"\n  detail=\"EBS volume in eu-west-1\"\n  meta=\"$412 a month\"\n  trailing={<Badge tone=\"critical\">Public</Badge>}\n  onPress={() => open('vol-0a31f2')}\n/>",
+  "mistake": "// The name is not the first thing to read, and the chip is decoration.\n<Row name=\"EBS volume\" detail=\"vol-0a31f2\" trailing={<Badge>eu-west-1</Badge>} />"
+}

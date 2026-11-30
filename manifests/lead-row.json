@@ -1,0 +1,39 @@
+{
+  "name": "LeadRow",
+  "purpose": "A short label in the lead column, then text. Text starts 120px from the card edge in every such list.",
+  "import": "import { LeadRow } from '@legend-ui/react';",
+  "source": "packages/react/src/Row.tsx",
+  "add": "npx legend-ui add row",
+  "props": [
+    {
+      "name": "lead",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The short label: a source, a field name, a time."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The text that goes with it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Evidence with its source, properties of a thing, a record of who did what."
+  ],
+  "whenNotToUse": [
+    "Labels longer than two short words. They wrap in an 88px column.",
+    "Use outside a LeadList."
+  ],
+  "accessibility": [
+    "The label is a `dt` and the text a `dd`, so they are announced as a pair."
+  ],
+  "example": "<LeadRow lead=\"Git blame\">Terraform module last edited by Dana Okafor</LeadRow>",
+  "mistake": "// The label is a sentence; it belongs in the text.\n<LeadRow lead=\"Who created this resource\">d.okafor</LeadRow>"
+}

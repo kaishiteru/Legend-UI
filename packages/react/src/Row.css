@@ -1,0 +1,101 @@
+.lg-row-list,
+.lg-lead-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-16);
+  min-height: var(--lg-size-control);
+  padding: var(--lg-space-12) var(--lg-space-16);
+}
+
+.lg-row + .lg-row,
+.lg-lead-row + .lg-lead-row {
+  border-top: var(--lg-border-width) solid var(--lg-color-border);
+}
+
+.lg-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lg-row__name {
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-name);
+}
+
+.lg-row__detail {
+  color: var(--lg-color-fg);
+  font: var(--lg-type-body);
+}
+
+.lg-row__meta {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+}
+
+.lg-row__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lg-color-action-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lg-row__link:hover {
+  text-decoration: underline;
+}
+
+/* The whole row is the target. */
+.lg-row__link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+/* Controls beside the text stay above the stretched target. */
+.lg-row__side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-8);
+}
+
+/* The lead column: 16px padding + 88px lead + 16px gap, so text starts at 120px. */
+.lg-lead-row {
+  display: grid;
+  grid-template-columns: var(--lg-size-lead) minmax(0, 1fr);
+  column-gap: var(--lg-space-16);
+  padding: var(--lg-space-12) var(--lg-space-16);
+}
+
+.lg-lead-row__lead {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+  line-height: var(--lg-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.lg-lead-row__text {
+  color: var(--lg-color-fg);
+  font: var(--lg-type-body);
+  overflow-wrap: anywhere;
+}
+
+/* A RowList and a LeadList stacked in one card keep the hairline between them. */
+.lg-row-list + .lg-lead-list,
+.lg-lead-list + .lg-row-list {
+  border-top: var(--lg-border-width) solid var(--lg-color-border);
+}

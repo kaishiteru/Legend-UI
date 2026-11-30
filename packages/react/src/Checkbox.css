@@ -1,0 +1,57 @@
+.lg-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lg-space-8);
+  min-width: var(--lg-size-control);
+  min-height: var(--lg-size-control);
+  color: var(--lg-color-fg);
+  font: var(--lg-type-body);
+  cursor: pointer;
+}
+
+.lg-checkbox__box {
+  position: relative;
+  display: flex;
+  flex: none;
+  width: var(--lg-size-check);
+  height: var(--lg-size-check);
+}
+
+.lg-checkbox__input {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-2);
+  background: var(--lg-color-surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.lg-checkbox__input:checked,
+.lg-checkbox__input:indeterminate {
+  border-color: var(--lg-color-action);
+  background: var(--lg-color-action);
+}
+
+.lg-checkbox__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lg-checkbox__mark {
+  position: absolute;
+  inset: var(--lg-border-width-strong);
+  display: none;
+  width: var(--lg-size-icon);
+  height: var(--lg-size-icon);
+  color: var(--lg-color-on-action);
+  pointer-events: none;
+}
+
+.lg-checkbox__input:checked:not(:indeterminate) ~ .lg-checkbox__mark--check,
+.lg-checkbox__input:indeterminate ~ .lg-checkbox__mark--dash {
+  display: block;
+}

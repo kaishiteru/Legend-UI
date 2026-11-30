@@ -1,0 +1,50 @@
+{
+  "name": "Badge",
+  "purpose": "A short status chip that says something needs doing.",
+  "import": "import { Badge } from '@legend-ui/react';",
+  "source": "packages/react/src/Badge.tsx",
+  "add": "npx legend-ui add badge",
+  "props": [
+    {
+      "name": "tone",
+      "type": "'critical' | 'caution' | 'success' | 'neutral'",
+      "required": false,
+      "default": "neutral",
+      "description": "What the chip means. Red is critical or failed, amber is caution, green is a goal reached."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "One or two words."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "tone": [
+      "critical",
+      "caution",
+      "success",
+      "neutral"
+    ]
+  },
+  "whenToUse": [
+    "A row or card that needs the person to act: critical, needs a look, or waiting on them.",
+    "A goal that has just been reached (`success`)."
+  ],
+  "whenNotToUse": [
+    "Decoration, categories or counts. If nothing needs doing, write plain text.",
+    "Every row in a list. A list where everything has a chip is a list where nothing stands out.",
+    "Any hue outside the four tones."
+  ],
+  "accessibility": [
+    "The text carries the meaning; colour only repeats it.",
+    "Not interactive. Put the action in a Button or a Row."
+  ],
+  "example": "<Badge tone=\"critical\">Public</Badge>",
+  "mistake": "// Decorative chips on things that need no action.\n<Badge tone=\"neutral\">EBS volume</Badge>\n<Badge tone=\"success\">Active</Badge>"
+}

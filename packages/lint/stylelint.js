@@ -1,0 +1,44 @@
+// Stylelint rules for Legend UI. Use: { plugins: ['eslint-plugin-legend/stylelint'], rules: recommended }.
+import stylelint from 'stylelint';
+import { FONT_SIZE_VAR, MESSAGES, TYPE_VAR, findRawColor, isSpaceValue, splitValue } from './shared.js';
+
+const { createPlugin, utils } = stylelint;
+
+const COLOR_PROPS = /^(color|background|border|outline|fill|stroke|box-shadow|text-shadow|caret-color|accent-color|text-decoration|column-rule)/;
+const SPACE_PROPS = /^(margin|padding)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(row-|column-)?gap$/;
+
+function makeRule(name, message, check) {
+  const ruleName = `legend/${name}`;
+  const messages = utils.ruleMessages(ruleName, { rejected: message });
+  const rule = (enabled) => (root, result) => {
+    if (!utils.validateOptions(result, ruleName, { actual: enabled, possible: [true] })) return;
+    root.walkDecls((decl) => {
+      const found = check(decl);
+      if (found) utils.report({ ruleName, result, node: decl, message: messages.rejected(found) });
+    });
+  };
+  rule.ruleName = ruleName;
+  rule.messages = messages;
+  return createPlugin(ruleName, rule);
+}
+
+const plugins = [
+  makeRule('no-raw-color', MESSAGES.color, (decl) => findRawColor(decl.value, { named: COLOR_PROPS.test(decl.prop) })),
+  makeRule('spacing-scale', MESSAGES.space, (decl) =>
+    SPACE_PROPS.test(decl.prop) ? splitValue(decl.value).find((part) => !isSpaceValue(part)) : null,
+  ),
+  makeRule('font-size-roles', MESSAGES.fontSize, (decl) => {
+    const value = decl.value.trim();
+    if (decl.prop === 'font-size') return value === 'inherit' || FONT_SIZE_VAR.test(value) ? null : value;
+    if (decl.prop === 'font') return value === 'inherit' || TYPE_VAR.test(value) ? null : value;
+    return null;
+  }),
+];
+
+export const recommended = {
+  'legend/no-raw-color': true,
+  'legend/spacing-scale': true,
+  'legend/font-size-roles': true,
+};
+
+export default plugins;

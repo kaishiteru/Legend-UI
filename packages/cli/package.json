@@ -1,0 +1,12 @@
+{
+  "name": "legend-ui",
+  "version": "0.1.0",
+  "description": "Copy Legend UI components into your app: npx legend-ui add button",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "legend-ui": "./bin/legend-ui.mjs" },
+  "files": ["bin", "registry"],
+  "scripts": {
+    "prepack": "node bin/legend-ui.mjs pack-registry"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Segments",
+  "purpose": "Switches between two to four views of the same content.",
+  "import": "import { Segments } from '@legend-ui/react';",
+  "source": "packages/react/src/Segments.tsx",
+  "add": "npx legend-ui add segments",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name for the group."
+    },
+    {
+      "name": "options",
+      "type": "ReadonlyArray<{ value: T; label: string }>",
+      "required": true,
+      "description": "Two to four options."
+    },
+    {
+      "name": "value",
+      "type": "T",
+      "required": true,
+      "description": "The selected option's value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: T) => void",
+      "required": true,
+      "description": "Called with the newly selected value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A filter or mode with a few short, fixed options: All, Mine, Unowned."
+  ],
+  "whenNotToUse": [
+    "More than four options, or long labels. Use Tabs.",
+    "Switching whole sections of a page. Use Tabs.",
+    "Turning something on or off. Use a Checkbox."
+  ],
+  "accessibility": [
+    "A radio group: Tab reaches it once, arrow keys move the selection.",
+    "The selected option is shown by colour and by an outline, never colour alone."
+  ],
+  "example": "<Segments\n  label=\"Show\"\n  options={[{ value: 'all', label: 'All' }, { value: 'mine', label: 'Mine' }]}\n  value={scope}\n  onChange={setScope}\n/>",
+  "mistake": "// Used as a toggle for a setting.\n<Segments label=\"Alerts\" options={[{ value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]} value=\"on\" onChange={set} />"
+}

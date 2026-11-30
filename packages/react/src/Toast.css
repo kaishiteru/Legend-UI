@@ -1,0 +1,49 @@
+/* Fixed to the bottom edge. A modal Sheet lives in the top layer, so a toast is always under it. */
+.lg-toast-region {
+  position: fixed;
+  right: var(--lg-space-16);
+  bottom: var(--lg-space-16);
+  left: var(--lg-space-16);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lg-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lg-space-8);
+  width: 100%;
+  max-width: var(--lg-size-panel);
+  padding: var(--lg-space-4) var(--lg-space-4) var(--lg-space-4) var(--lg-space-16);
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-8);
+  background: var(--lg-color-surface);
+  box-shadow: var(--lg-shadow-float);
+  pointer-events: auto;
+}
+
+.lg-toast__message {
+  min-width: 0;
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-body);
+  overflow-wrap: anywhere;
+}
+
+.lg-toast__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.lg-toast__dismiss {
+  padding: 0;
+  color: var(--lg-color-fg);
+}
+
+.lg-toast__dismiss svg {
+  width: var(--lg-size-icon);
+  height: var(--lg-size-icon);
+}

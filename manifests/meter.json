@@ -1,0 +1,61 @@
+{
+  "name": "Meter",
+  "purpose": "Shows a value within a known range, with the number written beside it.",
+  "import": "import { Meter } from '@legend-ui/react';",
+  "source": "packages/react/src/Meter.tsx",
+  "add": "npx legend-ui add meter",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names what is measured."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "The current value."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "The low end of the range."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "100",
+      "description": "The high end of the range."
+    },
+    {
+      "name": "valueText",
+      "type": "string",
+      "required": false,
+      "description": "The value as written beside the bar and read aloud. Defaults to the number."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Progress toward a goal or a share of a whole: \"38 of 42 resources have an owner\"."
+  ],
+  "whenNotToUse": [
+    "A task that is running. That is progress, not a measurement.",
+    "Colouring the fill by status. Charts stay neutral; say the status in words or with a Badge.",
+    "Hiding the number. The bar is the picture, the number is the fact."
+  ],
+  "accessibility": [
+    "`role=\"meter\"` with min, max and current value, named by its label.",
+    "`valueText` is what a screen reader says, so write it as a person would: \"38 of 42\"."
+  ],
+  "example": "<Meter label=\"Resources with an owner\" value={38} max={42} valueText=\"38 of 42\" />",
+  "mistake": "// No written value and a status colour on the fill.\n<Meter label=\"Coverage\" value={90} className=\"green-fill\" valueText=\"\" />"
+}

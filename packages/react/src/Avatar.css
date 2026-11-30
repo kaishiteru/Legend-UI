@@ -1,0 +1,19 @@
+.lg-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lg-size-avatar);
+  height: var(--lg-size-avatar);
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: 50%;
+  background: var(--lg-color-surface);
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-caption);
+  font-weight: var(--lg-font-weight-name);
+}
+
+.lg-avatar--sm {
+  width: var(--lg-size-avatar-sm);
+  height: var(--lg-size-avatar-sm);
+}

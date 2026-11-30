@@ -1,0 +1,38 @@
+{
+  "name": "TileGroup",
+  "purpose": "A labelled bay of StatusTiles.",
+  "import": "import { TileGroup } from '@legend-ui/react';",
+  "source": "packages/react/src/StatusTile.tsx",
+  "add": "npx legend-ui add status-tile",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Names the bay."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "StatusTiles."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Grouping tiles by something real: a region, a cluster, a team."
+  ],
+  "whenNotToUse": [
+    "Grouping by health. The border already shows it, and position should stay stable."
+  ],
+  "accessibility": [
+    "A group named by its visible label."
+  ],
+  "example": "<TileGroup label=\"eu-west-1\">\n  <StatusTile label=\"db-01\">01</StatusTile>\n  <StatusTile label=\"db-02\" tone=\"caution\">02</StatusTile>\n</TileGroup>",
+  "mistake": "// Tiles re-sorted by health on every refresh: nothing stays where the eye left it.\n<TileGroup label=\"Critical first\">{tiles.sort(byHealth)}</TileGroup>"
+}

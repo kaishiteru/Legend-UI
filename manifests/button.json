@@ -1,0 +1,44 @@
+{
+  "name": "Button",
+  "purpose": "Starts an action. Purple marks the one thing the view most wants you to press.",
+  "import": "import { Button } from '@legend-ui/react';",
+  "source": "packages/react/src/Button.tsx",
+  "add": "npx legend-ui add button",
+  "props": [
+    {
+      "name": "kind",
+      "type": "'primary' | 'secondary' | 'quiet' | 'destructive'",
+      "required": false,
+      "default": "secondary",
+      "description": "Visual weight and meaning."
+    }
+  ],
+  "variants": {
+    "kind": [
+      "primary",
+      "secondary",
+      "quiet",
+      "destructive"
+    ]
+  },
+  "whenToUse": [
+    "The main action of a view (`primary`, once per view).",
+    "Any other action (`secondary`), or a low-weight one such as Cancel or Clear (`quiet`).",
+    "An action that removes or breaks something (`destructive`), always with a ConfirmSheet or an Undo."
+  ],
+  "whenNotToUse": [
+    "Navigation between pages. Use a link.",
+    "A second `primary` in the same view. Pick the one that matters.",
+    "A `destructive` button that acts at once with no ConfirmSheet and no Undo."
+  ],
+  "accessibility": [
+    "Renders a native button, 44px tall, with a visible focus ring.",
+    "An icon-only button needs an `aria-label`.",
+    "Defaults to `type=\"button\"` so it never submits a form by accident."
+  ],
+  "example": "<Button kind=\"primary\" onClick={confirmOwner}>Confirm owner</Button>",
+  "mistake": "// Two primaries compete, and the destructive one has no safety net.\n<Button kind=\"primary\">Save</Button>\n<Button kind=\"primary\">Notify</Button>\n<Button kind=\"destructive\" onClick={deleteNow}>Delete</Button>",
+  "extends": [
+    "ButtonHTMLAttributes<HTMLButtonElement>"
+  ]
+}

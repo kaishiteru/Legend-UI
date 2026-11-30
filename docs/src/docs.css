@@ -1,0 +1,101 @@
+/* Styles for the docs site only. Same rules as the kit: tokens, the 4px scale, five type roles. */
+
+.docs-top,
+.docs-stack,
+.docs-harness {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-16);
+}
+
+.docs-harness {
+  padding: var(--lg-space-16);
+}
+
+.docs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lg-space-8);
+}
+
+/* Leaves room under the trigger for a tooltip that opens downward. */
+.docs-row--tall {
+  align-items: flex-start;
+  min-height: calc(var(--lg-size-tile) * 3);
+}
+
+.docs-panel {
+  gap: var(--lg-space-32);
+}
+
+.docs-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.docs-code {
+  padding: var(--lg-space-12);
+  border: var(--lg-border-width) solid var(--lg-color-border);
+  border-radius: var(--lg-radius-8);
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-caption);
+  font-family: var(--lg-font-mono);
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+}
+
+.docs-swatch {
+  display: block;
+  width: var(--lg-size-tile);
+  height: var(--lg-size-avatar);
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-2);
+}
+
+.docs-prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-12);
+  overflow-wrap: anywhere;
+}
+
+.docs-prose h2 {
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-name);
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  padding-left: var(--lg-space-24);
+}
+
+.docs-prose strong {
+  color: var(--lg-color-fg-strong);
+}
+
+.docs-prose table {
+  border-collapse: collapse;
+  font: var(--lg-type-body);
+  overflow-wrap: normal;
+}
+
+.docs-prose th,
+.docs-prose td {
+  min-width: var(--lg-size-lead);
+  padding: var(--lg-space-8) var(--lg-space-12) var(--lg-space-8) 0;
+  border-bottom: var(--lg-border-width) solid var(--lg-color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.docs-prose th {
+  color: var(--lg-color-fg-strong);
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Page",
+  "purpose": "The page column: a 16px gutter, one left edge, and sections 32px apart.",
+  "import": "import { Page } from '@legend-ui/react';",
+  "source": "packages/react/src/Page.tsx",
+  "add": "npx legend-ui add page",
+  "props": [
+    {
+      "name": "as",
+      "type": "'main' | 'div'",
+      "required": false,
+      "default": "main",
+      "description": "The element to render."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "as": [
+      "main",
+      "div"
+    ]
+  },
+  "whenToUse": [
+    "Once per screen, around a PageHead and its Sections."
+  ],
+  "whenNotToUse": [
+    "Extra wrappers with their own padding. They break the single left edge."
+  ],
+  "accessibility": [
+    "Renders the `main` landmark. Pass `as=\"div\"` when the app already has one."
+  ],
+  "example": "<Page>\n  <PageHead eyebrow=\"Terra One\" title=\"Unowned resources\" />\n  <Section heading=\"Needs an owner\">...</Section>\n</Page>",
+  "mistake": "// A margin on a child doubles the 32px gap the Page already sets.\n<Page>\n  <Section heading=\"Needs an owner\" className=\"mt-8\">...</Section>\n</Page>"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Tooltip",
+  "purpose": "A short explanation that opens beside a control on tap, hover and focus.",
+  "import": "import { Tooltip } from '@legend-ui/react';",
+  "source": "packages/react/src/Tooltip.tsx",
+  "add": "npx legend-ui add tooltip",
+  "props": [
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The explanation. Plain text, a sentence at most."
+    },
+    {
+      "name": "children",
+      "type": "ReactElement<{ 'aria-describedby'?: string }>",
+      "required": true,
+      "description": "One focusable element: a Button or a link."
+    },
+    {
+      "name": "placement",
+      "type": "'top' | 'bottom'",
+      "required": false,
+      "default": "top",
+      "description": "Which side of the trigger it opens on."
+    },
+    {
+      "name": "align",
+      "type": "'start' | 'end'",
+      "required": false,
+      "default": "start",
+      "description": "Which edge of the trigger it lines up with. Use `end` near the right edge of the screen."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "placement": [
+      "top",
+      "bottom"
+    ],
+    "align": [
+      "start",
+      "end"
+    ]
+  },
+  "whenToUse": [
+    "Explaining a term or a value in a sentence: what \"Medium confidence\" means.",
+    "Naming an icon-only button."
+  ],
+  "whenNotToUse": [
+    "Anything the person needs in order to act. Put that in the page.",
+    "Links, buttons or long text inside it.",
+    "A trigger that is not focusable. Wrap a Button or a link."
+  ],
+  "accessibility": [
+    "The trigger is described by the tooltip text, whether or not the tooltip is open.",
+    "Opens on hover, focus and tap. Closes on Escape, on blur and on a tap outside.",
+    "Stays open while the pointer is over the tooltip itself."
+  ],
+  "example": "<Tooltip content=\"Two of three clues point to the same person.\">\n  <Button kind=\"quiet\">Medium confidence</Button>\n</Tooltip>",
+  "mistake": "// A plain span can't be focused or tapped, so keyboard and touch users never see the tooltip.\n<Tooltip content=\"Two of three clues agree.\"><span>Medium</span></Tooltip>"
+}

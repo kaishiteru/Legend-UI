@@ -1,0 +1,54 @@
+{
+  "name": "Card",
+  "purpose": "An outlined surface that groups related content.",
+  "import": "import { Card } from '@legend-ui/react';",
+  "source": "packages/react/src/Card.tsx",
+  "add": "npx legend-ui add card",
+  "props": [
+    {
+      "name": "as",
+      "type": "'div' | 'section' | 'article' | 'li'",
+      "required": false,
+      "default": "div",
+      "description": "The element to render."
+    },
+    {
+      "name": "flush",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Removes the 16px padding, for content that pads itself."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "as": [
+      "div",
+      "section",
+      "article",
+      "li"
+    ]
+  },
+  "whenToUse": [
+    "One subject: a resource, a suggestion, a list of rows.",
+    "With `flush` when it holds a RowList or LeadList, which bring their own padding."
+  ],
+  "whenNotToUse": [
+    "Nesting a Card in a Card. Use a Section inside, or two Cards side by side.",
+    "A shadow. Cards sit on the page; only sheets, toasts and tooltips float."
+  ],
+  "accessibility": [
+    "Has no role of its own. Pass `as=\"section\"` or `as=\"article\"` when it needs one."
+  ],
+  "example": "<Card flush>\n  <RowList label=\"Unowned resources\">\n    <Row name=\"vol-0a31f2\" detail=\"EBS volume\" />\n  </RowList>\n</Card>",
+  "mistake": "// Padding doubled: the card pads, then the rows pad again.\n<Card>\n  <RowList label=\"Resources\">...</RowList>\n</Card>"
+}

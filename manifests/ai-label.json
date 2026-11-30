@@ -1,0 +1,29 @@
+{
+  "name": "AiLabel",
+  "purpose": "Marks content as written by AI: a spark icon and the letters \"AI\".",
+  "import": "import { AiLabel } from '@legend-ui/react';",
+  "source": "packages/react/src/AiLabel.tsx",
+  "add": "npx legend-ui add ai-label",
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Beside the heading of any AI-written suggestion, summary, explanation or draft.",
+    "Together with the sources and the confidence of what it labels."
+  ],
+  "whenNotToUse": [
+    "Content a person wrote or a rule computed.",
+    "As a button or a brand mark. It is a label, nothing more."
+  ],
+  "accessibility": [
+    "Reads as \"AI generated\" to a screen reader.",
+    "Neutral colour: purple is kept for things you can press."
+  ],
+  "example": "<h2>Suggested owner <AiLabel /></h2>",
+  "mistake": "// AI text with no label, so it reads as fact.\n<h2>Owner</h2>\n<p>{aiGuess.name}</p>"
+}

@@ -1,0 +1,223 @@
+# Legend UI: project brief
+
+Put this file at the root of the new repo as `BRIEF.md`. It is written for two readers: a person joining the project,
+and an AI agent asked to build it. Everything an agent needs to start is here.
+
+## What Legend UI is
+
+A UI kit, and later a design system, for tech-focused apps: infrastructure, developer tools, data and AI products.
+It began as the interface of Terra One, a concept prototype for finding owners of unmanaged cloud resources.
+
+**Who it is for:** designers and engineers building tools for technical people who scan under pressure and value
+tidiness. And the AI agents those teams now build with.
+
+**What makes it different:**
+
+1. **Calm by default.** Colour and chips appear only when something needs doing.
+2. **Instrument, not consumer app.** Outlines, square-ish corners, tabular numbers, one hidden grid.
+3. **Honest about AI.** AI content is labelled, shows its sources and confidence, and never takes the decision.
+4. **Safe actions.** Confirm what can't be taken back. Offer Undo for what can.
+5. **Agent friendly.** The rules are machine-readable and enforced by checks, so an agent can't quietly break them.
+
+## Hard constraints
+
+- **Standalone.** No dependency on Versa UI, Helios or any other component library. Do not copy their source code.
+  Terra One was built on Versa UI; Legend UI re-implements the look from its own tokens.
+- **Runtime dependencies:** React 18+ only. Icons are a peer dependency (Phosphor), never bundled.
+- **WCAG 2.2 AA** in dark and light. Text 4.5:1, non-text 3:1, visible focus, 44px touch targets.
+- **Mobile first.** Every component works at 320px wide before it is styled for desktop.
+- **Dark is the default theme.** Light is a full second theme, not an inversion.
+- **Licence:** MIT. Font: Manrope (SIL Open Font Licence), loaded by the app, not bundled.
+
+## Tokens
+
+One source of truth: `tokens/legend.tokens.json` in the W3C Design Tokens format. It builds to CSS variables
+(`--lg-*`), a TypeScript object and a flat JSON file for agents.
+
+These starting values were measured from Terra One. Check contrast again before release.
+
+### Colour
+
+| Token | Dark | Light | Used for |
+|---|---|---|---|
+| `page` | `#000000` | `#f4f4f4` | Page background |
+| `surface` | `#000000` | `#ffffff` | Cards and sheets |
+| `border` | `#393939` | `#e0e0e0` | Card and row outlines |
+| `border-strong` | `#8d8d8d` | `#8d8d8d` | Inputs, groups, anything that must read as a boundary |
+| `fg-strong` | `#f4f4f4` | `#161616` | Titles, names, values |
+| `fg` | `#e0e0e0` | `#393939` | Body text |
+| `fg-faint` | `#a8a8a8` | `#525252` | Captions and metadata |
+| `action` | `#a067da` | `#8f5ccf` | Fill of the primary button |
+| `action-text` | `#b48aea` | `#7b42bc` | Links, selected tab, focus ring |
+| `critical` | `#ff6467` | `#c10007` | Critical or failed |
+| `caution` | `#fe9a00` | `#bb4d00` | Needs a look |
+| `success` | `#00d492` | `#007a55` | Goal reached |
+| `chart-fill` | `#f4f4f4` | `#161616` | Chart marks |
+| `chart-outline` | `#a8a8a8` | `#525252` | Chart tracks |
+
+**The colour rule.** Red means critical or failed. Amber means caution. Green means a goal was reached. Purple marks
+things you can press. Everything else is neutral. No other hues, and no colour used for decoration.
+
+### Space
+
+Base unit 4px. Only these steps exist: `4, 8, 12, 16, 24, 32`.
+
+- 32px between sections, 12px between items in a section, 8px inside a header, 16px card padding and phone gutter.
+- Gaps belong to the parent (`gap`), never to a child's margin.
+
+### Type
+
+One family (Manrope). Monospace only inside code.
+
+| Role | Size / line | Weight | Used for |
+|---|---|---|---|
+| Title | 24 / 32 | 700 | One per screen |
+| Heading | 16 / 24 | 600 | Section headings |
+| Name | 15 / 22 | 600 | The first thing to read in a row |
+| Body | 14 / 20 | 400 | Everything you read |
+| Caption | 12 / 16 | 400 | Sources, times, eyebrows |
+
+Numbers that line up use tabular figures.
+
+### Shape
+
+Radius: `2px` (tiles, charts), `6px` (controls), `8px`, `12px` (cards). Borders are 1px. Shadows only on things that
+float above the page (sheets, toasts, tooltips).
+
+### Layout
+
+- **One left edge.** Titles, links, chips and controls on a screen share the same left edge.
+- **The lead column.** A row that pairs a short label with text is a two-column grid: 16px padding, an 88px lead
+  column, a 16px gap, then text. So text in every such list starts 120px from the card edge.
+
+## Components, first release
+
+Build in this order. Each one ships with its accessibility behaviour, a manifest and tests.
+
+| Component | Notes |
+|---|---|
+| `Button` | Primary, secondary, quiet, destructive. 44px tall. One primary per view. |
+| `Badge` | Tones: critical, caution, success, neutral. Auto width. Use only when something needs doing. |
+| `AiLabel` | The spark icon and "AI". Sits beside any AI-written heading or draft. |
+| `Card`, `Section`, `PageHead` | The page skeleton: eyebrow, title, lede, then sections 32px apart. |
+| `Row` and `LeadRow` | List rows, including the 88px lead column. |
+| `Segments`, `Tabs` | Switching views. Selected state uses `action-text`, never blue. |
+| `Sheet` | Bottom sheet on phones, side panel on desktop. Traps focus, closes on Escape. |
+| `Toast` with Undo | Stays until dismissed when it is the only way back; otherwise 10 seconds. Never covers a sheet. |
+| `ConfirmSheet` | Title is a question about the action. Button repeats the action. Cancel always present. |
+| `Field`, `TextArea` | Single line uses a placeholder. Multi-line has the label inside the box. |
+| `Checkbox`, `SelectionBar` | Bulk select, with secondary actions under an "Other actions" header. |
+| `Meter` | Outlined track, 2px inset, solid fill, value written beside it. `role="meter"`. |
+| `Tooltip` | Opens on tap, hover and focus. |
+| `Avatar` | Initials in a circle, with enough contrast in dark mode. |
+| `Note` | Inline warning or error with a plain-words title. |
+| `StatusTile`, `TileGroup` | The rack: 48px tiles whose border style shows health, grouped in labelled bays. |
+
+## Patterns
+
+Written recipes with working examples, in `patterns/`:
+
+- **AI suggestion with evidence:** the suggestion, a confidence level with an explanation, and clues with sources.
+- **Ownership hand-off:** ask, answer in one tap, record both sides.
+- **Severity review:** rules rank, AI explains, a person can overrule with a reason.
+- **Confirm or undo:** the decision table for which one an action gets.
+- **Partial failure:** say what worked, what did not, and what to do next.
+- **Empty and done states:** green appears only when the goal is reached.
+
+## Making it agent friendly
+
+1. **`AGENTS.md` at the root.** Twelve or fewer imperative rules, each with the check that enforces it.
+2. **`llms.txt` at the root.** A short index that links to every manifest and pattern.
+3. **A manifest per component,** generated from the source into `manifests/<name>.json`:
+   name, purpose, props with types and defaults, variants, when to use, when not to use, accessibility notes, one
+   correct example and one common mistake. Generated in CI, so it can't drift from the code.
+4. **Rules as lint.** An ESLint and Stylelint plugin, `eslint-plugin-legend`:
+   - no raw hex, rgb or named colours outside the token file
+   - spacing values must be on the 4px scale
+   - font sizes must be one of the five roles
+   - no `Badge` with a decorative tone
+   - a destructive `Button` must sit inside a `ConfirmSheet` or be paired with an Undo
+   - every AI-generated region needs an `AiLabel`
+
+   Each failure message says what to do instead.
+5. **Copy-in install.** `npx legend-ui add button` copies the component source into the app, as well as the normal
+   package install. Agents work better with code they can read and change.
+6. **Stable names.** Props use the same words everywhere (`tone`, `size`, `kind`). No synonyms.
+7. **Later:** an MCP server that answers "which component for X?" and returns the manifest.
+
+### Starter `AGENTS.md`
+
+```md
+# Rules for agents working with Legend UI
+
+1. Use tokens. Never write a raw colour, spacing or font-size value.
+2. Use only red, amber, green and purple, with the meanings in BRIEF.md. Everything else is neutral.
+3. Add a Badge only when the person must act on it.
+4. Keep one left edge per screen. Use LeadRow for label-and-text lists.
+5. One primary Button per view.
+6. Irreversible action: ConfirmSheet. Reversible action: Toast with Undo.
+7. Label AI-written content with AiLabel, and show its sources.
+8. AI never decides. A person confirms owners, severity and approvals.
+9. Build for 320px wide first. Touch targets are at least 44px.
+10. Every interactive element has a visible focus state and an accessible name.
+11. Charts: outlined track, no background fill, value written as a number.
+12. Run `npm run check` before finishing. Do not disable a check to make it pass.
+```
+
+## Repo layout
+
+```
+legend-ui/
+  BRIEF.md  AGENTS.md  llms.txt  README.md  LICENSE
+  tokens/        legend.tokens.json, build script
+  packages/
+    core/        CSS variables and base styles
+    react/       components
+    lint/        eslint-plugin-legend, stylelint rules
+    cli/         npx legend-ui add
+  patterns/      recipes with examples
+  manifests/     generated, one JSON per component
+  docs/          the docs site, built from manifests and patterns
+  checks/        spacing, accessibility, focus, contrast
+```
+
+Tooling: TypeScript, Vite, Vitest, Playwright with axe-core, plain CSS with variables (no CSS-in-JS, no Tailwind
+requirement). npm workspaces.
+
+## Checks
+
+`npm run check` runs all of these, and CI blocks a merge if any fail:
+
+- **Contrast:** every text and non-text token pair, both themes.
+- **Accessibility:** axe-core on every component example, both themes.
+- **Spacing:** nothing off the 4px scale; no doubled gaps; left edges line up.
+- **Focus:** every control is reachable by keyboard and shows a focus ring.
+- **Manifests:** regenerated and identical to what is committed.
+- **Lint:** the Legend rules pass on the repo's own code.
+
+## Build order
+
+1. **Foundation:** tokens, base CSS, `Button`, `Badge`, `Card`, `Section`, `PageHead`, `AGENTS.md`, the contrast and
+   accessibility checks.
+2. **Lists and actions:** `Row`, `LeadRow`, `Segments`, `Sheet`, `Toast`, `ConfirmSheet`, fields.
+3. **Signature pieces:** `AiLabel`, `Meter`, `Tooltip`, `StatusTile`, the patterns.
+4. **Agent layer:** manifests, `llms.txt`, the lint plugin, the copy-in CLI.
+5. **Proof:** rebuild Terra One's main ownership flow on Legend UI with no Versa UI import.
+6. **Release 0.1:** docs site, npm package, changelog.
+
+**Done for 0.1 means:** an agent given only `AGENTS.md` and the manifests can build the ownership card screen, and
+`npm run check` passes on what it wrote.
+
+## Out of scope for now
+
+- Figma library (after 0.1, generated from the tokens)
+- Data tables, date pickers, rich charts
+- Frameworks other than React
+- Theming beyond dark and light
+
+## Source material
+
+The Terra One repo holds the working reference: `docs/grid-system.md`, `docs/charts.md`,
+`docs/error-prevention.md`, `docs/heuristic-evaluation.md`, the components in `src/ui.tsx` and the checks in
+`checks/`. Read them for the reasoning behind each rule. Re-implement, do not copy, anything that imports
+`@versaui/ui`.

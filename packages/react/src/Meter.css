@@ -1,0 +1,43 @@
+.lg-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  min-width: 0;
+}
+
+.lg-meter__label {
+  color: var(--lg-color-fg);
+  font: var(--lg-type-body);
+}
+
+.lg-meter__row {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-12);
+}
+
+/* Outlined track, no background fill. */
+.lg-meter__track {
+  position: relative;
+  flex: 1;
+  height: var(--lg-size-meter);
+  border: var(--lg-border-width) solid var(--lg-color-chart-outline);
+  border-radius: var(--lg-radius-2);
+}
+
+/* Solid fill, inset 2px from the outline on every side. */
+.lg-meter__fill {
+  position: absolute;
+  top: var(--lg-border-width-strong);
+  bottom: var(--lg-border-width-strong);
+  left: var(--lg-border-width-strong);
+  width: calc((100% - var(--lg-border-width-strong) * 2) * var(--lg-meter-fraction, 0));
+  background: var(--lg-color-chart-fill);
+}
+
+.lg-meter__value {
+  flex: none;
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-body);
+  font-weight: var(--lg-font-weight-name);
+}

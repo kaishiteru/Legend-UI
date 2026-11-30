@@ -1,0 +1,45 @@
+.lg-status-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lg-size-tile);
+  height: var(--lg-size-tile);
+  padding: 0;
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-2);
+  background: transparent;
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+button.lg-status-tile {
+  cursor: pointer;
+}
+
+/* Border style carries health, so it reads without colour. */
+.lg-status-tile--caution {
+  border: var(--lg-border-width-strong) dashed var(--lg-color-caution);
+}
+
+.lg-status-tile--critical {
+  border: var(--lg-border-width-heavy) solid var(--lg-color-critical);
+}
+
+.lg-tile-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-8);
+}
+
+.lg-tile-group__label {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+}
+
+.lg-tile-group__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lg-space-4);
+}

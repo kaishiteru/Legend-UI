@@ -1,0 +1,79 @@
+{
+  "name": "Sheet",
+  "purpose": "A panel for one focused task: a bottom sheet on phones, a side panel on desktop.",
+  "import": "import { Sheet } from '@legend-ui/react';",
+  "source": "packages/react/src/Sheet.tsx",
+  "add": "npx legend-ui add sheet",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the sheet is showing."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when the person asks to close it. Set `open` to false here."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Names the sheet. Shown as its heading."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Buttons for the task, shown under the content."
+    },
+    {
+      "name": "role",
+      "type": "'dialog' | 'alertdialog'",
+      "required": false,
+      "default": "dialog",
+      "description": "`alertdialog` is for sheets that interrupt to ask a question, as ConfirmSheet does."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "default": "Close",
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "role": [
+      "dialog",
+      "alertdialog"
+    ]
+  },
+  "whenToUse": [
+    "Detail or a short task that should keep the page behind it in view.",
+    "Put the task's actions in `footer`, with at most one `primary`."
+  ],
+  "whenNotToUse": [
+    "Confirming an action. Use ConfirmSheet.",
+    "A sheet opened from a sheet. Finish one task, then start the next.",
+    "Long multi-step flows. Give them a page."
+  ],
+  "accessibility": [
+    "A modal dialog named by its title. Focus is trapped inside and returns to the opener on close.",
+    "Closes on Escape, on the close button and on a tap outside.",
+    "Focus starts on the first control, or on the element marked `data-autofocus`."
+  ],
+  "example": "<Sheet open={open} onClose={() => setOpen(false)} title=\"vol-0a31f2\" footer={<Button kind=\"primary\">Confirm owner</Button>}>\n  <LeadList>...</LeadList>\n</Sheet>",
+  "mistake": "// No way to close it from the app's side: `onClose` must set `open` to false.\n<Sheet open title=\"Details\" onClose={() => {}}>...</Sheet>"
+}

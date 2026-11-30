@@ -1,0 +1,31 @@
+{
+  "name": "LeadList",
+  "purpose": "A list of label-and-text pairs that share the 88px lead column.",
+  "import": "import { LeadList } from '@legend-ui/react';",
+  "source": "packages/react/src/Row.tsx",
+  "add": "npx legend-ui add row",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Around LeadRows, usually inside a flush Card."
+  ],
+  "whenNotToUse": [
+    "Rows of free-form content. Use a RowList."
+  ],
+  "accessibility": [
+    "Renders a description list (`dl`)."
+  ],
+  "example": "<LeadList>\n  <LeadRow lead=\"CloudTrail\">Created by d.okafor on 3 March</LeadRow>\n  <LeadRow lead=\"Tags\">cost-centre: payments</LeadRow>\n</LeadList>",
+  "mistake": "// A hand-rolled grid with its own column width: text no longer lines up with other lists.\n<div style={{ display: 'grid', gridTemplateColumns: '100px 1fr' }}>...</div>"
+}

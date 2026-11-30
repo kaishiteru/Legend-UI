@@ -1,0 +1,83 @@
+/* Phone first: a sheet that rises from the bottom edge. */
+.lg-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-bottom: 0;
+  border-radius: var(--lg-radius-12) var(--lg-radius-12) 0 0;
+  background: var(--lg-color-surface);
+  box-shadow: var(--lg-shadow-float);
+  color: var(--lg-color-fg);
+}
+
+.lg-sheet::backdrop {
+  background: var(--lg-color-scrim);
+}
+
+.lg-sheet__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-16);
+  padding: var(--lg-space-16);
+}
+
+.lg-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lg-space-8);
+}
+
+.lg-sheet__title {
+  align-self: center;
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-heading);
+  overflow-wrap: anywhere;
+}
+
+.lg-sheet__close {
+  flex: none;
+  padding: 0;
+}
+
+.lg-sheet__close svg {
+  width: var(--lg-size-icon);
+  height: var(--lg-size-icon);
+}
+
+.lg-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-12);
+  min-width: 0;
+}
+
+/* Buttons stack full width on a phone, with the first one nearest the thumb's reach order. */
+.lg-sheet__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-8);
+}
+
+/* Desktop: a side panel on the right edge. */
+@media (min-width: 48rem) {
+  .lg-sheet {
+    inset: 0 0 0 auto;
+    width: var(--lg-size-panel);
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-left: var(--lg-border-width) solid var(--lg-color-border-strong);
+    border-radius: 0;
+  }
+
+  .lg-sheet__footer {
+    flex-flow: row wrap;
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "ConfirmSheet",
+  "purpose": "Asks before an action that can't be taken back.",
+  "import": "import { ConfirmSheet } from '@legend-ui/react';",
+  "source": "packages/react/src/ConfirmSheet.tsx",
+  "add": "npx legend-ui add confirm-sheet",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the sheet is showing."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "A question about the action: \"Delete 2 resources?\""
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "required": true,
+      "description": "Repeats the action: \"Delete 2 resources\"."
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void",
+      "required": true,
+      "description": "Runs the action. Close the sheet here too."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": true,
+      "description": "Called on Cancel, Escape or a tap outside. Set `open` to false here."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "default": "Cancel",
+      "description": "Label of the cancel button."
+    },
+    {
+      "name": "kind",
+      "type": "'destructive' | 'primary'",
+      "required": false,
+      "default": "destructive",
+      "description": "`destructive` for removing or breaking something; `primary` for other one-way actions such as sending."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What will happen, in plain words, and that it can't be undone."
+    }
+  ],
+  "variants": {
+    "kind": [
+      "destructive",
+      "primary"
+    ]
+  },
+  "whenToUse": [
+    "Deleting, revoking, sending to other people: anything with no Undo.",
+    "Say in the body what will be lost and that it can't be undone."
+  ],
+  "whenNotToUse": [
+    "Actions that can be reversed. Do them at once and show a Toast with Undo.",
+    "\"Are you sure?\" as the title. Ask about the action: \"Delete 2 resources?\"",
+    "\"OK\" or \"Yes\" as the confirm label. Repeat the action: \"Delete 2 resources\"."
+  ],
+  "accessibility": [
+    "An `alertdialog` named by the question and described by the body.",
+    "Focus starts on Cancel, so Enter or Space never confirms by accident.",
+    "Cancel is always present; Escape and a tap outside also cancel."
+  ],
+  "example": "<ConfirmSheet\n  open={asking}\n  title=\"Delete 2 resources?\"\n  confirmLabel=\"Delete 2 resources\"\n  onConfirm={deleteSelected}\n  onCancel={() => setAsking(false)}\n>\n  The volumes and their snapshots are removed for good. This can't be undone.\n</ConfirmSheet>",
+  "mistake": "// A vague title and a vague button: the person can't tell what they are agreeing to.\n<ConfirmSheet open title=\"Are you sure?\" confirmLabel=\"OK\" onConfirm={run} onCancel={close} />"
+}

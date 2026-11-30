@@ -1,0 +1,88 @@
+.lg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  min-width: 0;
+}
+
+.lg-field__label {
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-body);
+  font-weight: var(--lg-font-weight-name);
+}
+
+/* 16px text in inputs: anything smaller makes iOS zoom the page on focus. */
+.lg-field__input {
+  width: 100%;
+  min-height: var(--lg-size-control);
+  padding: var(--lg-space-8) var(--lg-space-12);
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-6);
+  background: var(--lg-color-surface);
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-body);
+  font-size: var(--lg-font-size-heading);
+}
+
+.lg-field__input::placeholder,
+.lg-textarea__input::placeholder {
+  color: var(--lg-color-fg-faint);
+  opacity: 1;
+}
+
+.lg-field__input[aria-invalid='true'],
+.lg-textarea--invalid {
+  border-color: var(--lg-color-critical);
+}
+
+.lg-field__hint {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+}
+
+.lg-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lg-space-4);
+  color: var(--lg-color-critical);
+  font: var(--lg-type-caption);
+}
+
+.lg-field__error svg {
+  flex: none;
+  width: var(--lg-size-icon);
+  height: var(--lg-size-icon);
+}
+
+/* TextArea: the label lives inside the box. */
+.lg-textarea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-4);
+  padding: var(--lg-space-8) var(--lg-space-12);
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-6);
+  background: var(--lg-color-surface);
+}
+
+.lg-textarea:focus-within {
+  outline: var(--lg-border-width-strong) solid var(--lg-color-action-text);
+  outline-offset: var(--lg-border-width-strong);
+}
+
+.lg-textarea__label {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+}
+
+.lg-textarea__input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-body);
+  font-size: var(--lg-font-size-heading);
+  resize: vertical;
+}

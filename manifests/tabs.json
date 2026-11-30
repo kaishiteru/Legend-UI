@@ -1,0 +1,59 @@
+{
+  "name": "Tabs",
+  "purpose": "Switches between sections of a screen. Pair each tab with a TabPanel.",
+  "import": "import { Tabs } from '@legend-ui/react';",
+  "source": "packages/react/src/Tabs.tsx",
+  "add": "npx legend-ui add tabs",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Shared by the tabs and their TabPanels to link them."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name for the tab list."
+    },
+    {
+      "name": "items",
+      "type": "ReadonlyArray<{ value: string; label: string }>",
+      "required": true,
+      "description": "The tabs, in order."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The selected tab's value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Called with the newly selected value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Peer sections that each have their own content: Overview, Evidence, History."
+  ],
+  "whenNotToUse": [
+    "Steps in a flow. Tabs do not imply an order.",
+    "Two or three short filter options. Use Segments."
+  ],
+  "accessibility": [
+    "A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.",
+    "The selected tab uses `action-text` and an underline, never colour alone and never blue.",
+    "Scrolls sideways at 320px rather than wrapping or shrinking."
+  ],
+  "example": "<Tabs\n  id=\"resource\"\n  label=\"Resource\"\n  items={[{ value: 'evidence', label: 'Evidence' }, { value: 'history', label: 'History' }]}\n  value={tab}\n  onChange={setTab}\n/>\n<TabPanel tabsId=\"resource\" value=\"evidence\" selected={tab === 'evidence'}>...</TabPanel>\n<TabPanel tabsId=\"resource\" value=\"history\" selected={tab === 'history'}>...</TabPanel>",
+  "mistake": "// Tabs with no TabPanels: a screen reader is told about panels that do not exist.\n<Tabs id=\"resource\" label=\"Resource\" items={items} value={tab} onChange={setTab} />\n{tab === 'evidence' && <div>...</div>}"
+}

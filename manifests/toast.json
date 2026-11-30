@@ -1,0 +1,83 @@
+{
+  "name": "Toast",
+  "purpose": "Says what just happened and offers Undo.",
+  "import": "import { Toast } from '@legend-ui/react';",
+  "source": "packages/react/src/Toast.tsx",
+  "add": "npx legend-ui add toast",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the toast is showing."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "What happened, in a few words."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when the toast is dismissed or times out. Set `open` to false here."
+    },
+    {
+      "name": "onUndo",
+      "type": "() => void",
+      "required": false,
+      "description": "Reverses the action. Shows the Undo button."
+    },
+    {
+      "name": "persist",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Keeps the toast until it is dismissed. Set it when Undo here is the only way back."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "default": "10000",
+      "description": "Milliseconds before it leaves on its own."
+    },
+    {
+      "name": "undoLabel",
+      "type": "string",
+      "required": false,
+      "default": "Undo",
+      "description": "Label of the undo button."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "required": false,
+      "default": "Dismiss",
+      "description": "Accessible name of the dismiss button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "After an action that can be reversed: archive, assign, snooze, dismiss.",
+    "With `persist` when Undo here is the only way back."
+  ],
+  "whenNotToUse": [
+    "Actions that can't be undone. Ask first with a ConfirmSheet.",
+    "Errors and anything the person must read. Use a Note in the page.",
+    "More than one at a time. A new toast replaces the old one."
+  ],
+  "accessibility": [
+    "A polite live region: announced without moving focus.",
+    "Stays 10 seconds, and the timer pauses while it is hovered or focused. With `persist` it stays until dismissed.",
+    "Sits under any open Sheet, so it never covers one."
+  ],
+  "example": "<Toast open={archived} onUndo={restore} onDismiss={() => setArchived(false)}>\n  vol-0a31f2 archived\n</Toast>",
+  "mistake": "// Undo is the only way back, but the toast disappears on its own.\n<Toast open onUndo={restoreOwner} onDismiss={close}>Owner removed</Toast>"
+}

@@ -1,0 +1,48 @@
+/* One column, centred by the grid so no child needs a margin. */
+.lg-page {
+  display: grid;
+  grid-template-columns: minmax(0, var(--lg-size-page));
+  justify-content: center;
+  row-gap: var(--lg-space-32);
+  padding: var(--lg-space-24) var(--lg-space-16);
+}
+
+.lg-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-8);
+}
+
+.lg-page-head__eyebrow {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+}
+
+.lg-page-head__title {
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-title);
+}
+
+.lg-page-head__lede {
+  color: var(--lg-color-fg);
+  font: var(--lg-type-body);
+}
+
+.lg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-12);
+  min-width: 0;
+}
+
+.lg-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lg-space-8);
+}
+
+.lg-section__heading {
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-heading);
+}

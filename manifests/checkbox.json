@@ -1,0 +1,48 @@
+{
+  "name": "Checkbox",
+  "purpose": "Selects an item, or turns one option on or off.",
+  "import": "import { Checkbox } from '@legend-ui/react';",
+  "source": "packages/react/src/Checkbox.tsx",
+  "add": "npx legend-ui add checkbox",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Names the checkbox."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Hides the label visually. It stays the accessible name."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a dash: some, but not all, of a group are selected."
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Picking rows for a bulk action, together with a SelectionBar.",
+    "A single yes-or-no option in a form.",
+    "`indeterminate` on a \"select all\" box when only some rows are picked."
+  ],
+  "whenNotToUse": [
+    "Choosing one of several options. Use Segments.",
+    "An action that happens at once, like Archive. Use a Button."
+  ],
+  "accessibility": [
+    "A native checkbox: Space toggles it. The whole label is a 44px target.",
+    "`hideLabel` keeps the label as the accessible name. In a list, name the row: \"Select vol-0a31f2\"."
+  ],
+  "example": "<Checkbox label=\"Select vol-0a31f2\" hideLabel checked={picked} onChange={toggle} />",
+  "mistake": "// Every row's checkbox has the same name, so a screen reader can't tell them apart.\n<Checkbox label=\"Select\" hideLabel />",
+  "extends": [
+    "Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>"
+  ]
+}

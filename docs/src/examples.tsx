@@ -1,0 +1,465 @@
+// One working example per component, pattern and proof screen.
+// The docs site shows them; the browser checks (checks/browser) run axe, spacing and focus on each one.
+import { useState, type ReactNode } from 'react';
+import {
+  AiLabel,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  ConfirmSheet,
+  Field,
+  LeadList,
+  LeadRow,
+  Meter,
+  Note,
+  Page,
+  PageHead,
+  Row,
+  RowList,
+  Section,
+  Segments,
+  SelectionBar,
+  Sheet,
+  StatusTile,
+  TabPanel,
+  Tabs,
+  TextArea,
+  TileGroup,
+  Toast,
+  Tooltip,
+} from '@legend-ui/react';
+import { AiSuggestion } from '../../patterns/examples/AiSuggestion';
+import { ConfirmOrUndo } from '../../patterns/examples/ConfirmOrUndo';
+import { EmptyAndDone } from '../../patterns/examples/EmptyAndDone';
+import { OwnershipHandoff } from '../../patterns/examples/OwnershipHandoff';
+import { PartialFailure } from '../../patterns/examples/PartialFailure';
+import { SeverityReview } from '../../patterns/examples/SeverityReview';
+import { OwnershipScreen } from './proof/OwnershipScreen';
+
+export interface Example {
+  id: string;
+  title: string;
+  /** Names of the manifests this example demonstrates. */
+  components?: string[];
+  /** Has a sheet, toast or other layer that the checks should also test while open. */
+  overlay?: boolean;
+  /** Renders a whole page, including its own main landmark and h1. */
+  page?: boolean;
+  render: (options: { open: boolean }) => ReactNode;
+}
+
+function ButtonExample() {
+  const [asking, setAsking] = useState(false);
+  return (
+    <div className="lg-actions">
+      <Button kind="primary">Confirm owner</Button>
+      <Button>Ask someone else</Button>
+      <Button kind="quiet">Not now</Button>
+      <Button kind="destructive" onClick={() => setAsking(true)}>
+        Delete resource
+      </Button>
+      <Button disabled>Unavailable</Button>
+      <ConfirmSheet
+        open={asking}
+        title="Delete vol-0a31f2?"
+        confirmLabel="Delete vol-0a31f2"
+        onConfirm={() => setAsking(false)}
+        onCancel={() => setAsking(false)}
+      >
+        The volume is removed for good. This can't be undone.
+      </ConfirmSheet>
+    </div>
+  );
+}
+
+function SegmentsExample() {
+  const [scope, setScope] = useState('all');
+  return (
+    <div>
+      <Segments
+        label="Show"
+        options={[
+          { value: 'all', label: 'All' },
+          { value: 'mine', label: 'Mine' },
+          { value: 'unowned', label: 'Unowned' },
+        ]}
+        value={scope}
+        onChange={setScope}
+      />
+    </div>
+  );
+}
+
+function TabsExample() {
+  const [tab, setTab] = useState('evidence');
+  return (
+    <>
+      <Tabs
+        id="example-resource"
+        label="Resource"
+        items={[
+          { value: 'evidence', label: 'Evidence' },
+          { value: 'history', label: 'History' },
+          { value: 'cost', label: 'Cost' },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
+      <TabPanel tabsId="example-resource" value="evidence" selected={tab === 'evidence'}>
+        <p>Three clues point to Dana Okafor.</p>
+      </TabPanel>
+      <TabPanel tabsId="example-resource" value="history" selected={tab === 'history'}>
+        <p>Created on 3 March. Unattached for 41 days.</p>
+      </TabPanel>
+      <TabPanel tabsId="example-resource" value="cost" selected={tab === 'cost'}>
+        <p className="lg-tabular">$412 a month</p>
+      </TabPanel>
+    </>
+  );
+}
+
+function SheetExample({ open: initial }: { open: boolean }) {
+  const [open, setOpen] = useState(initial);
+  return (
+    <div>
+      <Button onClick={() => setOpen(true)}>Open vol-0a31f2</Button>
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="vol-0a31f2"
+        footer={
+          <>
+            <Button kind="primary" onClick={() => setOpen(false)}>
+              Confirm owner
+            </Button>
+            <Button onClick={() => setOpen(false)}>Not now</Button>
+          </>
+        }
+      >
+        <Card flush>
+          <LeadList>
+            <LeadRow lead="Type">EBS volume in eu-west-1</LeadRow>
+            <LeadRow lead="Cost">$412 a month</LeadRow>
+          </LeadList>
+        </Card>
+      </Sheet>
+    </div>
+  );
+}
+
+function ToastExample({ open: initial }: { open: boolean }) {
+  const [open, setOpen] = useState(initial);
+  const [archived, setArchived] = useState(initial);
+  return (
+    <div className="lg-actions">
+      <Button
+        disabled={archived}
+        onClick={() => {
+          setArchived(true);
+          setOpen(true);
+        }}
+      >
+        Archive vol-0a31f2
+      </Button>
+      <Toast open={open} onDismiss={() => setOpen(false)} onUndo={() => setArchived(false)}>
+        vol-0a31f2 archived
+      </Toast>
+    </div>
+  );
+}
+
+function ConfirmSheetExample({ open: initial }: { open: boolean }) {
+  const [open, setOpen] = useState(initial);
+  return (
+    <div>
+      <Button kind="destructive" onClick={() => setOpen(true)}>
+        Delete 2 resources
+      </Button>
+      <ConfirmSheet
+        open={open}
+        title="Delete 2 resources?"
+        confirmLabel="Delete 2 resources"
+        onConfirm={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+      >
+        The volumes and their snapshots are removed for good. This can't be undone.
+      </ConfirmSheet>
+    </div>
+  );
+}
+
+function CheckboxExample() {
+  const [picked, setPicked] = useState([true, false]);
+  const all = picked.every(Boolean);
+  return (
+    <div className="docs-stack">
+      <Checkbox
+        label="Select all resources"
+        checked={all}
+        indeterminate={!all && picked.some(Boolean)}
+        onChange={() => setPicked(all ? [false, false] : [true, true])}
+      />
+      <Checkbox label="vol-0a31f2" checked={picked[0]} onChange={() => setPicked([!picked[0], picked[1]])} />
+      <Checkbox label="db-replica-7" checked={picked[1]} onChange={() => setPicked([picked[0], !picked[1]])} />
+    </div>
+  );
+}
+
+function SelectionBarExample() {
+  const [count, setCount] = useState(2);
+  const [toast, setToast] = useState(false);
+  return (
+    <>
+      {count === 0 ? (
+        <div>
+          <Button onClick={() => setCount(2)}>Select 2 resources</Button>
+        </div>
+      ) : null}
+      <SelectionBar
+        count={count}
+        onClear={() => setCount(0)}
+        otherActions={
+          <Button
+            onClick={() => {
+              setCount(0);
+              setToast(true);
+            }}
+          >
+            Snooze for 30 days
+          </Button>
+        }
+      >
+        <Button kind="primary">Ask suggested owners</Button>
+      </SelectionBar>
+      <Toast open={toast} onDismiss={() => setToast(false)} onUndo={() => setCount(2)}>
+        2 resources snoozed for 30 days
+      </Toast>
+    </>
+  );
+}
+
+export const examples: Example[] = [
+  { id: 'button', title: 'Button', components: ['Button'], render: () => <ButtonExample /> },
+  {
+    id: 'badge',
+    title: 'Badge',
+    components: ['Badge'],
+    render: () => (
+      <div className="docs-row">
+        <Badge tone="critical">Public</Badge>
+        <Badge tone="caution">Needs a look</Badge>
+        <Badge tone="success">Goal reached</Badge>
+        <Badge>Waiting on you</Badge>
+      </div>
+    ),
+  },
+  {
+    id: 'ai-label',
+    title: 'AiLabel',
+    components: ['AiLabel'],
+    render: () => (
+      <div className="docs-row" data-ai="">
+        <p className="lg-strong">Suggested owner</p>
+        <AiLabel />
+      </div>
+    ),
+  },
+  {
+    id: 'card',
+    title: 'Card',
+    components: ['Card'],
+    render: () => (
+      <Card>
+        <p className="lg-strong">vol-0a31f2</p>
+        <p>EBS volume in eu-west-1. Unattached for 41 days.</p>
+      </Card>
+    ),
+  },
+  {
+    id: 'page',
+    title: 'Page, PageHead and Section',
+    components: ['Page', 'PageHead', 'Section'],
+    render: () => (
+      <Page as="div">
+        <PageHead eyebrow="Terra One" title="Unowned resources" lede="4 resources have no owner." />
+        <Section heading="Needs an owner">
+          <Card>
+            <p>Sections sit 32px apart. Items inside a section sit 12px apart.</p>
+          </Card>
+        </Section>
+        <Section heading="Suggested owner" ai>
+          <Card>
+            <p>Dana Okafor, Payments. Based on CloudTrail and git blame.</p>
+          </Card>
+        </Section>
+      </Page>
+    ),
+  },
+  {
+    id: 'row',
+    title: 'RowList and Row',
+    components: ['RowList', 'Row'],
+    render: () => (
+      <Card flush>
+        <RowList label="Unowned resources">
+          <Row
+            name="logs-export-2023"
+            detail="S3 bucket in eu-west-1"
+            meta="$96 a month"
+            trailing={<Badge tone="critical">Public</Badge>}
+            onPress={() => {}}
+          />
+          <Row name="vol-0a31f2" detail="EBS volume in eu-west-1" meta="$412 a month" onPress={() => {}} />
+          <Row leading={<Avatar name="Dana Okafor" />} name="Dana Okafor" detail="Payments" />
+        </RowList>
+      </Card>
+    ),
+  },
+  {
+    id: 'lead-row',
+    title: 'LeadList and LeadRow',
+    components: ['LeadList', 'LeadRow'],
+    render: () => (
+      <Card flush>
+        <LeadList>
+          <LeadRow lead="CloudTrail">Created by d.okafor on 3 March</LeadRow>
+          <LeadRow lead="Git blame">Terraform module last edited by Dana Okafor</LeadRow>
+          <LeadRow lead="Tags">cost-centre: payments</LeadRow>
+        </LeadList>
+      </Card>
+    ),
+  },
+  { id: 'segments', title: 'Segments', components: ['Segments'], render: () => <SegmentsExample /> },
+  { id: 'tabs', title: 'Tabs and TabPanel', components: ['Tabs', 'TabPanel'], render: () => <TabsExample /> },
+  { id: 'sheet', title: 'Sheet', components: ['Sheet'], overlay: true, render: ({ open }) => <SheetExample open={open} /> },
+  { id: 'toast', title: 'Toast', components: ['Toast'], overlay: true, render: ({ open }) => <ToastExample open={open} /> },
+  {
+    id: 'confirm-sheet',
+    title: 'ConfirmSheet',
+    components: ['ConfirmSheet'],
+    overlay: true,
+    render: ({ open }) => <ConfirmSheetExample open={open} />,
+  },
+  {
+    id: 'field',
+    title: 'Field and TextArea',
+    components: ['Field', 'TextArea'],
+    render: () => (
+      <div className="docs-stack">
+        <Field label="Search resources" hideLabel type="search" />
+        <Field label="Owner's email" type="email" hint="We send one message asking them to confirm." />
+        <Field label="Cost centre" defaultValue="payments team" error="Use the short code, like PAY-01." />
+        <TextArea label="Reason for the change" hint="Shown in the resource's history." />
+      </div>
+    ),
+  },
+  { id: 'checkbox', title: 'Checkbox', components: ['Checkbox'], render: () => <CheckboxExample /> },
+  { id: 'selection-bar', title: 'SelectionBar', components: ['SelectionBar'], render: () => <SelectionBarExample /> },
+  {
+    id: 'meter',
+    title: 'Meter',
+    components: ['Meter'],
+    render: () => (
+      <div className="docs-stack">
+        <Meter label="Resources with an owner" value={38} max={42} valueText="38 of 42" />
+        <Meter label="Monthly budget used" value={64} valueText="64%" />
+      </div>
+    ),
+  },
+  {
+    id: 'tooltip',
+    title: 'Tooltip',
+    components: ['Tooltip'],
+    render: () => (
+      <div className="docs-row docs-row--tall">
+        <Tooltip content="Two of three clues point to the same person." placement="bottom">
+          <Button kind="quiet">Medium confidence</Button>
+        </Tooltip>
+      </div>
+    ),
+  },
+  {
+    id: 'avatar',
+    title: 'Avatar',
+    components: ['Avatar'],
+    render: () => (
+      <Card flush>
+        <RowList label="People">
+          <Row leading={<Avatar name="Dana Okafor" />} name="Dana Okafor" detail="Payments" />
+          <Row leading={<Avatar name="Platform" size="sm" />} name="Platform" detail="Team" />
+        </RowList>
+      </Card>
+    ),
+  },
+  {
+    id: 'note',
+    title: 'Note',
+    components: ['Note'],
+    render: () => (
+      <div className="docs-stack">
+        <Note title="This bucket has had no owner for 90 days">It will be listed in the next cost review.</Note>
+        <Note tone="critical" title="3 of 12 owners were not notified">
+          Slack did not answer. The other 9 messages were sent. Try again in a minute.
+        </Note>
+      </div>
+    ),
+  },
+  {
+    id: 'status-tile',
+    title: 'StatusTile and TileGroup',
+    components: ['StatusTile', 'TileGroup'],
+    render: () => (
+      <div className="docs-stack">
+        <TileGroup label="eu-west-1">
+          <StatusTile label="db-01">01</StatusTile>
+          <StatusTile label="db-02">02</StatusTile>
+          <StatusTile label="db-03" tone="caution" onPress={() => {}}>
+            03
+          </StatusTile>
+          <StatusTile label="db-04">04</StatusTile>
+          <StatusTile label="db-05" tone="critical" onPress={() => {}}>
+            05
+          </StatusTile>
+          <StatusTile label="db-06">06</StatusTile>
+        </TileGroup>
+        <TileGroup label="us-east-1">
+          <StatusTile label="db-07">07</StatusTile>
+          <StatusTile label="db-08">08</StatusTile>
+        </TileGroup>
+      </div>
+    ),
+  },
+  { id: 'pattern-ai-suggestion', title: 'AI suggestion with evidence', render: () => <AiSuggestion /> },
+  {
+    id: 'pattern-ownership-handoff',
+    title: 'Ownership hand-off',
+    overlay: true,
+    render: ({ open }) => <OwnershipHandoff initialOpen={open} />,
+  },
+  {
+    id: 'pattern-severity-review',
+    title: 'Severity review',
+    overlay: true,
+    render: ({ open }) => <SeverityReview initialOpen={open} />,
+  },
+  {
+    id: 'pattern-confirm-or-undo',
+    title: 'Confirm or undo',
+    overlay: true,
+    render: ({ open }) => <ConfirmOrUndo initialOpen={open} />,
+  },
+  { id: 'pattern-partial-failure', title: 'Partial failure', render: () => <PartialFailure /> },
+  { id: 'pattern-empty-and-done', title: 'Empty and done states', render: () => <EmptyAndDone /> },
+  {
+    id: 'proof-ownership',
+    title: 'Ownership flow',
+    overlay: true,
+    page: true,
+    render: ({ open }) => <OwnershipScreen initialOpen={open} />,
+  },
+];
+
+export const exampleFor = (component: string) => examples.find((example) => example.components?.includes(component));
+export const exampleById = (id: string) => examples.find((example) => example.id === id);
