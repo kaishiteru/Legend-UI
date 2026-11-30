@@ -7,9 +7,11 @@ import { cx } from './cx';
  * @use Peer sections that each have their own content: Overview, Evidence, History.
  * @avoid Steps in a flow. Tabs do not imply an order.
  * @avoid Two or three short filter options. Use Segments.
+ * @use `kind="contained"` inside a card or panel, where an underline would clash with the card's own edges.
  * @a11y A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.
  * @a11y The selected tab uses `action-text` and an underline, never colour alone and never blue.
  * @a11y Scrolls sideways at 320px rather than wrapping or shrinking.
+ * @a11y `kind="contained"` draws the tabs inside an outlined box; the selected tab gets a full outline instead of an underline.
  * @example
  * <Tabs
  *   id="resource"
@@ -36,10 +38,15 @@ export interface TabsProps {
   value: string;
   /** Called with the newly selected value. */
   onChange: (value: string) => void;
+  /**
+   * `underline` sits on a hairline; `contained` sits in an outlined box.
+   * @default "underline"
+   */
+  kind?: 'underline' | 'contained';
   className?: string;
 }
 
-export function Tabs({ id, label, items, value, onChange, className }: TabsProps) {
+export function Tabs({ id, label, items, value, onChange, kind = 'underline', className }: TabsProps) {
   const list = useRef<HTMLDivElement>(null);
 
   function onKeyDown(event: KeyboardEvent) {
@@ -61,7 +68,7 @@ export function Tabs({ id, label, items, value, onChange, className }: TabsProps
   }
 
   return (
-    <div ref={list} role="tablist" aria-label={label} className={cx('lgd-tabs', className)} onKeyDown={onKeyDown}>
+    <div ref={list} role="tablist" aria-label={label} className={cx('lgd-tabs', kind === 'contained' && 'lgd-tabs--contained', className)} onKeyDown={onKeyDown}>
       {items.map((item) => {
         const selected = item.value === value;
         return (

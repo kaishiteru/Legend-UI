@@ -41,7 +41,7 @@ on the `html` element, or on any element, for light.
 |---|---|
 | `tokens/` | `legend.tokens.json`, the one source of truth (W3C Design Tokens format), and its build script |
 | `packages/core` | The tokens as CSS variables (`--lgd-*`), a TypeScript object and flat JSON, plus base styles |
-| `packages/react` | 40 components in 29 files, each with its CSS |
+| `packages/react` | 48 components in 36 files, each with its CSS |
 | `packages/lint` | `eslint-plugin-legend`: six ESLint rules and three Stylelint rules |
 | `packages/cli` | `legend-ui add`, the copy-in installer |
 | `manifests/` | One generated JSON file per component, for agents |

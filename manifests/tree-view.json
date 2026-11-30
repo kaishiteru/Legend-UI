@@ -1,0 +1,62 @@
+{
+  "name": "TreeView",
+  "purpose": "A nested list that people expand and collapse: accounts, regions, folders, resources.",
+  "category": "Navigation",
+  "import": "import { TreeView } from '@legend-ui/react';",
+  "source": "packages/react/src/TreeView.tsx",
+  "add": "npx legend-ui add tree-view",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the tree: \"Resources by account\"."
+    },
+    {
+      "name": "items",
+      "type": "ReadonlyArray<TreeNode>",
+      "required": true,
+      "description": "The top-level items. Ids must be unique across the whole tree."
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "required": false,
+      "description": "The id of the selected item."
+    },
+    {
+      "name": "onSelect",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with an item's id when the person picks it. Turns on selection."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "ReadonlyArray<string>",
+      "required": false,
+      "description": "Ids of the items that start open."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Data that really is a hierarchy, more than two levels deep, where people move up and down it.",
+    "With `onSelect` and `selected` when picking an item opens it somewhere else on the page."
+  ],
+  "whenNotToUse": [
+    "Two levels or fewer. Use a RowList with Section headings.",
+    "Long flat lists. A tree hides items; search and a list find them faster.",
+    "Actions inside rows. Put them in the panel that shows the selected item."
+  ],
+  "accessibility": [
+    "A `tree` of `treeitem`s with `aria-level`, `aria-setsize` and `aria-posinset`, so each item is named by its own row. Tab reaches it once; the selected item takes focus first.",
+    "Up and Down move, Right opens or steps in, Left closes or steps out, Home and End jump, Enter and Space select, a letter jumps to the next item starting with it.",
+    "Open and closed show by the caret turning, and the selected item by a bar and weight as well as colour."
+  ],
+  "example": "<TreeView\n  label=\"Resources by account\"\n  selected={id}\n  onSelect={setId}\n  defaultExpanded={['production']}\n  items={[\n    { id: 'production', label: 'production', children: [{ id: 'vol-0a31f2', label: 'vol-0a31f2', meta: '$412' }] },\n  ]}\n/>",
+  "mistake": "// A tree with no label: a screen reader announces \"tree\" and nothing more.\n<TreeView label=\"\" items={items} />"
+}

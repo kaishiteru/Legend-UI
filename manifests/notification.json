@@ -1,0 +1,83 @@
+{
+  "name": "Notification",
+  "purpose": "Something that happened while the person was away, waiting in a list until they read it.",
+  "category": "Display",
+  "import": "import { Notification } from '@legend-ui/react';",
+  "source": "packages/react/src/Notification.tsx",
+  "add": "npx legend-ui add notification",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What happened, in plain words."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One or two sentences of detail."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "required": false,
+      "description": "When it happened, as people say it: \"2 min ago\", \"Yesterday\"."
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'caution' | 'critical'",
+      "required": false,
+      "default": "neutral",
+      "description": "`caution` or `critical` only when it needs action."
+    },
+    {
+      "name": "unread",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Not read yet."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One small Button or LinkButton."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Shows a dismiss button and is called when it is pressed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "tone": [
+      "neutral",
+      "caution",
+      "critical"
+    ]
+  },
+  "whenToUse": [
+    "Events other people or systems caused: an owner answered, a scan finished, a check failed.",
+    "`tone` only when the notification needs action; a plain update stays neutral.",
+    "One small `action` at most, such as \"Open\" or \"Try again\"."
+  ],
+  "whenNotToUse": [
+    "Feedback on what the person just did. Use a Toast.",
+    "A problem on the page in front of them. Use a Note.",
+    "More than one action. The notification is a pointer, not a form."
+  ],
+  "accessibility": [
+    "A list item. Unread items say \"Unread\" to screen readers and show a dot and bold title on screen.",
+    "Tone shows by icon shape (triangle, octagon) as well as colour.",
+    "The dismiss button is named after the notification and has a 44px target."
+  ],
+  "example": "<Notification\n  tone=\"critical\"\n  title=\"3 owners were not notified\"\n  time=\"09:14\"\n  unread\n  action={<Button size=\"sm\">Try again</Button>}\n  onDismiss={() => dismiss('n-12')}\n/>",
+  "mistake": "// Every notification coloured, so none stands out.\n<Notification tone=\"caution\" title=\"Scan finished\" />"
+}

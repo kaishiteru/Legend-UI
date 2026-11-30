@@ -224,8 +224,8 @@ an example, and a pass through every check.
 |---|---|---|---|
 | 0 | Docs shell | Left navigation, a page per component, playground with controls | Done |
 | 1 | Core gaps | `Accordion`, `ButtonGroup`, `LinkButton`, `Button` `size="sm"`, `RadioGroup`, `Toggle`, `Select`, `SearchBar`, `Divider`, `Tag`, `Breadcrumbs`, `SideNav`, `Sheet` `placement="center"` | Done |
-| 2 | Navigation and feedback | Top navigation, tree view, step indicator, container tabs, notification, status modal, circular progress | Next |
-| 3 | Data display | Table, metrics, bar list, file card, sparkline, bar, line, donut and gauge charts | Planned |
+| 2 | Navigation and feedback | `TopNav`, `TreeView`, `Steps`, `Tabs` `kind="contained"`, `Notification` and `NotificationList`, `StatusSheet`, `Meter` `shape="ring"` | Done |
+| 3 | Data display | Table, metrics, bar list, file card, sparkline, bar, line, donut and gauge charts | Next |
 | 4 | Specialised inputs | Date picker, slider, contained slider, tag input, OTP input, file and image upload, chat input and message | Planned |
 
 Not planned: a social button (brand colours break the colour rule) and Versa UI's alternative visual themes.

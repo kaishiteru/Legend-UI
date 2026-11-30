@@ -1,0 +1,88 @@
+/* Phone first: the brand and a Menu button, pushed to each end. */
+.lgd-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-16);
+  padding: var(--lgd-space-8) var(--lgd-space-16);
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+  background: var(--lgd-color-page);
+}
+
+.lgd-top-nav__brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  min-height: var(--lgd-size-control);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-heading);
+  text-decoration: none;
+}
+
+.lgd-top-nav__nav,
+.lgd-top-nav__actions {
+  display: none;
+}
+
+.lgd-top-nav__menu svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.lgd-top-nav__links {
+  display: flex;
+  gap: var(--lgd-space-16);
+  overflow-x: auto;
+}
+
+/* Every link carries the bar, so text does not shift when one becomes current. */
+.lgd-top-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--lgd-size-control);
+  min-height: var(--lgd-size-control);
+  padding: 0 var(--lgd-space-4);
+  border-bottom: var(--lgd-border-width-strong) solid transparent;
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lgd-top-nav__link:hover {
+  color: var(--lgd-color-fg-strong);
+  text-decoration: underline;
+}
+
+.lgd-top-nav__link[aria-current='page'] {
+  border-bottom-color: var(--lgd-color-action-text);
+  color: var(--lgd-color-action-text);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* Inset, so the ring is not clipped by the scrolling list. */
+.lgd-top-nav__link:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
+}
+
+/* Tablet and up: the links sit in the bar and the menu goes away. */
+@media (min-width: 48rem) {
+  .lgd-top-nav__nav {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lgd-top-nav__actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--lgd-space-8);
+  }
+
+  .lgd-top-nav__menu {
+    display: none;
+  }
+}

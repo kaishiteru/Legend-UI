@@ -1,0 +1,60 @@
+.lgd-tree {
+  display: flex;
+  flex-direction: column;
+}
+
+.lgd-tree__item {
+  display: flex;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  min-height: var(--lgd-size-control);
+  padding: 0 var(--lgd-space-12);
+  border-left: var(--lgd-border-width-strong) solid transparent;
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  cursor: pointer;
+}
+
+.lgd-tree__item:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
+}
+
+.lgd-tree__item:hover {
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-tree__item[aria-selected='true'] {
+  border-left-color: var(--lgd-color-action-text);
+  color: var(--lgd-color-action-text);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* Each level steps in by 16px. A width, not padding, so every level stays on the 4px scale. */
+.lgd-tree__indent {
+  flex: none;
+  width: calc(var(--lgd-space-16) * var(--lgd-tree-depth, 0));
+}
+
+.lgd-tree__caret {
+  flex: none;
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  color: var(--lgd-color-fg-faint);
+  transition: transform var(--lgd-duration-fast);
+}
+
+.lgd-tree__item[aria-expanded='true'] > .lgd-tree__caret {
+  transform: rotate(90deg);
+}
+
+.lgd-tree__label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lgd-tree__meta {
+  flex: none;
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}

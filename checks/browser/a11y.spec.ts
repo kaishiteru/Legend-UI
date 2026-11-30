@@ -10,12 +10,16 @@ async function violations(page: Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
 }
 
-test('axe finds no violations in any example, dark or light', async ({ page }) => {
-  for (const variant of await variants(page)) {
-    await visit(page, variant);
-    expect.soft(await violations(page), variant.label).toEqual([]);
-  }
-});
+// One test per theme, so the two run in parallel and each stays well inside the time limit.
+for (const theme of ['dark', 'light'] as const) {
+  test(`axe finds no violations in any example (${theme})`, async ({ page }) => {
+    for (const variant of await variants(page)) {
+      if (variant.theme !== theme) continue;
+      await visit(page, variant);
+      expect.soft(await violations(page), variant.label).toEqual([]);
+    }
+  });
+}
 
 test('every AI-written region carries an AiLabel', async ({ page }) => {
   for (const variant of await variants(page)) {

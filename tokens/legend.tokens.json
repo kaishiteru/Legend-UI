@@ -47,6 +47,7 @@
     "avatar": { "$value": "32px" },
     "avatar-sm": { "$value": "24px" },
     "meter": { "$value": "16px", "$description": "Meter track height" },
+    "ring": { "$value": "72px", "$description": "Diameter of a ring Meter" },
     "page": { "$value": "720px", "$description": "Widest a page column gets" },
     "panel": { "$value": "416px", "$description": "Side panel width on desktop" },
     "toggle": { "$value": "36px", "$description": "Toggle track width" },

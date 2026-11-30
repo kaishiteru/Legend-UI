@@ -12,6 +12,8 @@ First release.
 - **More components:** Accordion, AccordionItem, ButtonGroup, LinkButton, RadioGroup, Radio, Toggle, Select,
   SearchBar, Divider, Tag, Breadcrumbs and SideNav. Button gains `size="sm"`; Sheet gains
   `placement="center"`, which ConfirmSheet now uses on desktop.
+- **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs
+  gains `kind="contained"`; Meter gains `shape="ring"`.
 - **Display type:** Saira Semi Condensed for page titles (28/32) and the new `Hero` banner (40px, 64px from
   tablet up, in capitals), with `DitherBackdrop`, a dependency-free WebGL pixel swirl in neutral tokens.
 - **Docs:** left navigation, and one page per component with a playground and controls.

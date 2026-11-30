@@ -8,8 +8,10 @@ import { cx } from './cx';
  * @avoid A task that is running. That is progress, not a measurement.
  * @avoid Colouring the fill by status. Charts stay neutral; say the status in words or with a Badge.
  * @avoid Hiding the number. The bar is the picture, the number is the fact.
+ * @use `shape="ring"` for a single headline figure in a tile or summary, with a short `valueText` such as "64%".
  * @a11y `role="meter"` with min, max and current value, named by its label.
  * @a11y `valueText` is what a screen reader says, so write it as a person would: "38 of 42".
+ * @a11y The ring follows the same rule as the bar: an outlined track, a solid fill inset 2px, and the number written in the middle.
  * @example
  * <Meter label="Resources with an owner" value={38} max={42} valueText="38 of 42" />
  * @mistake
@@ -33,14 +35,59 @@ export interface MeterProps {
   max?: number;
   /** The value as written beside the bar and read aloud. Defaults to the number. */
   valueText?: string;
+  /**
+   * `bar` runs across the width with the number beside it; `ring` is a 72px circle with the number inside.
+   * @default "bar"
+   */
+  shape?: 'bar' | 'ring';
   className?: string;
 }
 
-export function Meter({ label, value, min = 0, max = 100, valueText, className }: MeterProps) {
+// Ring geometry in a 72-unit box: an outlined track between r 25 and r 36, and a fill 2 units in from each edge.
+const RING = { outer: 35.5, inner: 25.5, fill: 30.5, width: 5 };
+const CIRCUMFERENCE = 2 * Math.PI * RING.fill;
+
+export function Meter({ label, value, min = 0, max = 100, valueText, shape = 'bar', className }: MeterProps) {
   const id = useId();
   const span = max - min;
   const fraction = span > 0 ? Math.min(1, Math.max(0, (value - min) / span)) : 0;
   const text = valueText ?? String(value);
+  const meter = {
+    role: 'meter',
+    'aria-labelledby': id,
+    'aria-valuemin': min,
+    'aria-valuemax': max,
+    'aria-valuenow': value,
+    'aria-valuetext': text,
+  } as const;
+
+  if (shape === 'ring') {
+    return (
+      <div className={cx('lgd-meter lgd-meter--ring', className)}>
+        <span id={id} className="lgd-meter__label">
+          {label}
+        </span>
+        <div {...meter} className="lgd-meter__ring">
+          <svg viewBox="0 0 72 72" aria-hidden="true" className="lgd-meter__ring-art">
+            <circle cx="36" cy="36" r={RING.outer} className="lgd-meter__ring-track" />
+            <circle cx="36" cy="36" r={RING.inner} className="lgd-meter__ring-track" />
+            <circle
+              cx="36"
+              cy="36"
+              r={RING.fill}
+              strokeWidth={RING.width}
+              strokeDasharray={`${fraction * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+              className="lgd-meter__ring-fill"
+            />
+          </svg>
+          <span className="lgd-meter__ring-value lgd-tabular" aria-hidden="true">
+            {text}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={cx('lgd-meter', className)}>
       <span id={id} className="lgd-meter__label">
@@ -48,12 +95,7 @@ export function Meter({ label, value, min = 0, max = 100, valueText, className }
       </span>
       <div className="lgd-meter__row">
         <div
-          role="meter"
-          aria-labelledby={id}
-          aria-valuemin={min}
-          aria-valuemax={max}
-          aria-valuenow={value}
-          aria-valuetext={text}
+          {...meter}
           className="lgd-meter__track"
           style={{ '--lgd-meter-fraction': fraction } as CSSProperties}
         >

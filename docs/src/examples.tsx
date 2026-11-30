@@ -18,6 +18,8 @@ import {
   Field,
   Hero,
   LinkButton,
+  Notification,
+  NotificationList,
   Radio,
   RadioGroup,
   SearchBar,
@@ -37,6 +39,8 @@ import {
   Segments,
   SelectionBar,
   Sheet,
+  StatusSheet,
+  Steps,
   StatusTile,
   TabPanel,
   Tabs,
@@ -44,6 +48,9 @@ import {
   TileGroup,
   Toast,
   Tooltip,
+  TopNav,
+  TreeView,
+  type TreeNode,
 } from '@legend-ui/react';
 import { AiSuggestion } from '../../patterns/examples/AiSuggestion';
 import { ConfirmOrUndo } from '../../patterns/examples/ConfirmOrUndo';
@@ -189,6 +196,151 @@ function SheetCenterExample({ open: initial }: { open: boolean }) {
       >
         <Field label="Name" defaultValue="vol-0a31f2" hint="Letters, numbers and hyphens." />
       </Sheet>
+    </div>
+  );
+}
+
+function ContainedTabsExample() {
+  const [tab, setTab] = useState('clues');
+  return (
+    <Card>
+      <Tabs
+        id="example-contained"
+        kind="contained"
+        label="Suggestion"
+        items={[
+          { value: 'clues', label: 'Clues' },
+          { value: 'history', label: 'History' },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
+      <TabPanel tabsId="example-contained" value="clues" selected={tab === 'clues'}>
+        <p>CloudTrail, git blame and the cost-centre tag all point to Dana Okafor.</p>
+      </TabPanel>
+      <TabPanel tabsId="example-contained" value="history" selected={tab === 'history'}>
+        <p>Suggested today at 09:14. Not confirmed yet.</p>
+      </TabPanel>
+    </Card>
+  );
+}
+
+const TREE: ReadonlyArray<TreeNode> = [
+  {
+    id: 'production',
+    label: 'production',
+    meta: '38',
+    children: [
+      {
+        id: 'eu-west-1',
+        label: 'eu-west-1',
+        meta: '24',
+        children: [
+          { id: 'vol-0a31f2', label: 'vol-0a31f2', meta: '$412' },
+          { id: 'db-replica-7', label: 'db-replica-7', meta: '$1,180' },
+        ],
+      },
+      { id: 'us-east-1', label: 'us-east-1', meta: '14', children: [{ id: 'logs-export-2023', label: 'logs-export-2023', meta: '$96' }] },
+    ],
+  },
+  { id: 'staging', label: 'staging', meta: '4', children: [{ id: 'fn-resize-thumbs', label: 'fn-resize-thumbs', meta: '$3' }] },
+];
+
+function TreeViewExample() {
+  const [selected, setSelected] = useState('vol-0a31f2');
+  return (
+    <Card flush>
+      <TreeView
+        label="Resources by account"
+        items={TREE}
+        selected={selected}
+        onSelect={setSelected}
+        defaultExpanded={['production', 'eu-west-1']}
+      />
+    </Card>
+  );
+}
+
+function NotificationExample() {
+  const [items, setItems] = useState(['failed', 'confirmed', 'public']);
+  const dismiss = (id: string) => setItems((now) => now.filter((item) => item !== id));
+  return (
+    <Card flush>
+      {items.length === 0 ? (
+        <div className="docs-harness">
+          <p>Nothing new.</p>
+          <div>
+            <Button size="sm" onClick={() => setItems(['failed', 'confirmed', 'public'])}>
+              Show them again
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <NotificationList label="Notifications">
+          {items.includes('failed') ? (
+            <Notification
+              tone="critical"
+              title="3 owners were not notified"
+              time="09:14"
+              unread
+              action={<Button size="sm">Try again</Button>}
+              onDismiss={() => dismiss('failed')}
+            >
+              Slack did not answer. The other 9 messages were sent.
+            </Notification>
+          ) : null}
+          {items.includes('confirmed') ? (
+            <Notification title="Dana Okafor confirmed vol-0a31f2" time="2 min ago" unread onDismiss={() => dismiss('confirmed')} />
+          ) : null}
+          {items.includes('public') ? (
+            <Notification tone="caution" title="logs-export-2023 is still public" time="Yesterday" onDismiss={() => dismiss('public')}>
+              Lee Tanaka owns it now. Ask them to make it private.
+            </Notification>
+          ) : null}
+        </NotificationList>
+      )}
+    </Card>
+  );
+}
+
+function StatusSheetExample({ open: initial }: { open: boolean }) {
+  const [open, setOpen] = useState(initial);
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="lgd-actions">
+      <Button
+        onClick={() => {
+          setFailed(false);
+          setOpen(true);
+        }}
+      >
+        Finish review
+      </Button>
+      <Button
+        onClick={() => {
+          setFailed(true);
+          setOpen(true);
+        }}
+      >
+        Run a failing import
+      </Button>
+      <StatusSheet open={open && !failed} onClose={() => setOpen(false)} tone="success" title="All 42 resources have an owner">
+        <p>The review is complete. Each owner was told by email.</p>
+      </StatusSheet>
+      <StatusSheet
+        open={open && failed}
+        onClose={() => setOpen(false)}
+        tone="critical"
+        title="Import failed for 3 accounts"
+        closeLabel="Close"
+        action={
+          <Button kind="primary" onClick={() => setOpen(false)}>
+            Try again
+          </Button>
+        }
+      >
+        <p>The other 9 accounts imported. The 3 that failed have expired credentials; renew them and try again.</p>
+      </StatusSheet>
     </div>
   );
 }
@@ -605,6 +757,56 @@ export const examples: Example[] = [
       </Card>
     ),
   },
+  {
+    id: 'top-nav',
+    title: 'TopNav',
+    components: ['TopNav'],
+    render: () => (
+      <TopNav
+        brand="Terra One"
+        brandHref="#/components/top-nav"
+        label="Example app"
+        current="#/components/top-nav"
+        links={[
+          { label: 'Resources', href: '#/components/top-nav' },
+          { label: 'Owners', href: '#/components/avatar' },
+          { label: 'Cost', href: '#/components/meter' },
+        ]}
+        actions={
+          <LinkButton href="#/components/link-button" size="sm">
+            Settings
+          </LinkButton>
+        }
+      />
+    ),
+  },
+  { id: 'tabs-contained', title: 'Tabs, contained', render: () => <ContainedTabsExample /> },
+  {
+    id: 'steps',
+    title: 'Steps',
+    components: ['Steps'],
+    render: () => (
+      <Steps
+        label="Claim an unowned resource"
+        current={2}
+        steps={[
+          { label: 'Find', description: 'A scan finds the resource' },
+          { label: 'Suggest', description: 'AI ranks likely owners' },
+          { label: 'Confirm', description: 'A person confirms the owner' },
+          { label: 'Record', description: 'Both sides are kept' },
+        ]}
+      />
+    ),
+  },
+  { id: 'tree-view', title: 'TreeView', components: ['TreeView'], render: () => <TreeViewExample /> },
+  { id: 'notification', title: 'Notification', components: ['Notification', 'NotificationList'], render: () => <NotificationExample /> },
+  {
+    id: 'status-sheet',
+    title: 'StatusSheet',
+    components: ['StatusSheet'],
+    overlay: true,
+    render: ({ open }) => <StatusSheetExample open={open} />,
+  },
   { id: 'segments', title: 'Segments', components: ['Segments'], render: () => <SegmentsExample /> },
   { id: 'tabs', title: 'Tabs and TabPanel', components: ['Tabs', 'TabPanel'], render: () => <TabsExample /> },
   { id: 'sheet', title: 'Sheet', components: ['Sheet'], overlay: true, render: ({ open }) => <SheetExample open={open} /> },
@@ -639,6 +841,7 @@ export const examples: Example[] = [
       <div className="docs-stack">
         <Meter label="Resources with an owner" value={38} max={42} valueText="38 of 42" />
         <Meter label="Monthly budget used" value={64} valueText="64%" />
+        <Meter shape="ring" label="Owned" value={90} valueText="90%" />
       </div>
     ),
   },

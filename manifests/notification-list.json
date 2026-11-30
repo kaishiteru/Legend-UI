@@ -1,0 +1,40 @@
+{
+  "name": "NotificationList",
+  "purpose": "A list of Notifications that the person opens: a bell menu, an inbox, an activity panel.",
+  "category": "Display",
+  "import": "import { NotificationList } from '@legend-ui/react';",
+  "source": "packages/react/src/Notification.tsx",
+  "add": "npx legend-ui add notification",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the list: \"Notifications\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Notifications, newest first."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Inside a flush Card, or as the content of a Sheet opened from a bell button.",
+    "Newest first. Say so in plain text when the list is empty: \"Nothing new.\""
+  ],
+  "whenNotToUse": [
+    "Showing notifications on their own, on top of the page. Use a Toast for Undo and a Note for problems."
+  ],
+  "accessibility": [
+    "A list with an accessible name, so a screen reader says how many notifications there are."
+  ],
+  "example": "<NotificationList label=\"Notifications\">\n  <Notification title=\"Dana Okafor confirmed vol-0a31f2\" time=\"2 min ago\" unread />\n</NotificationList>",
+  "mistake": "// Notifications loose in the page: no list semantics and no dividers.\n<div>\n  <Notification title=\"Owner confirmed\" />\n</div>"
+}

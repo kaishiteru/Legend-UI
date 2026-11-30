@@ -39,14 +39,27 @@
       "description": "The value as written beside the bar and read aloud. Defaults to the number."
     },
     {
+      "name": "shape",
+      "type": "'bar' | 'ring'",
+      "required": false,
+      "default": "bar",
+      "description": "`bar` runs across the width with the number beside it; `ring` is a 72px circle with the number inside."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
     }
   ],
-  "variants": {},
+  "variants": {
+    "shape": [
+      "bar",
+      "ring"
+    ]
+  },
   "whenToUse": [
-    "Progress toward a goal or a share of a whole: \"38 of 42 resources have an owner\"."
+    "Progress toward a goal or a share of a whole: \"38 of 42 resources have an owner\".",
+    "`shape=\"ring\"` for a single headline figure in a tile or summary, with a short `valueText` such as \"64%\"."
   ],
   "whenNotToUse": [
     "A task that is running. That is progress, not a measurement.",
@@ -55,7 +68,8 @@
   ],
   "accessibility": [
     "`role=\"meter\"` with min, max and current value, named by its label.",
-    "`valueText` is what a screen reader says, so write it as a person would: \"38 of 42\"."
+    "`valueText` is what a screen reader says, so write it as a person would: \"38 of 42\".",
+    "The ring follows the same rule as the bar: an outlined track, a solid fill inset 2px, and the number written in the middle."
   ],
   "example": "<Meter label=\"Resources with an owner\" value={38} max={42} valueText=\"38 of 42\" />",
   "mistake": "// No written value and a status colour on the fill.\n<Meter label=\"Coverage\" value={90} className=\"green-fill\" valueText=\"\" />"

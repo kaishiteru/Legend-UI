@@ -53,7 +53,8 @@ function audit(): string[] {
   // their ::before draws; a side-nav link may drop to 32px, but only with a mouse.
   const CONTROLS =
     '.lgd-button, .lgd-segment, .lgd-tab, .lgd-checkbox, .lgd-radio, .lgd-toggle, .lgd-field__input, .lgd-select__input, .lgd-search-bar, ' +
-    '.lgd-search-bar__clear, .lgd-accordion-item__trigger, .lgd-breadcrumbs__link, .lgd-side-nav__link, .lgd-tag__remove, button.lgd-status-tile, .lgd-row__link';
+    '.lgd-search-bar__clear, .lgd-accordion-item__trigger, .lgd-breadcrumbs__link, .lgd-side-nav__link, .lgd-tag__remove, button.lgd-status-tile, .lgd-row__link, ' +
+    '.lgd-top-nav__link, .lgd-top-nav__brand, .lgd-tree__item, .lgd-notification__dismiss';
   const finePointer = matchMedia('(min-width: 48rem) and (pointer: fine)').matches;
   for (const control of scope.querySelectorAll(CONTROLS)) {
     if (!visible(control)) continue;

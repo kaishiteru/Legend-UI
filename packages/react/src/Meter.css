@@ -41,3 +41,42 @@
   font: var(--lgd-type-body);
   font-weight: var(--lgd-font-weight-name);
 }
+
+/* Ring: the same outlined track and inset fill, bent into a circle, with the number in the middle. */
+.lgd-meter--ring {
+  align-items: flex-start;
+}
+
+.lgd-meter__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--lgd-size-ring);
+  height: var(--lgd-size-ring);
+}
+
+.lgd-meter__ring-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.lgd-meter__ring-track {
+  fill: none;
+  stroke: var(--lgd-color-chart-outline);
+  stroke-width: var(--lgd-border-width);
+}
+
+.lgd-meter__ring-fill {
+  fill: none;
+  stroke: var(--lgd-color-chart-fill);
+}
+
+.lgd-meter__ring-value {
+  position: relative;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}

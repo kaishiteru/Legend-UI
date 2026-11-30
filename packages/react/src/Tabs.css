@@ -39,3 +39,23 @@
   gap: var(--lgd-space-12);
   min-width: 0;
 }
+
+/* Contained: the tabs sit in an outlined box, and the selected one is outlined all round. */
+.lgd-tabs--contained {
+  display: inline-flex;
+  max-width: 100%;
+  gap: var(--lgd-space-4);
+  padding: var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+}
+
+.lgd-tabs--contained .lgd-tab {
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border: var(--lgd-border-width-strong) solid transparent;
+  border-radius: var(--lgd-radius-2);
+}
+
+.lgd-tabs--contained .lgd-tab[aria-selected='true'] {
+  border-color: var(--lgd-color-action-text);
+}

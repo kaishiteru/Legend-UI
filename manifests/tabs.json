@@ -37,14 +37,27 @@
       "description": "Called with the newly selected value."
     },
     {
+      "name": "kind",
+      "type": "'underline' | 'contained'",
+      "required": false,
+      "default": "underline",
+      "description": "`underline` sits on a hairline; `contained` sits in an outlined box."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
     }
   ],
-  "variants": {},
+  "variants": {
+    "kind": [
+      "underline",
+      "contained"
+    ]
+  },
   "whenToUse": [
-    "Peer sections that each have their own content: Overview, Evidence, History."
+    "Peer sections that each have their own content: Overview, Evidence, History.",
+    "`kind=\"contained\"` inside a card or panel, where an underline would clash with the card's own edges."
   ],
   "whenNotToUse": [
     "Steps in a flow. Tabs do not imply an order.",
@@ -53,7 +66,8 @@
   "accessibility": [
     "A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.",
     "The selected tab uses `action-text` and an underline, never colour alone and never blue.",
-    "Scrolls sideways at 320px rather than wrapping or shrinking."
+    "Scrolls sideways at 320px rather than wrapping or shrinking.",
+    "`kind=\"contained\"` draws the tabs inside an outlined box; the selected tab gets a full outline instead of an underline."
   ],
   "example": "<Tabs\n  id=\"resource\"\n  label=\"Resource\"\n  items={[{ value: 'evidence', label: 'Evidence' }, { value: 'history', label: 'History' }]}\n  value={tab}\n  onChange={setTab}\n/>\n<TabPanel tabsId=\"resource\" value=\"evidence\" selected={tab === 'evidence'}>...</TabPanel>\n<TabPanel tabsId=\"resource\" value=\"history\" selected={tab === 'history'}>...</TabPanel>",
   "mistake": "// Tabs with no TabPanels: a screen reader is told about panels that do not exist.\n<Tabs id=\"resource\" label=\"Resource\" items={items} value={tab} onChange={setTab} />\n{tab === 'evidence' && <div>...</div>}"

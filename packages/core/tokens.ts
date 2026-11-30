@@ -220,6 +220,12 @@ export const tokens = {
     "value": "16px",
     "description": "Meter track height"
   },
+  "size.ring": {
+    "type": "dimension",
+    "var": "--lgd-size-ring",
+    "value": "72px",
+    "description": "Diameter of a ring Meter"
+  },
   "size.page": {
     "type": "dimension",
     "var": "--lgd-size-page",

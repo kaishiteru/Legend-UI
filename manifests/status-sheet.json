@@ -1,0 +1,77 @@
+{
+  "name": "StatusSheet",
+  "purpose": "Tells the person how something big turned out, and waits until they have read it.",
+  "category": "Overlays",
+  "import": "import { StatusSheet } from '@legend-ui/react';",
+  "source": "packages/react/src/StatusSheet.tsx",
+  "add": "npx legend-ui add status-sheet",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the sheet is showing."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when the person closes it. Set `open` to false here."
+    },
+    {
+      "name": "tone",
+      "type": "'success' | 'caution' | 'critical'",
+      "required": true,
+      "description": "How it turned out."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The outcome, in plain words: \"Import failed for 3 accounts\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What happened and what to do next."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A primary Button for the next step. The close button then becomes secondary."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "default": "Done",
+      "description": "Label of the close button."
+    }
+  ],
+  "variants": {
+    "tone": [
+      "success",
+      "caution",
+      "critical"
+    ]
+  },
+  "whenToUse": [
+    "The end of a long or important flow: a review finished, an import failed, a migration needs a look.",
+    "`success` only when a real goal was reached. Green means a goal, not \"nothing went wrong\".",
+    "Pass a primary `action` for the obvious next step, such as \"Try again\" or \"Open the report\"."
+  ],
+  "whenNotToUse": [
+    "Small, reversible actions. Use a Toast with Undo.",
+    "Asking before an action. That is a ConfirmSheet.",
+    "Problems the person can fix on the page. Use a Note there instead of interrupting."
+  ],
+  "accessibility": [
+    "A centred modal on desktop and a bottom sheet on phones, named by its title. `critical` and `caution` are alert dialogs.",
+    "The tone is announced in words and shown by icon shape as well as colour.",
+    "Focus starts on the close button, and Escape closes it."
+  ],
+  "example": "<StatusSheet open={done} onClose={() => setDone(false)} tone=\"success\" title=\"All 42 resources have an owner\">\n  The review is complete. Each owner was told by email.\n</StatusSheet>",
+  "mistake": "// Green for something that is only \"not broken\": save success for a goal reached.\n<StatusSheet open tone=\"success\" title=\"Settings saved\" onClose={close} />"
+}

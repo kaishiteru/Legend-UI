@@ -1,0 +1,50 @@
+{
+  "name": "Steps",
+  "purpose": "Shows where the person is in a flow with a fixed number of steps.",
+  "category": "Navigation",
+  "import": "import { Steps } from '@legend-ui/react';",
+  "source": "packages/react/src/Steps.tsx",
+  "add": "npx legend-ui add steps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the flow: \"Claim a resource\"."
+    },
+    {
+      "name": "steps",
+      "type": "ReadonlyArray<{ label: string; description?: string }>",
+      "required": true,
+      "description": "The steps in order. A short label each, and an optional line of detail."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": true,
+      "description": "The index of the current step, from 0. Steps before it are done. Use `steps.length` when all are done."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Flows of three to six steps that happen in order: set up, claim, review.",
+    "Above the content of the current step, so people know how far they have to go."
+  ],
+  "whenNotToUse": [
+    "Steps that can be done in any order. Use Tabs or a checklist.",
+    "As navigation. Steps are not links; move between them with the flow's own buttons.",
+    "Green for finished steps. A step done is not a goal reached; save green for the end of the flow."
+  ],
+  "accessibility": [
+    "An ordered list named by its label. The current step has `aria-current=\"step\"`; the others are announced as done or to do.",
+    "State shows by shape as well as colour: a tick for done, a heavy ring for current, a thin ring for to do.",
+    "A column on phones and a row from tablet width up."
+  ],
+  "example": "<Steps\n  label=\"Claim a resource\"\n  current={1}\n  steps={[{ label: 'Find' }, { label: 'Suggest' }, { label: 'Confirm' }, { label: 'Record' }]}\n/>",
+  "mistake": "// Steps used as tabs: clicking a step skips the work in between.\n<Steps label=\"Setup\" current={step} steps={steps} onClick={jumpTo} />"
+}

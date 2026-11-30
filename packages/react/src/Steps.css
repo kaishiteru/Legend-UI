@@ -1,0 +1,129 @@
+/* Phone first: a column, with a line running down from each marker to the next. */
+.lgd-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.lgd-step {
+  display: grid;
+  grid-template-columns: var(--lgd-size-avatar-sm) minmax(0, 1fr);
+  column-gap: var(--lgd-space-12);
+}
+
+.lgd-step__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lgd-space-4);
+}
+
+.lgd-step__marker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-avatar-sm);
+  height: var(--lgd-size-avatar-sm);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: 50%;
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
+  font-variant-numeric: tabular-nums;
+}
+
+.lgd-step__marker svg {
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+.lgd-step__line {
+  flex: 1;
+  width: 0;
+  border-left: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+}
+
+.lgd-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+  padding-bottom: var(--lgd-space-24);
+  overflow-wrap: anywhere;
+}
+
+.lgd-step:last-child .lgd-step__text {
+  padding-bottom: 0;
+}
+
+.lgd-step__label {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-name);
+  line-height: var(--lgd-size-avatar-sm);
+}
+
+.lgd-step__description {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Done: a filled marker with a tick, and a solid line on to the next step. */
+.lgd-step--done .lgd-step__marker {
+  border-color: var(--lgd-color-fg-strong);
+  background: var(--lgd-color-fg-strong);
+  color: var(--lgd-color-page);
+}
+
+.lgd-step--done .lgd-step__line {
+  border-color: var(--lgd-color-fg-strong);
+}
+
+.lgd-step--done .lgd-step__label {
+  color: var(--lgd-color-fg);
+}
+
+/* Current: a heavy ring and the strongest text. */
+.lgd-step--current .lgd-step__marker {
+  border: var(--lgd-border-width-strong) solid var(--lgd-color-fg-strong);
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-step--current .lgd-step__label {
+  color: var(--lgd-color-fg-strong);
+}
+
+/* Tablet and up: a row, with the line running across to the next marker. */
+@media (min-width: 48rem) {
+  .lgd-steps {
+    flex-direction: row;
+    gap: var(--lgd-space-8);
+  }
+
+  .lgd-step {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--lgd-space-8);
+    min-width: 0;
+  }
+
+  .lgd-step__track {
+    flex-direction: row;
+    gap: var(--lgd-space-8);
+  }
+
+  .lgd-step__line {
+    width: auto;
+    height: 0;
+    border-top: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+    border-left: 0;
+  }
+
+  .lgd-step--done .lgd-step__line {
+    border-top-color: var(--lgd-color-fg-strong);
+  }
+
+  .lgd-step__text {
+    padding: 0 var(--lgd-space-16) 0 0;
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "TopNav",
+  "purpose": "The bar across the top of an app: brand, a few main links and one or two actions.",
+  "category": "Navigation",
+  "import": "import { TopNav } from '@legend-ui/react';",
+  "source": "packages/react/src/TopNav.tsx",
+  "add": "npx legend-ui add top-nav",
+  "props": [
+    {
+      "name": "brand",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The product name or logo. Links to `brandHref`."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "required": false,
+      "default": "/",
+      "description": "Where the brand links to."
+    },
+    {
+      "name": "links",
+      "type": "ReadonlyArray<{ label: string; href: string }>",
+      "required": true,
+      "description": "Up to six main destinations."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The `href` of the page the person is on."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One or two secondary actions on the right, such as Settings or a profile link."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Main",
+      "description": "Accessible name of the navigation landmark."
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "required": false,
+      "default": "Menu",
+      "description": "Text of the phone menu button and the title of its Sheet."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Products with up to six top-level destinations and no need for groups.",
+    "On phones it collapses to the brand and a Menu button that opens the links in a Sheet."
+  ],
+  "whenNotToUse": [
+    "More than six links, or links that fall into groups. Use SideNav.",
+    "A primary Button in `actions`. The page below owns the one primary action.",
+    "Search, filters or page titles in the bar. They belong to the page."
+  ],
+  "accessibility": [
+    "A `header` holding a `nav` landmark with an accessible name. The current page has `aria-current=\"page\"`.",
+    "The current link is shown by a bar and weight as well as colour.",
+    "On phones the Menu button opens a modal Sheet; focus moves into it and returns on close."
+  ],
+  "example": "<TopNav\n  brand=\"Terra One\"\n  current=\"/resources\"\n  links={[\n    { label: 'Resources', href: '/resources' },\n    { label: 'Owners', href: '/owners' },\n  ]}\n  actions={<LinkButton href=\"/settings\" size=\"sm\">Settings</LinkButton>}\n/>",
+  "mistake": "// Nine links: on a laptop they scroll sideways, and the groups are lost. Use SideNav.\n<TopNav brand=\"Terra One\" links={nineLinks} />"
+}

@@ -1,0 +1,102 @@
+.lgd-notification-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lgd-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lgd-space-12);
+  padding: var(--lgd-space-12) var(--lgd-space-16);
+}
+
+.lgd-notification + .lgd-notification {
+  border-top: var(--lgd-border-width) solid var(--lgd-color-border);
+}
+
+/* The mark column is always there, so titles line up whether or not a row has a mark. */
+.lgd-notification__mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-icon);
+  height: var(--lgd-line-height-name);
+}
+
+.lgd-notification__mark svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.lgd-notification--caution .lgd-notification__mark {
+  color: var(--lgd-color-caution);
+}
+
+.lgd-notification--critical .lgd-notification__mark {
+  color: var(--lgd-color-critical);
+}
+
+/* Unread and neutral: a dot. */
+.lgd-notification--unread.lgd-notification--neutral .lgd-notification__mark::before {
+  width: var(--lgd-space-8);
+  height: var(--lgd-space-8);
+  border-radius: 50%;
+  background: var(--lgd-color-fg-strong);
+  content: '';
+}
+
+.lgd-notification__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lgd-notification__title {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-name);
+  font-weight: var(--lgd-font-weight-body);
+}
+
+.lgd-notification--unread .lgd-notification__title {
+  color: var(--lgd-color-fg-strong);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-notification__body {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+.lgd-notification__time {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-notification__action {
+  padding-top: var(--lgd-space-4);
+}
+
+.lgd-notification__dismiss {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-control);
+  height: var(--lgd-size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--lgd-radius-6);
+  background: none;
+  color: var(--lgd-color-action-text);
+  cursor: pointer;
+}
+
+.lgd-notification__dismiss svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
