@@ -243,7 +243,7 @@ function Tokens() {
         lede="One source of truth, tokens/legend.tokens.json, built to CSS variables. Components never hold a raw value."
       />
       <Section heading="Colour">
-        <p>Red is critical or failed. Amber is caution. Green is a goal reached. Purple marks things you can press. Everything else is neutral.</p>
+        <p>Red is critical or failed. Yellow is caution. Green is a goal reached. Orange, the Dreamcast orange of legendary loot, marks things you can press. Everything else is neutral.</p>
         <Card flush>
           <LeadList>
             {group('color').map(([name, token]) => (
@@ -421,7 +421,9 @@ function PatternPage({ id }: { id: string }) {
       <PageHead eyebrow="Patterns" title={pattern.title} lede={pattern.summary} />
       {example ? (
         <Section heading="Working example">
-          <Card key={id}>{example.render({ open: false })}</Card>
+          <div key={id} className="docs-stage docs-stage--padded">
+            {example.render({ open: false })}
+          </div>
         </Section>
       ) : null}
       <Prose markdown={pattern.body} />
@@ -437,9 +439,9 @@ function Proof() {
         title="Ownership flow"
         lede="The ownership flow, built on Legend UI alone. Open a resource to see the AI suggestion and its evidence, or select rows for bulk actions."
       />
-      <Card flush>
+      <div className="docs-stage">
         <OwnershipScreen as="div" />
-      </Card>
+      </div>
     </>
   );
 }

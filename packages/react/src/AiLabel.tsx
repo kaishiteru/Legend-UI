@@ -9,7 +9,7 @@ import { cx } from './cx';
  * @avoid Content a person wrote or a rule computed.
  * @avoid As a button or a brand mark. It is a label, nothing more.
  * @a11y Reads as "AI generated" to a screen reader.
- * @a11y Neutral colour: purple is kept for things you can press.
+ * @a11y Neutral colour: orange is kept for things you can press.
  * @example
  * <h2>Suggested owner <AiLabel /></h2>
  * @mistake

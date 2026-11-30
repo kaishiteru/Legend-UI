@@ -23,7 +23,7 @@
   ],
   "accessibility": [
     "Reads as \"AI generated\" to a screen reader.",
-    "Neutral colour: purple is kept for things you can press."
+    "Neutral colour: orange is kept for things you can press."
   ],
   "example": "<h2>Suggested owner <AiLabel /></h2>",
   "mistake": "// AI text with no label, so it reads as fact.\n<h2>Owner</h2>\n<p>{aiGuess.name}</p>"

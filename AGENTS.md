@@ -5,7 +5,7 @@ component you use; `llms.txt` lists them all.
 
 1. Use tokens. Never write a raw colour, spacing or font-size value.
    Check: `legend/no-raw-color`, `legend/spacing-scale`, `legend/font-size-roles` (ESLint and Stylelint).
-2. Use only red, amber, green and purple, with the meanings in BRIEF.md. Everything else is neutral.
+2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
    Check: `legend/no-raw-color`, and the contrast check on every token pair.
 3. Add a Badge only when the person must act on it.
    Check: `legend/badge-tone`.

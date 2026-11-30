@@ -13,9 +13,12 @@
   gap: var(--lgd-space-8);
 }
 
+/* Eyebrows are small capitals, spaced a little so they stay readable. */
 .lgd-page-head__eyebrow {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .lgd-page-head__title {

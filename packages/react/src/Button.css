@@ -1,4 +1,5 @@
 .lgd-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -15,37 +16,67 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--lgd-duration-fast);
+  transition:
+    border-color var(--lgd-duration-fast),
+    background-color var(--lgd-duration-fast),
+    box-shadow var(--lgd-duration-fast);
 }
 
-.lgd-button:hover {
+.lgd-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lgd-space-8);
+}
+
+/* Secondary (the default): a stronger outline and a faint fill under the pointer. */
+.lgd-button:not(:disabled):not([data-loading]):hover {
   border-color: var(--lgd-color-fg-strong);
+  background: var(--lgd-color-hover);
 }
 
-.lgd-button--primary,
-.lgd-button--primary:hover {
+/* Pressed: the button sinks by a pixel. */
+.lgd-button:not(:disabled):not([data-loading]):active {
+  transform: translateY(var(--lgd-border-width));
+}
+
+/* Primary: Dreamcast orange. Brighter under the pointer, with a soft glow like loot on the ground. */
+.lgd-button--primary {
   border-color: var(--lgd-color-action);
   background: var(--lgd-color-action);
   color: var(--lgd-color-on-action);
 }
 
-.lgd-button--primary:hover,
-.lgd-button--quiet:hover {
-  text-decoration: underline;
+.lgd-button--primary:not(:disabled):not([data-loading]):hover {
+  border-color: var(--lgd-color-action-hover);
+  background: var(--lgd-color-action-hover);
+  box-shadow: var(--lgd-shadow-glow);
 }
 
-.lgd-button--quiet,
-.lgd-button--quiet:hover {
+/* Keyboard focus keeps the ring and adds the same glow, so focus reads as strongly as hover. */
+.lgd-button--primary:focus-visible {
+  box-shadow: var(--lgd-shadow-glow);
+}
+
+/* Quiet: text only. An underline under the pointer; no fill, so its text keeps full contrast. */
+.lgd-button--quiet {
   border-color: transparent;
   color: var(--lgd-color-action-text);
 }
 
+.lgd-button--quiet:not(:disabled):not([data-loading]):hover {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+}
+
+/* Destructive: red outline and text, with the faint fill under the pointer. */
 .lgd-button--destructive {
   border-color: var(--lgd-color-critical);
   color: var(--lgd-color-critical);
 }
 
-.lgd-button--destructive:hover {
+.lgd-button--destructive:not(:disabled):not([data-loading]):hover {
   border-color: var(--lgd-color-critical);
   text-decoration: underline;
 }
@@ -55,9 +86,37 @@
   cursor: not-allowed;
 }
 
+/* Loading: the label turns invisible but keeps its width, and a spinner takes its place. */
+.lgd-button[data-loading] {
+  cursor: progress;
+}
+
+.lgd-button[data-loading] .lgd-button__label {
+  opacity: 0;
+}
+
+.lgd-button__spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lgd-button__spinner svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  animation: lgd-spin 800ms linear infinite;
+}
+
+@keyframes lgd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Compact: 32px tall, with the touch target stretched back to 44px. */
 .lgd-button--sm {
-  position: relative;
   min-height: var(--lgd-size-control-sm);
   padding: var(--lgd-space-4) var(--lgd-space-12);
 }

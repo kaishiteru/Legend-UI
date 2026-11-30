@@ -1,8 +1,17 @@
-import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes } from 'react';
+import { CircleNotch } from '@phosphor-icons/react';
+import {
+  forwardRef,
+  useEffect,
+  useRef,
+  useState,
+  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+} from 'react';
 import { cx } from './cx';
 
 /**
- * @purpose Starts an action. Purple marks the one thing the view most wants you to press.
+ * @purpose Starts an action. Orange marks the one thing the view most wants you to press.
  * @category Actions
  * @use The main action of a view (`primary`, once per view).
  * @use Any other action (`secondary`), or a low-weight one such as Cancel or Clear (`quiet`).
@@ -14,15 +23,18 @@ import { cx } from './cx';
  * @a11y `size="sm"` is 32px tall for dense toolbars; its touch target still reaches 44px.
  * @a11y An icon-only button needs an `aria-label`.
  * @a11y Defaults to `type="button"` so it never submits a form by accident.
+ * @a11y Every kind has a hover and a pressed state, and keyboard focus shows a ring; the primary button also glows.
+ * @a11y While loading it shows a spinner, ignores clicks and is announced as busy ("Loading"), but stays focusable so focus is not lost.
+ * @use Return a promise from `onClick` and the button shows its loading state until the promise settles.
  * @example
- * <Button kind="primary" onClick={confirmOwner}>Confirm owner</Button>
+ * <Button kind="primary" onClick={() => api.confirmOwner(id)}>Confirm owner</Button>
  * @mistake
  * // Two primaries compete, and the destructive one has no safety net.
  * <Button kind="primary">Save</Button>
  * <Button kind="primary">Notify</Button>
  * <Button kind="destructive" onClick={deleteNow}>Delete</Button>
  */
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
   /**
    * Visual weight and meaning.
    * @default "secondary"
@@ -33,13 +45,76 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * @default "md"
    */
   size?: 'md' | 'sm';
+  /**
+   * Shows a spinner and ignores clicks. Set it yourself, or return a promise from `onClick`.
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * What a screen reader hears while loading.
+   * @default "Loading"
+   */
+  loadingLabel?: string;
+  /** Called on click. Return a promise to show the loading state until it settles. */
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void | Promise<unknown>;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { kind = 'secondary', size = 'md', type = 'button', className, ...rest },
+  { kind = 'secondary', size = 'md', type = 'button', loading = false, loadingLabel = 'Loading', onClick, className, children, ...rest },
   ref,
 ) {
-  return <button ref={ref} type={type} className={cx('lgd-button', `lgd-button--${kind}`, size === 'sm' && 'lgd-button--sm', className)} {...rest} />;
+  const [pending, setPending] = useState(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  const busy = loading || pending;
+
+  function handleClick(event: MouseEvent<HTMLButtonElement>) {
+    // Busy buttons stay focusable, so they also have to refuse the click themselves.
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
+    const result = onClick?.(event);
+    if (result && typeof (result as Promise<unknown>).then === 'function') {
+      setPending(true);
+      (result as Promise<unknown>).finally(() => {
+        if (mounted.current) setPending(false);
+      });
+    }
+  }
+
+  return (
+    <button
+      ref={ref}
+      type={type}
+      aria-disabled={busy || undefined}
+      aria-busy={busy || undefined}
+      data-loading={busy ? '' : undefined}
+      className={cx('lgd-button', `lgd-button--${kind}`, size === 'sm' && 'lgd-button--sm', className)}
+      onClick={handleClick}
+      {...rest}
+    >
+      {busy ? (
+        <span className="lgd-button__spinner" aria-hidden="true">
+          <CircleNotch weight="bold" />
+        </span>
+      ) : null}
+      <span className="lgd-button__label">{children}</span>
+      {/* The space sits between the spans, where it survives, so the name reads "Save Loading". */}
+      {busy ? (
+        <>
+          {' '}
+          <span className="lgd-visually-hidden">{loadingLabel}</span>
+        </>
+      ) : null}
+    </button>
+  );
 });
 
 /**

@@ -65,7 +65,7 @@
   ],
   "accessibility": [
     "A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.",
-    "The selected tab uses `action-text` and an underline, never colour alone and never blue.",
+    "The selected tab uses `action-text` and an underline, never colour alone.",
     "Scrolls sideways at 320px rather than wrapping or shrinking.",
     "`kind=\"contained\"` draws the tabs inside an outlined box; the selected tab gets a full outline instead of an underline."
   ],

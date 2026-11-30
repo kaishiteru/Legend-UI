@@ -234,6 +234,12 @@
   font: var(--lgd-type-caption);
 }
 
+/* An eyebrow, so capitals. Control labels below it stay as written: they are prop names. */
+.docs-controls__heading {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .docs-control {
   display: flex;
   flex-direction: column;
@@ -252,7 +258,6 @@
   isolation: isolate;
   height: calc(var(--lgd-size-tile) * 5);
   overflow: hidden;
-  border: var(--lgd-border-width) solid var(--lgd-color-border);
   border-radius: var(--lgd-radius-12);
 }
 
@@ -310,6 +315,7 @@
   font: var(--lgd-type-caption);
   font-weight: var(--lgd-font-weight-name);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .docs-rule__check code,
@@ -340,4 +346,18 @@
   .docs-changes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* The stage: a plain grey box behind examples. No border, so it never looks like part of the component. */
+.docs-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--lgd-radius-12);
+  background: var(--lgd-color-stage);
+}
+
+.docs-stage--padded {
+  gap: var(--lgd-space-12);
+  padding: var(--lgd-space-24) var(--lgd-space-16);
 }

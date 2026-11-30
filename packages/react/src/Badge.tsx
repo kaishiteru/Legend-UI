@@ -20,7 +20,7 @@ import { cx } from './cx';
  */
 export interface BadgeProps {
   /**
-   * What the chip means. Red is critical or failed, amber is caution, green is a goal reached.
+   * What the chip means. Red is critical or failed, yellow is caution, green is a goal reached.
    * @default "neutral"
    */
   tone?: 'critical' | 'caution' | 'success' | 'neutral';

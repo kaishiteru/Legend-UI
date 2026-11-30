@@ -76,7 +76,10 @@ function ButtonExample() {
   const [asking, setAsking] = useState(false);
   return (
     <div className="lgd-actions">
-      <Button kind="primary">Confirm owner</Button>
+      {/* Returns a promise, so the button shows its loading state for a moment. */}
+      <Button kind="primary" onClick={() => new Promise((resolve) => setTimeout(resolve, 1500))}>
+        Confirm owner
+      </Button>
       <Button>Ask someone else</Button>
       <Button kind="quiet">Not now</Button>
       <Button kind="destructive" onClick={() => setAsking(true)}>

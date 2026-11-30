@@ -12,6 +12,11 @@ First release.
 - **More components:** Accordion, AccordionItem, ButtonGroup, LinkButton, RadioGroup, Radio, Toggle, Select,
   SearchBar, Divider, Tag, Breadcrumbs and SideNav. Button gains `size="sm"`; Sheet gains
   `placement="center"`, which ConfirmSheet now uses on desktop.
+- **Colour:** the action colour is now Dreamcast orange, the colour of legendary loot (`#ed8432` in dark).
+  Caution moves from amber to yellow so it is never mistaken for something you can press.
+- **Button states:** every button has hover, pressed and focus states; the primary button glows orange on hover
+  and focus. A new loading state shows a spinner and ignores clicks, set with `loading` or by returning a
+  promise from `onClick`.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs
   gains `kind="contained"`; Meter gains `shape="ring"`.
 - **Display type:** Saira Semi Condensed for page titles (28/32) and the new `Hero` banner (40px, 64px from

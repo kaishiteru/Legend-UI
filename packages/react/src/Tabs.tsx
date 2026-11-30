@@ -9,7 +9,7 @@ import { cx } from './cx';
  * @avoid Two or three short filter options. Use Segments.
  * @use `kind="contained"` inside a card or panel, where an underline would clash with the card's own edges.
  * @a11y A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.
- * @a11y The selected tab uses `action-text` and an underline, never colour alone and never blue.
+ * @a11y The selected tab uses `action-text` and an underline, never colour alone.
  * @a11y Scrolls sideways at 320px rather than wrapping or shrinking.
  * @a11y `kind="contained"` draws the tabs inside an outlined box; the selected tab gets a full outline instead of an underline.
  * @example

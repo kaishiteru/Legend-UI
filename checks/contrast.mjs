@@ -4,7 +4,7 @@ import { readTokens } from '../tokens/build.mjs';
 
 const TEXT = 4.5;
 const NON_TEXT = 3;
-const BACKGROUNDS = ['page', 'surface'];
+const BACKGROUNDS = ['page', 'surface', 'stage'];
 
 /** [foreground, background, minimum, what it is used for] */
 const PAIRS = [
@@ -12,6 +12,9 @@ const PAIRS = [
     BACKGROUNDS.map((bg) => [fg, bg, TEXT, 'text']),
   ),
   ['on-action', 'action', TEXT, 'primary button label'],
+  ['on-action', 'action-hover', TEXT, 'primary button label under the pointer'],
+  ['fg-strong', 'hover', TEXT, 'secondary button label under the pointer'],
+  ['critical', 'hover', TEXT, 'destructive button label under the pointer'],
   ...['border-strong', 'action', 'action-text', 'critical', 'caution', 'success', 'chart-fill', 'chart-outline'].flatMap((fg) =>
     BACKGROUNDS.map((bg) => [fg, bg, NON_TEXT, 'boundary, icon or mark']),
   ),

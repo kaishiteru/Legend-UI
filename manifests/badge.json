@@ -11,7 +11,7 @@
       "type": "'critical' | 'caution' | 'success' | 'neutral'",
       "required": false,
       "default": "neutral",
-      "description": "What the chip means. Red is critical or failed, amber is caution, green is a goal reached."
+      "description": "What the chip means. Red is critical or failed, yellow is caution, green is a goal reached."
     },
     {
       "name": "children",

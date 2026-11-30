@@ -51,22 +51,29 @@
   "color.action": {
     "type": "color",
     "var": "--lgd-color-action",
-    "dark": "#a067da",
-    "light": "#8f5ccf",
-    "description": "Fill of the primary button"
+    "dark": "#ed8432",
+    "light": "#d26a1c",
+    "description": "Fill of the primary button. Dreamcast orange: the colour of legendary loot."
+  },
+  "color.action-hover": {
+    "type": "color",
+    "var": "--lgd-color-action-hover",
+    "dark": "#f39a55",
+    "light": "#c4601a",
+    "description": "Fill of the primary button under the pointer"
   },
   "color.on-action": {
     "type": "color",
     "var": "--lgd-color-on-action",
     "dark": "#000000",
-    "light": "#ffffff",
+    "light": "#000000",
     "description": "Text and icons on the action fill"
   },
   "color.action-text": {
     "type": "color",
     "var": "--lgd-color-action-text",
-    "dark": "#b48aea",
-    "light": "#7b42bc",
+    "dark": "#ed8432",
+    "light": "#b35309",
     "description": "Links, selected tab, focus ring"
   },
   "color.critical": {
@@ -79,9 +86,9 @@
   "color.caution": {
     "type": "color",
     "var": "--lgd-color-caution",
-    "dark": "#fe9a00",
-    "light": "#bb4d00",
-    "description": "Needs a look"
+    "dark": "#facc15",
+    "light": "#8a6a00",
+    "description": "Needs a look. Yellow, so it is never mistaken for the orange of things you can press."
   },
   "color.success": {
     "type": "color",
@@ -103,6 +110,20 @@
     "dark": "#a8a8a8",
     "light": "#525252",
     "description": "Chart tracks"
+  },
+  "color.stage": {
+    "type": "color",
+    "var": "--lgd-color-stage",
+    "dark": "#161616",
+    "light": "#ffffff",
+    "description": "Behind a component shown as an example, in docs and galleries. No border, so the box is never mistaken for part of the component. White in light theme, where a grey would drop orange text below 4.5:1."
+  },
+  "color.hover": {
+    "type": "color",
+    "var": "--lgd-color-hover",
+    "dark": "#1f1f1f",
+    "light": "#e8e8e8",
+    "description": "Background of a secondary or destructive button under the pointer"
   },
   "color.scrim": {
     "type": "color",
@@ -411,6 +432,25 @@
       "spread": "0px"
     },
     "description": "Only for things that float above the page: sheets, toasts, tooltips"
+  },
+  "shadow.glow": {
+    "type": "shadow",
+    "var": "--lgd-shadow-glow",
+    "dark": {
+      "color": "#ed843280",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "16px",
+      "spread": "0px"
+    },
+    "light": {
+      "color": "#d26a1c66",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "16px",
+      "spread": "0px"
+    },
+    "description": "The primary button under the pointer or keyboard focus: a soft orange glow, like loot on the ground"
   },
   "duration.fast": {
     "type": "duration",

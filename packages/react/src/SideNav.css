@@ -16,6 +16,8 @@
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
   font-weight: var(--lgd-font-weight-name);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .lgd-side-nav__list {

@@ -48,16 +48,18 @@ These starting values were measured from Terra One. Check contrast again before 
 | `fg-strong` | `#f4f4f4` | `#161616` | Titles, names, values |
 | `fg` | `#e0e0e0` | `#393939` | Body text |
 | `fg-faint` | `#a8a8a8` | `#525252` | Captions and metadata |
-| `action` | `#a067da` | `#8f5ccf` | Fill of the primary button |
-| `action-text` | `#b48aea` | `#7b42bc` | Links, selected tab, focus ring |
+| `action` | `#ed8432` | `#d26a1c` | Fill of the primary button |
+| `action-hover` | `#f39a55` | `#c4601a` | Primary button under the pointer |
+| `action-text` | `#ed8432` | `#b35309` | Links, selected tab, focus ring |
 | `critical` | `#ff6467` | `#c10007` | Critical or failed |
-| `caution` | `#fe9a00` | `#bb4d00` | Needs a look |
+| `caution` | `#facc15` | `#8a6a00` | Needs a look |
 | `success` | `#00d492` | `#007a55` | Goal reached |
 | `chart-fill` | `#f4f4f4` | `#161616` | Chart marks |
 | `chart-outline` | `#a8a8a8` | `#525252` | Chart tracks |
 
-**The colour rule.** Red means critical or failed. Amber means caution. Green means a goal was reached. Purple marks
-things you can press. Everything else is neutral. No other hues, and no colour used for decoration.
+**The colour rule.** Red means critical or failed. Yellow means caution. Green means a goal was reached. Orange marks
+things you can press: the Dreamcast orange of legendary loot. Everything else is neutral. No other hues, and no colour
+used for decoration.
 
 ### Space
 
@@ -78,14 +80,17 @@ title of a hero banner in capitals. Monospace only inside code.
 | Heading | 16 / 24 | 600 | Section headings |
 | Name | 15 / 22 | 600 | The first thing to read in a row |
 | Body | 14 / 20 | 400 | Everything you read |
-| Caption | 12 / 16 | 400 | Sources, times, eyebrows |
+| Caption | 12 / 16 | 400 | Sources, times, eyebrows (eyebrows and group headings in capitals) |
 
 Numbers that line up use tabular figures.
 
 ### Shape
 
 Radius: `2px` (tiles, charts), `6px` (controls), `8px`, `12px` (cards). Borders are 1px. Shadows only on things that
-float above the page (sheets, toasts, tooltips).
+float above the page (sheets, toasts, tooltips), with one exception: the primary button glows orange under the pointer
+and on keyboard focus.
+
+Every button has a hover, a pressed and a focus state, and a loading state that shows a spinner and ignores clicks.
 
 ### Layout
 
@@ -104,7 +109,7 @@ Build in this order. Each one ships with its accessibility behaviour, a manifest
 | `AiLabel` | The spark icon and "AI". Sits beside any AI-written heading or draft. |
 | `Card`, `Section`, `PageHead` | The page skeleton: eyebrow, title, lede, then sections 32px apart. |
 | `Row` and `LeadRow` | List rows, including the 88px lead column. |
-| `Segments`, `Tabs` | Switching views. Selected state uses `action-text`, never blue. |
+| `Segments`, `Tabs` | Switching views. Selected state uses `action-text`, never another hue. |
 | `Sheet` | Bottom sheet on phones, side panel on desktop. Traps focus, closes on Escape. |
 | `Toast` with Undo | Stays until dismissed when it is the only way back; otherwise 10 seconds. Never covers a sheet. |
 | `ConfirmSheet` | Title is a question about the action. Button repeats the action. Cancel always present. |
@@ -154,7 +159,7 @@ Written recipes with working examples, in `patterns/`:
 # Rules for agents working with Legend UI
 
 1. Use tokens. Never write a raw colour, spacing or font-size value.
-2. Use only red, amber, green and purple, with the meanings in BRIEF.md. Everything else is neutral.
+2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
 3. Add a Badge only when the person must act on it.
 4. Keep one left edge per screen. Use LeadRow for label-and-text lists.
 5. One primary Button per view.

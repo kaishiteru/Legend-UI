@@ -51,7 +51,7 @@ function SheetPreview(props: Record<string, any>) {
 
 const definitions: Record<string, Definition> = {
   Button: {
-    props: { kind: 'primary', size: 'md', disabled: false },
+    props: { kind: 'primary', size: 'md', loading: false, disabled: false },
     children: 'Confirm owner',
     render: (props) => <Button {...props}>Confirm owner</Button>,
   },
@@ -218,7 +218,7 @@ export function Playground({ manifest }: { manifest: Manifest }) {
       <div>
         <Segments label="Show" options={VIEWS} value={view} onChange={setView} />
       </div>
-      <Card flush>
+      <div className="docs-stage">
         {view === 'preview' ? (
           <div className={definition && !definition.block ? 'docs-preview docs-preview--inline' : 'docs-preview'}>{preview}</div>
         ) : (
@@ -240,7 +240,7 @@ export function Playground({ manifest }: { manifest: Manifest }) {
             ))}
           </div>
         ) : null}
-      </Card>
+      </div>
     </>
   );
 }

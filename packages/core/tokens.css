@@ -76,16 +76,20 @@
   --lgd-color-fg-strong: #f4f4f4;
   --lgd-color-fg: #e0e0e0;
   --lgd-color-fg-faint: #a8a8a8;
-  --lgd-color-action: #a067da;
+  --lgd-color-action: #ed8432;
+  --lgd-color-action-hover: #f39a55;
   --lgd-color-on-action: #000000;
-  --lgd-color-action-text: #b48aea;
+  --lgd-color-action-text: #ed8432;
   --lgd-color-critical: #ff6467;
-  --lgd-color-caution: #fe9a00;
+  --lgd-color-caution: #facc15;
   --lgd-color-success: #00d492;
   --lgd-color-chart-fill: #f4f4f4;
   --lgd-color-chart-outline: #a8a8a8;
+  --lgd-color-stage: #161616;
+  --lgd-color-hover: #1f1f1f;
   --lgd-color-scrim: #161616cc;
   --lgd-shadow-float: 0px 8px 24px 0px #00000099;
+  --lgd-shadow-glow: 0px 0px 16px 0px #ed843280;
 }
 
 [data-theme='light'] {
@@ -97,14 +101,18 @@
   --lgd-color-fg-strong: #161616;
   --lgd-color-fg: #393939;
   --lgd-color-fg-faint: #525252;
-  --lgd-color-action: #8f5ccf;
-  --lgd-color-on-action: #ffffff;
-  --lgd-color-action-text: #7b42bc;
+  --lgd-color-action: #d26a1c;
+  --lgd-color-action-hover: #c4601a;
+  --lgd-color-on-action: #000000;
+  --lgd-color-action-text: #b35309;
   --lgd-color-critical: #c10007;
-  --lgd-color-caution: #bb4d00;
+  --lgd-color-caution: #8a6a00;
   --lgd-color-success: #007a55;
   --lgd-color-chart-fill: #161616;
   --lgd-color-chart-outline: #525252;
+  --lgd-color-stage: #ffffff;
+  --lgd-color-hover: #e8e8e8;
   --lgd-color-scrim: #16161680;
   --lgd-shadow-float: 0px 8px 24px 0px #16161633;
+  --lgd-shadow-glow: 0px 0px 16px 0px #d26a1c66;
 }

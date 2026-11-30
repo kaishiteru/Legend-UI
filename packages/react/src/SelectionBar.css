@@ -35,6 +35,8 @@
 .lgd-selection-bar__heading {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 @media (min-width: 48rem) {

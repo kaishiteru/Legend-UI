@@ -1,6 +1,6 @@
 {
   "name": "Button",
-  "purpose": "Starts an action. Purple marks the one thing the view most wants you to press.",
+  "purpose": "Starts an action. Orange marks the one thing the view most wants you to press.",
   "category": "Actions",
   "import": "import { Button } from '@legend-ui/react';",
   "source": "packages/react/src/Button.tsx",
@@ -19,6 +19,26 @@
       "required": false,
       "default": "md",
       "description": "`sm` is the compact button, for toolbars and table rows."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a spinner and ignores clicks. Set it yourself, or return a promise from `onClick`."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "default": "Loading",
+      "description": "What a screen reader hears while loading."
+    },
+    {
+      "name": "onClick",
+      "type": "(event: MouseEvent<HTMLButtonElement>) => void | Promise<unknown>",
+      "required": false,
+      "description": "Called on click. Return a promise to show the loading state until it settles."
     }
   ],
   "variants": {
@@ -36,7 +56,8 @@
   "whenToUse": [
     "The main action of a view (`primary`, once per view).",
     "Any other action (`secondary`), or a low-weight one such as Cancel or Clear (`quiet`).",
-    "An action that removes or breaks something (`destructive`), always with a ConfirmSheet or an Undo."
+    "An action that removes or breaks something (`destructive`), always with a ConfirmSheet or an Undo.",
+    "Return a promise from `onClick` and the button shows its loading state until the promise settles."
   ],
   "whenNotToUse": [
     "Navigation between pages. Use a link.",
@@ -47,11 +68,13 @@
     "Renders a native button, 44px tall, with a visible focus ring.",
     "`size=\"sm\"` is 32px tall for dense toolbars; its touch target still reaches 44px.",
     "An icon-only button needs an `aria-label`.",
-    "Defaults to `type=\"button\"` so it never submits a form by accident."
+    "Defaults to `type=\"button\"` so it never submits a form by accident.",
+    "Every kind has a hover and a pressed state, and keyboard focus shows a ring; the primary button also glows.",
+    "While loading it shows a spinner, ignores clicks and is announced as busy (\"Loading\"), but stays focusable so focus is not lost."
   ],
-  "example": "<Button kind=\"primary\" onClick={confirmOwner}>Confirm owner</Button>",
+  "example": "<Button kind=\"primary\" onClick={() => api.confirmOwner(id)}>Confirm owner</Button>",
   "mistake": "// Two primaries compete, and the destructive one has no safety net.\n<Button kind=\"primary\">Save</Button>\n<Button kind=\"primary\">Notify</Button>\n<Button kind=\"destructive\" onClick={deleteNow}>Delete</Button>",
   "extends": [
-    "ButtonHTMLAttributes<HTMLButtonElement>"
+    "Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>"
   ]
 }

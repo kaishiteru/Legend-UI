@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -354,5 +354,44 @@ describe('DitherBackdrop patterns', () => {
       rerender(<DitherBackdrop pattern={pattern} />);
       expect(container.querySelector('canvas')!.dataset.pattern).toBe(pattern);
     }
+  });
+});
+
+describe('Button loading', () => {
+  it('shows a spinner, announces loading and ignores clicks', () => {
+    const onClick = vi.fn();
+    render(
+      <Button kind="primary" loading onClick={onClick}>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save Loading' });
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.hasAttribute('disabled')).toBe(false);
+    expect(button.querySelector('.lgd-button__spinner svg')).toBeTruthy();
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('stays loading until the promise from onClick settles', async () => {
+    let finish!: () => void;
+    const onClick = vi.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+    render(<Button onClick={onClick}>Confirm owner</Button>);
+    const button = screen.getByRole('button', { name: 'Confirm owner' });
+    fireEvent.click(button);
+    expect(button.hasAttribute('data-loading')).toBe(true);
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledOnce();
+    await act(async () => finish());
+    expect(button.hasAttribute('data-loading')).toBe(false);
+    expect(screen.getByRole('button', { name: 'Confirm owner' })).toBe(button);
+  });
+
+  it('does not wait for an onClick that returns nothing', () => {
+    render(<Button onClick={() => {}}>Archive</Button>);
+    const button = screen.getByRole('button', { name: 'Archive' });
+    fireEvent.click(button);
+    expect(button.hasAttribute('data-loading')).toBe(false);
   });
 });
