@@ -129,11 +129,11 @@ const definitions: Record<string, Definition> = {
   },
   Divider: {
     block: true,
-    props: { orientation: 'horizontal' },
+    props: { kind: 'slashed', orientation: 'horizontal' },
     render: (props) => (
       <div className={props.orientation === 'vertical' ? 'docs-row' : 'docs-stack'}>
         <span>eu-west-1</span>
-        <Divider orientation={props.orientation} />
+        <Divider kind={props.kind} orientation={props.orientation} />
         <span>$412 a month</span>
       </div>
     ),
@@ -226,6 +226,7 @@ export function Playground({ manifest }: { manifest: Manifest }) {
             <code>{code}</code>
           </pre>
         )}
+        {controls.length > 0 ? <Divider kind="slashed" /> : null}
         {controls.length > 0 ? (
           <div className="docs-controls" role="group" aria-label="Controls">
             <p className="docs-controls__heading">Controls</p>

@@ -1,6 +1,6 @@
 {
   "name": "Divider",
-  "purpose": "A hairline that separates two groups of content.",
+  "purpose": "A line that separates two groups of content: a hairline, or a strip of slashes.",
   "category": "Display",
   "import": "import { Divider } from '@legend-ui/react';",
   "source": "packages/react/src/Divider.tsx",
@@ -14,6 +14,13 @@
       "description": "`vertical` goes between items in a row and stretches to their height."
     },
     {
+      "name": "kind",
+      "type": "'line' | 'slashed'",
+      "required": false,
+      "default": "line",
+      "description": "`line` is a 1px hairline; `slashed` is an 8px strip of diagonal slashes."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -23,12 +30,18 @@
     "orientation": [
       "horizontal",
       "vertical"
+    ],
+    "kind": [
+      "line",
+      "slashed"
     ]
   },
   "whenToUse": [
-    "Between groups inside one card or toolbar, when spacing alone does not show the break."
+    "Between groups inside one card or toolbar, when spacing alone does not show the break.",
+    "`kind=\"slashed\"` for a more technical break: between the major parts of a landing page, under a Hero, or to close a log or report."
   ],
   "whenNotToUse": [
+    "Slashed dividers inside dense lists and forms. There, a hairline is calmer.",
     "Between Sections. The 32px gap already separates them.",
     "Between rows. RowList, LeadList and Accordion draw their own.",
     "Adding space. A divider has no margin; the parent's `gap` sets the distance."

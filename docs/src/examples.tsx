@@ -592,6 +592,13 @@ export const examples: Example[] = [
           <Divider orientation="vertical" />
           <span className="lgd-tabular">$412 a month</span>
         </div>
+        <Divider kind="slashed" />
+        <p>Scan finished at 09:14. 4 resources need an owner.</p>
+        <div className="docs-row">
+          <span>eu-west-1</span>
+          <Divider kind="slashed" orientation="vertical" />
+          <span className="lgd-tabular">$412 a month</span>
+        </div>
       </Card>
     ),
   },

@@ -1,9 +1,11 @@
 import { cx } from './cx';
 
 /**
- * @purpose A hairline that separates two groups of content.
+ * @purpose A line that separates two groups of content: a hairline, or a strip of slashes.
  * @category Display
  * @use Between groups inside one card or toolbar, when spacing alone does not show the break.
+ * @use `kind="slashed"` for a more technical break: between the major parts of a landing page, under a Hero, or to close a log or report.
+ * @avoid Slashed dividers inside dense lists and forms. There, a hairline is calmer.
  * @avoid Between Sections. The 32px gap already separates them.
  * @avoid Between rows. RowList, LeadList and Accordion draw their own.
  * @avoid Adding space. A divider has no margin; the parent's `gap` sets the distance.
@@ -25,12 +27,18 @@ export interface DividerProps {
    * @default "horizontal"
    */
   orientation?: 'horizontal' | 'vertical';
+  /**
+   * `line` is a 1px hairline; `slashed` is an 8px strip of diagonal slashes.
+   * @default "line"
+   */
+  kind?: 'line' | 'slashed';
   className?: string;
 }
 
-export function Divider({ orientation = 'horizontal', className }: DividerProps) {
+export function Divider({ orientation = 'horizontal', kind = 'line', className }: DividerProps) {
+  const classes = cx('lgd-divider', kind === 'slashed' && 'lgd-divider--slashed', className);
   if (orientation === 'vertical') {
-    return <span role="separator" aria-orientation="vertical" className={cx('lgd-divider lgd-divider--vertical', className)} />;
+    return <span role="separator" aria-orientation="vertical" className={cx(classes, 'lgd-divider--vertical')} />;
   }
-  return <hr className={cx('lgd-divider', className)} />;
+  return <hr className={classes} />;
 }

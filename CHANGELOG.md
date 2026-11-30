@@ -17,6 +17,8 @@ First release.
 - **Button states:** every button has hover, pressed and focus states; the primary button glows orange on hover
   and focus. A new loading state shows a spinner and ignores clicks, set with `loading` or by returning a
   promise from `onClick`.
+- **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
+  break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs
   gains `kind="contained"`; Meter gains `shape="ring"`.
 - **Display type:** Saira Semi Condensed for page titles (28/32) and the new `Hero` banner (40px, 64px from

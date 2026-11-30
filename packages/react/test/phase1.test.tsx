@@ -395,3 +395,16 @@ describe('Button loading', () => {
     expect(button.hasAttribute('data-loading')).toBe(false);
   });
 });
+
+describe('Divider kind', () => {
+  it('is a plain line by default and a slashed strip when asked, in both orientations', () => {
+    const { container, rerender } = render(<Divider />);
+    expect(container.querySelector('hr')!.className).not.toContain('lgd-divider--slashed');
+    rerender(<Divider kind="slashed" />);
+    expect(container.querySelector('hr')!.className).toContain('lgd-divider--slashed');
+    rerender(<Divider kind="slashed" orientation="vertical" />);
+    const separator = screen.getByRole('separator');
+    expect(separator.className).toContain('lgd-divider--slashed');
+    expect(separator.className).toContain('lgd-divider--vertical');
+  });
+});

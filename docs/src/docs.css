@@ -225,7 +225,6 @@
   flex-direction: column;
   gap: var(--lgd-space-12);
   padding: var(--lgd-space-16);
-  border-top: var(--lgd-border-width) solid var(--lgd-color-border);
 }
 
 .docs-controls__heading,
