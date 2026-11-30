@@ -44,8 +44,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   }, [indeterminate]);
 
   return (
-    <label className={cx('lg-checkbox', className)}>
-      <span className="lg-checkbox__box">
+    <label className={cx('lgd-checkbox', className)}>
+      <span className="lgd-checkbox__box">
         <input
           ref={(element) => {
             input.current = element;
@@ -53,13 +53,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
             else if (ref) ref.current = element;
           }}
           type="checkbox"
-          className="lg-checkbox__input"
+          className="lgd-checkbox__input"
           {...rest}
         />
-        <Check aria-hidden="true" weight="bold" className="lg-checkbox__mark lg-checkbox__mark--check" />
-        <Minus aria-hidden="true" weight="bold" className="lg-checkbox__mark lg-checkbox__mark--dash" />
+        <Check aria-hidden="true" weight="bold" className="lgd-checkbox__mark lgd-checkbox__mark--check" />
+        <Minus aria-hidden="true" weight="bold" className="lgd-checkbox__mark lgd-checkbox__mark--dash" />
       </span>
-      <span className={hideLabel ? 'lg-visually-hidden' : 'lg-checkbox__label'}>{label}</span>
+      <span className={hideLabel ? 'lgd-visually-hidden' : 'lgd-checkbox__label'}>{label}</span>
     </label>
   );
 });

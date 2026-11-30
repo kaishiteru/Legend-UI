@@ -23,9 +23,9 @@ export interface AiLabelProps {
 
 export function AiLabel({ className }: AiLabelProps) {
   return (
-    <span className={cx('lg-ai-label', className)}>
+    <span className={cx('lgd-ai-label', className)}>
       <Sparkle aria-hidden="true" weight="fill" />
-      AI<span className="lg-visually-hidden"> generated</span>
+      AI<span className="lgd-visually-hidden"> generated</span>
     </span>
   );
 }

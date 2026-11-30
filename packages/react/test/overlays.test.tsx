@@ -80,7 +80,7 @@ describe('ConfirmSheet', () => {
     const dialog = screen.getByRole('alertdialog', { name: 'Delete 2 resources?' });
     expect(document.getElementById(dialog.getAttribute('aria-describedby')!)?.textContent).toBe("This can't be undone.");
     const confirm = screen.getByRole('button', { name: 'Delete 2 resources' });
-    expect(confirm.className).toContain('lg-button--destructive');
+    expect(confirm.className).toContain('lgd-button--destructive');
     const cancel = screen.getAllByRole('button', { name: 'Cancel' }).find((b) => b.textContent === 'Cancel')!;
     expect(document.activeElement).toBe(cancel);
     fireEvent.click(confirm);

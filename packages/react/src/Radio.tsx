@@ -61,12 +61,12 @@ export function RadioGroup({ label, value, onChange, children, hint, error, disa
       aria-labelledby={labelId}
       aria-describedby={error || hint ? messageId : undefined}
       aria-invalid={error ? true : undefined}
-      className={cx('lg-radio-group', className)}
+      className={cx('lgd-radio-group', className)}
     >
-      <span id={labelId} className="lg-radio-group__label">
+      <span id={labelId} className="lgd-radio-group__label">
         {label}
       </span>
-      <div className="lg-radio-group__options">
+      <div className="lgd-radio-group__options">
         <GroupContext.Provider value={{ name, value, disabled, onChange }}>{children}</GroupContext.Provider>
       </div>
       <FieldMessage id={messageId} hint={hint} error={error} />
@@ -105,17 +105,17 @@ export function Radio({ value, label, disabled = false, className }: RadioProps)
   const group = useContext(GroupContext);
   if (!group) throw new Error('Radio must be inside a RadioGroup.');
   return (
-    <label className={cx('lg-radio', className)}>
+    <label className={cx('lgd-radio', className)}>
       <input
         type="radio"
-        className="lg-radio__input"
+        className="lgd-radio__input"
         name={group.name}
         value={value}
         checked={group.value === value}
         disabled={disabled || group.disabled}
         onChange={() => group.onChange(value)}
       />
-      <span className="lg-radio__label">{label}</span>
+      <span className="lgd-radio__label">{label}</span>
     </label>
   );
 }

@@ -42,21 +42,21 @@ export function SearchBar({ label, value, onChange, onSearch, clearLabel = 'Clea
     <form
       role="search"
       aria-label={label}
-      className={cx('lg-search-bar', className)}
+      className={cx('lgd-search-bar', className)}
       onSubmit={(event) => {
         event.preventDefault();
         onSearch?.(value);
       }}
     >
-      <MagnifyingGlass aria-hidden="true" className="lg-search-bar__icon" />
-      <label htmlFor={id} className="lg-visually-hidden">
+      <MagnifyingGlass aria-hidden="true" className="lgd-search-bar__icon" />
+      <label htmlFor={id} className="lgd-visually-hidden">
         {label}
       </label>
       <input
         ref={input}
         id={id}
         type="search"
-        className="lg-search-bar__input"
+        className="lgd-search-bar__input"
         placeholder={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -64,7 +64,7 @@ export function SearchBar({ label, value, onChange, onSearch, clearLabel = 'Clea
       {value ? (
         <button
           type="button"
-          className="lg-search-bar__clear"
+          className="lgd-search-bar__clear"
           aria-label={clearLabel}
           onClick={() => {
             onChange('');

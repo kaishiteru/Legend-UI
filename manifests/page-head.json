@@ -39,7 +39,8 @@
     "Buttons in the head. Actions live with the content they act on."
   ],
   "accessibility": [
-    "The title is the page's only `h1`."
+    "The title is the page's only `h1`, in the display face (Saira Semi Condensed) at 28px.",
+    "Load Saira Semi Condensed in the app; without it the title falls back to Manrope."
   ],
   "example": "<PageHead eyebrow=\"Terra One\" title=\"Unowned resources\" lede=\"4 resources have no owner.\" />",
   "mistake": "// The eyebrow is doing the title's job, and the title is a sentence.\n<PageHead eyebrow=\"Unowned resources\" title=\"Here you can find resources with no owner\" />"

@@ -43,7 +43,7 @@ export interface AvatarProps {
 export function Avatar({ name, size = 'md', standalone = false, className }: AvatarProps) {
   return (
     <span
-      className={cx('lg-avatar', `lg-avatar--${size}`, className)}
+      className={cx('lgd-avatar', `lgd-avatar--${size}`, className)}
       role={standalone ? 'img' : undefined}
       aria-label={standalone ? name : undefined}
       aria-hidden={standalone ? undefined : true}

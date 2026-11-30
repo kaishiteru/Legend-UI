@@ -1,15 +1,15 @@
-.lg-ai-label {
+.lgd-ai-label {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--lg-space-4);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-caption);
-  font-weight: var(--lg-font-weight-name);
+  gap: var(--lgd-space-4);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
   white-space: nowrap;
 }
 
-.lg-ai-label svg {
-  width: var(--lg-size-icon);
-  height: var(--lg-size-icon);
+.lgd-ai-label svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
 }

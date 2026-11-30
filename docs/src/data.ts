@@ -58,11 +58,16 @@ export const navSections: NavSection[] = [
     items: [
       { label: 'Getting started', href: '#/getting-started' },
       { label: 'Rules for agents', href: '#/rules' },
-      { label: 'Coming from Versa UI', href: '#/versa' },
       { label: 'Changelog', href: '#/changelog' },
     ],
   },
-  { heading: 'Foundations', items: [{ label: 'Tokens', href: '#/tokens' }] },
+  {
+    heading: 'Foundations',
+    items: [
+      { label: 'Tokens', href: '#/tokens' },
+      { label: 'Backdrops', href: '#/backdrops' },
+    ],
+  },
   ...CATEGORIES.map((category) => ({
     heading: category.heading,
     items: manifests

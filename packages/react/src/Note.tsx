@@ -41,11 +41,11 @@ export interface NoteProps {
 export function Note({ tone = 'caution', title, role = 'note', children, className }: NoteProps) {
   const Icon = tone === 'critical' ? WarningOctagon : Warning;
   return (
-    <div role={role} className={cx('lg-note', `lg-note--${tone}`, className)}>
-      <Icon aria-hidden="true" weight="fill" className="lg-note__icon" />
-      <div className="lg-note__text">
-        <p className="lg-note__title">{title}</p>
-        {children ? <div className="lg-note__body">{children}</div> : null}
+    <div role={role} className={cx('lgd-note', `lgd-note--${tone}`, className)}>
+      <Icon aria-hidden="true" weight="fill" className="lgd-note__icon" />
+      <div className="lgd-note__text">
+        <p className="lgd-note__title">{title}</p>
+        {children ? <div className="lgd-note__body">{children}</div> : null}
       </div>
     </div>
   );

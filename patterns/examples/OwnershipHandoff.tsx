@@ -27,7 +27,7 @@ export function OwnershipHandoff({ initialOpen = false }: { initialOpen?: boolea
         </LeadList>
       </Card>
       {answer ? null : (
-        <div className="lg-actions">
+        <div className="lgd-actions">
           <Button kind="primary" onClick={() => reply('yes')}>
             Yes, it's mine
           </Button>

@@ -30,7 +30,7 @@ export interface DividerProps {
 
 export function Divider({ orientation = 'horizontal', className }: DividerProps) {
   if (orientation === 'vertical') {
-    return <span role="separator" aria-orientation="vertical" className={cx('lg-divider lg-divider--vertical', className)} />;
+    return <span role="separator" aria-orientation="vertical" className={cx('lgd-divider lgd-divider--vertical', className)} />;
   }
-  return <hr className={cx('lg-divider', className)} />;
+  return <hr className={cx('lgd-divider', className)} />;
 }

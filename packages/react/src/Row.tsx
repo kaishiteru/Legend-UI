@@ -27,7 +27,7 @@ export interface RowListProps {
 
 export function RowList({ label, children, className }: RowListProps) {
   return (
-    <ul role="list" aria-label={label} className={cx('lg-row-list', className)}>
+    <ul role="list" aria-label={label} className={cx('lgd-row-list', className)}>
       {children}
     </ul>
   );
@@ -74,25 +74,25 @@ export interface RowProps {
 
 export function Row({ name, detail, meta, leading, trailing, href, onPress, className }: RowProps) {
   const title = href ? (
-    <a className="lg-row__link" href={href}>
+    <a className="lgd-row__link" href={href}>
       {name}
     </a>
   ) : onPress ? (
-    <button type="button" className="lg-row__link" onClick={onPress}>
+    <button type="button" className="lgd-row__link" onClick={onPress}>
       {name}
     </button>
   ) : (
     name
   );
   return (
-    <li className={cx('lg-row', className)}>
-      {leading ? <div className="lg-row__side">{leading}</div> : null}
-      <div className="lg-row__text">
-        <div className="lg-row__name">{title}</div>
-        {detail ? <div className="lg-row__detail">{detail}</div> : null}
-        {meta ? <div className="lg-row__meta lg-tabular">{meta}</div> : null}
+    <li className={cx('lgd-row', className)}>
+      {leading ? <div className="lgd-row__side">{leading}</div> : null}
+      <div className="lgd-row__text">
+        <div className="lgd-row__name">{title}</div>
+        {detail ? <div className="lgd-row__detail">{detail}</div> : null}
+        {meta ? <div className="lgd-row__meta lgd-tabular">{meta}</div> : null}
       </div>
-      {trailing ? <div className="lg-row__side">{trailing}</div> : null}
+      {trailing ? <div className="lgd-row__side">{trailing}</div> : null}
     </li>
   );
 }
@@ -118,7 +118,7 @@ export interface LeadListProps {
 }
 
 export function LeadList({ children, className }: LeadListProps) {
-  return <dl className={cx('lg-lead-list', className)}>{children}</dl>;
+  return <dl className={cx('lgd-lead-list', className)}>{children}</dl>;
 }
 
 /**
@@ -144,9 +144,9 @@ export interface LeadRowProps {
 
 export function LeadRow({ lead, children, className }: LeadRowProps) {
   return (
-    <div className={cx('lg-lead-row', className)}>
-      <dt className="lg-lead-row__lead">{lead}</dt>
-      <dd className="lg-lead-row__text">{children}</dd>
+    <div className={cx('lgd-lead-row', className)}>
+      <dt className="lgd-lead-row__lead">{lead}</dt>
+      <dd className="lgd-lead-row__text">{children}</dd>
     </div>
   );
 }

@@ -1,42 +1,42 @@
-.lg-segments {
+.lgd-segments {
   display: inline-flex;
   max-width: 100%;
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
-  border-radius: var(--lg-radius-6);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
 }
 
-.lg-segment {
+.lgd-segment {
   position: relative;
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: center;
-  min-width: var(--lg-size-control);
-  min-height: var(--lg-size-control);
-  padding: var(--lg-space-8) var(--lg-space-16);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  min-width: var(--lgd-size-control);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-8) var(--lgd-space-16);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
   cursor: pointer;
 }
 
 /* The radio covers its segment, so the focus ring and the selected outline draw on it. */
-.lg-segment__input {
+.lgd-segment__input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
-  border: var(--lg-border-width-strong) solid transparent;
-  border-radius: var(--lg-radius-6);
+  border: var(--lgd-border-width-strong) solid transparent;
+  border-radius: var(--lgd-radius-6);
   appearance: none;
   cursor: pointer;
 }
 
-.lg-segment__input:checked {
-  border-color: var(--lg-color-action-text);
+.lgd-segment__input:checked {
+  border-color: var(--lgd-color-action-text);
 }
 
-.lg-segment:has(.lg-segment__input:checked) {
-  color: var(--lg-color-action-text);
-  font-weight: var(--lg-font-weight-name);
+.lgd-segment:has(.lgd-segment__input:checked) {
+  color: var(--lgd-color-action-text);
+  font-weight: var(--lgd-font-weight-name);
 }

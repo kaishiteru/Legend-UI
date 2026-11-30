@@ -13,9 +13,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--lg-color-page);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  background: var(--lgd-color-page);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
 }
 
 /* Gaps belong to the parent, so nothing carries a margin of its own. */
@@ -49,26 +49,26 @@ select {
 }
 
 a {
-  color: var(--lg-color-action-text);
-  text-underline-offset: var(--lg-border-width-strong);
+  color: var(--lgd-color-action-text);
+  text-underline-offset: var(--lgd-border-width-strong);
 }
 
 code,
 kbd,
 pre {
-  font-family: var(--lg-font-mono);
+  font-family: var(--lgd-font-mono);
 }
 
 :focus-visible {
-  outline: var(--lg-border-width-strong) solid var(--lg-color-action-text);
-  outline-offset: var(--lg-border-width-strong);
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: var(--lgd-border-width-strong);
 }
 
 [hidden] {
   display: none !important;
 }
 
-.lg-visually-hidden {
+.lgd-visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -78,7 +78,7 @@ pre {
 }
 
 /* Numbers that line up. */
-.lg-tabular {
+.lgd-tabular {
   font-variant-numeric: tabular-nums;
 }
 
@@ -92,20 +92,20 @@ pre {
 }
 
 /* A group of buttons: stacked and full width on a phone, in a row from tablet up. */
-.lg-actions {
+.lgd-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--lg-space-8);
+  gap: var(--lgd-space-8);
 }
 
 @media (min-width: 48rem) {
-  .lg-actions {
+  .lgd-actions {
     flex-flow: row wrap;
   }
 }
 
 /* A line of text that should be read first, outside a Row. */
-.lg-strong {
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-name);
+.lgd-strong {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
 }

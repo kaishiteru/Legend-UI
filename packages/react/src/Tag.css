@@ -1,52 +1,52 @@
 /* Square and hairline-thin, so it never reads as a Badge. */
-.lg-tag {
+.lgd-tag {
   display: inline-flex;
   align-items: center;
-  gap: var(--lg-space-4);
+  gap: var(--lgd-space-4);
   max-width: 100%;
-  padding: var(--lg-space-4) var(--lg-space-8);
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
-  border-radius: var(--lg-radius-2);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-caption);
+  padding: var(--lgd-space-4) var(--lgd-space-8);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
 }
 
-.lg-tag__label {
+.lgd-tag__label {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.lg-tag--removable {
-  padding: 0 0 0 var(--lg-space-8);
+.lgd-tag--removable {
+  padding: 0 0 0 var(--lgd-space-8);
 }
 
-.lg-tag__remove {
+.lgd-tag__remove {
   position: relative;
   display: flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--lg-size-avatar-sm);
-  height: var(--lg-size-avatar-sm);
+  width: var(--lgd-size-avatar-sm);
+  height: var(--lgd-size-avatar-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--lg-radius-2);
+  border-radius: var(--lgd-radius-2);
   background: none;
-  color: var(--lg-color-action-text);
+  color: var(--lgd-color-action-text);
   cursor: pointer;
 }
 
 /* Stretches the 24px button to a 44px target, over the tag's own label. */
-.lg-tag__remove::before {
+.lgd-tag__remove::before {
   position: absolute;
-  inset: calc((var(--lg-size-avatar-sm) - var(--lg-size-control)) / 2) 0
-    calc((var(--lg-size-avatar-sm) - var(--lg-size-control)) / 2) calc(var(--lg-size-avatar-sm) - var(--lg-size-control));
+  inset: calc((var(--lgd-size-avatar-sm) - var(--lgd-size-control)) / 2) 0
+    calc((var(--lgd-size-avatar-sm) - var(--lgd-size-control)) / 2) calc(var(--lgd-size-avatar-sm) - var(--lgd-size-control));
   content: '';
 }
 
-.lg-tag__remove svg {
-  width: var(--lg-space-12);
-  height: var(--lg-space-12);
+.lgd-tag__remove svg {
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
 }

@@ -30,5 +30,5 @@ export interface BadgeProps {
 }
 
 export function Badge({ tone = 'neutral', children, className }: BadgeProps) {
-  return <span className={cx('lg-badge', `lg-badge--${tone}`, className)}>{children}</span>;
+  return <span className={cx('lgd-badge', `lgd-badge--${tone}`, className)}>{children}</span>;
 }

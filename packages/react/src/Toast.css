@@ -1,49 +1,49 @@
 /* Fixed to the bottom edge. A modal Sheet lives in the top layer, so a toast is always under it. */
-.lg-toast-region {
+.lgd-toast-region {
   position: fixed;
-  right: var(--lg-space-16);
-  bottom: var(--lg-space-16);
-  left: var(--lg-space-16);
+  right: var(--lgd-space-16);
+  bottom: var(--lgd-space-16);
+  left: var(--lgd-space-16);
   z-index: 20;
   display: flex;
   justify-content: center;
   pointer-events: none;
 }
 
-.lg-toast {
+.lgd-toast {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--lg-space-8);
+  gap: var(--lgd-space-8);
   width: 100%;
-  max-width: var(--lg-size-panel);
-  padding: var(--lg-space-4) var(--lg-space-4) var(--lg-space-4) var(--lg-space-16);
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
-  border-radius: var(--lg-radius-8);
-  background: var(--lg-color-surface);
-  box-shadow: var(--lg-shadow-float);
+  max-width: var(--lgd-size-panel);
+  padding: var(--lgd-space-4) var(--lgd-space-4) var(--lgd-space-4) var(--lgd-space-16);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-8);
+  background: var(--lgd-color-surface);
+  box-shadow: var(--lgd-shadow-float);
   pointer-events: auto;
 }
 
-.lg-toast__message {
+.lgd-toast__message {
   min-width: 0;
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-body);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
   overflow-wrap: anywhere;
 }
 
-.lg-toast__actions {
+.lgd-toast__actions {
   display: flex;
   flex: none;
   align-items: center;
 }
 
-.lg-toast__dismiss {
+.lgd-toast__dismiss {
   padding: 0;
-  color: var(--lg-color-fg);
+  color: var(--lgd-color-fg);
 }
 
-.lg-toast__dismiss svg {
-  width: var(--lg-size-icon);
-  height: var(--lg-size-icon);
+.lgd-toast__dismiss svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
 }

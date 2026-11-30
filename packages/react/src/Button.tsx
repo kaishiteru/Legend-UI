@@ -39,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   { kind = 'secondary', size = 'md', type = 'button', className, ...rest },
   ref,
 ) {
-  return <button ref={ref} type={type} className={cx('lg-button', `lg-button--${kind}`, size === 'sm' && 'lg-button--sm', className)} {...rest} />;
+  return <button ref={ref} type={type} className={cx('lgd-button', `lgd-button--${kind}`, size === 'sm' && 'lgd-button--sm', className)} {...rest} />;
 });
 
 /**
@@ -77,5 +77,5 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(functio
   { kind = 'secondary', size = 'md', className, ...rest },
   ref,
 ) {
-  return <a ref={ref} className={cx('lg-button', `lg-button--${kind}`, size === 'sm' && 'lg-button--sm', className)} {...rest} />;
+  return <a ref={ref} className={cx('lgd-button', `lgd-button--${kind}`, size === 'sm' && 'lgd-button--sm', className)} {...rest} />;
 });

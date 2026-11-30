@@ -31,7 +31,7 @@
   ],
   "whenNotToUse": [
     "Choosing one option from a set. That is Segments.",
-    "Unrelated actions. Space them with `lg-actions` instead.",
+    "Unrelated actions. Space them with `lgd-actions` instead.",
     "More than one `primary` inside."
   ],
   "accessibility": [

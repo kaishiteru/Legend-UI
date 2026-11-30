@@ -12,8 +12,9 @@ First release.
 - **More components:** Accordion, AccordionItem, ButtonGroup, LinkButton, RadioGroup, Radio, Toggle, Select,
   SearchBar, Divider, Tag, Breadcrumbs and SideNav. Button gains `size="sm"`; Sheet gains
   `placement="center"`, which ConfirmSheet now uses on desktop.
-- **Docs:** left navigation, one page per component with a playground and controls, and a "Coming from
-  Versa UI" mapping.
+- **Display type:** Saira Semi Condensed for page titles (28/32) and the new `Hero` banner (40px, 64px from
+  tablet up, in capitals), with `DitherBackdrop`, a dependency-free WebGL pixel swirl in neutral tokens.
+- **Docs:** left navigation, and one page per component with a playground and controls.
 - **Patterns:** AI suggestion with evidence, ownership hand-off, severity review, confirm or undo, partial
   failure, empty and done states.
 - **Agent layer:** `AGENTS.md`, `llms.txt`, a generated manifest per component, `eslint-plugin-legend`

@@ -16,10 +16,10 @@ const errors = [{ messageId: 'raw' }];
 
 tester.run('no-raw-color', plugin.rules['no-raw-color'], {
   valid: [
-    `const a = { color: 'var(--lg-color-critical)' };`,
+    `const a = { color: 'var(--lgd-color-critical)' };`,
     `const route = '#components'; const issue = 'Fixes #123';`,
     `<svg fill="currentColor" />`,
-    `const a = { border: 'var(--lg-border-width) solid transparent' };`,
+    `const a = { border: 'var(--lgd-border-width) solid transparent' };`,
   ],
   invalid: [
     { code: `const brand = '#a067da';`, errors },
@@ -31,16 +31,16 @@ tester.run('no-raw-color', plugin.rules['no-raw-color'], {
 });
 
 tester.run('spacing-scale', plugin.rules['spacing-scale'], {
-  valid: [`<div style={{ gap: 'var(--lg-space-12)', padding: 0, margin: '0 auto' }} />`, `const a = { width: 10 };`],
+  valid: [`<div style={{ gap: 'var(--lgd-space-12)', padding: 0, margin: '0 auto' }} />`, `const a = { width: 10 };`],
   invalid: [
     { code: `<div style={{ padding: 10 }} />`, errors },
     { code: `<div style={{ marginTop: '16px' }} />`, errors },
-    { code: `<div style={{ gap: 'var(--lg-space-12) 6px' }} />`, errors },
+    { code: `<div style={{ gap: 'var(--lgd-space-12) 6px' }} />`, errors },
   ],
 });
 
 tester.run('font-size-roles', plugin.rules['font-size-roles'], {
-  valid: [`<p style={{ fontSize: 'var(--lg-font-size-caption)' }} />`, `<p style={{ font: 'var(--lg-type-body)' }} />`],
+  valid: [`<p style={{ fontSize: 'var(--lgd-font-size-caption)' }} />`, `<p style={{ font: 'var(--lgd-type-body)' }} />`, `<h1 style={{ font: 'var(--lgd-type-display-wide)' }} />`],
   invalid: [
     { code: `<p style={{ fontSize: 13 }} />`, errors },
     { code: `<p style={{ fontSize: '1rem' }} />`, errors },
@@ -78,8 +78,8 @@ describe('stylelint rules', () => {
   };
 
   it('accepts token-only CSS', async () => {
-    const css = `.a { color: var(--lg-color-fg); padding: var(--lg-space-8) var(--lg-space-16); margin: 0 auto;
-      gap: 0; font: var(--lg-type-body); font-size: var(--lg-font-size-heading); background: transparent; }`;
+    const css = `.a { color: var(--lgd-color-fg); padding: var(--lgd-space-8) var(--lgd-space-16); margin: 0 auto;
+      gap: 0; font: var(--lgd-type-body); font-size: var(--lgd-font-size-heading); background: transparent; }`;
     expect(await lint(css)).toEqual([]);
   });
 
@@ -91,9 +91,9 @@ describe('stylelint rules', () => {
 
   it('rejects spacing off the scale and says what to use', async () => {
     expect(await lint('.a { padding: 10px; }')).toEqual(['legend/spacing-scale']);
-    expect(await lint('.a { margin-top: var(--lg-space-12); gap: 6px 8px; }')).toEqual(['legend/spacing-scale']);
+    expect(await lint('.a { margin-top: var(--lgd-space-12); gap: 6px 8px; }')).toEqual(['legend/spacing-scale']);
     const { results } = await stylelint.lint({ code: '.a { gap: 10px; }', config: { plugins, rules: recommended } });
-    expect(results[0].warnings[0].text).toContain('var(--lg-space-8)');
+    expect(results[0].warnings[0].text).toContain('var(--lgd-space-8)');
   });
 
   it('rejects font sizes outside the five roles', async () => {

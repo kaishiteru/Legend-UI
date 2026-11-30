@@ -91,7 +91,7 @@ export function Sheet({
       role={role}
       aria-labelledby={titleId}
       aria-describedby={role === 'alertdialog' && children ? bodyId : undefined}
-      className={cx('lg-sheet', placement === 'center' && 'lg-sheet--center', className)}
+      className={cx('lgd-sheet', placement === 'center' && 'lgd-sheet--center', className)}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -106,21 +106,21 @@ export function Sheet({
       }}
     >
       {open ? (
-        <div className="lg-sheet__inner">
-          <div className="lg-sheet__head">
-            <h2 id={titleId} className="lg-sheet__title">
+        <div className="lgd-sheet__inner">
+          <div className="lgd-sheet__head">
+            <h2 id={titleId} className="lgd-sheet__title">
               {title}
             </h2>
-            <Button kind="quiet" className="lg-sheet__close" aria-label={closeLabel} onClick={onClose}>
+            <Button kind="quiet" className="lgd-sheet__close" aria-label={closeLabel} onClick={onClose}>
               <X aria-hidden="true" />
             </Button>
           </div>
           {children ? (
-            <div id={bodyId} className="lg-sheet__body">
+            <div id={bodyId} className="lgd-sheet__body">
               {children}
             </div>
           ) : null}
-          {footer ? <div className="lg-sheet__footer">{footer}</div> : null}
+          {footer ? <div className="lgd-sheet__footer">{footer}</div> : null}
         </div>
       ) : null}
     </dialog>

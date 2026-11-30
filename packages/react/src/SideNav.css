@@ -1,59 +1,59 @@
-.lg-side-nav {
+.lgd-side-nav {
   display: flex;
   flex-direction: column;
-  gap: var(--lg-space-16);
+  gap: var(--lgd-space-16);
   min-width: 0;
 }
 
-.lg-side-nav__section {
+.lgd-side-nav__section {
   display: flex;
   flex-direction: column;
-  gap: var(--lg-space-4);
+  gap: var(--lgd-space-4);
 }
 
-.lg-side-nav__heading {
-  padding: 0 var(--lg-space-12);
-  color: var(--lg-color-fg-faint);
-  font: var(--lg-type-caption);
-  font-weight: var(--lg-font-weight-name);
+.lgd-side-nav__heading {
+  padding: 0 var(--lgd-space-12);
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
 }
 
-.lg-side-nav__list {
+.lgd-side-nav__list {
   display: flex;
   flex-direction: column;
 }
 
 /* Every link carries the bar, so the text does not shift when one becomes current. */
-.lg-side-nav__link {
+.lgd-side-nav__link {
   display: flex;
   align-items: center;
-  min-height: var(--lg-size-control);
-  padding: var(--lg-space-4) var(--lg-space-12);
-  border-left: var(--lg-border-width-strong) solid transparent;
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-4) var(--lgd-space-12);
+  border-left: var(--lgd-border-width-strong) solid transparent;
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.lg-side-nav__link:hover {
-  color: var(--lg-color-fg-strong);
+.lgd-side-nav__link:hover {
+  color: var(--lgd-color-fg-strong);
   text-decoration: underline;
 }
 
-.lg-side-nav__link[aria-current='page'] {
-  border-left-color: var(--lg-color-action-text);
-  color: var(--lg-color-action-text);
-  font-weight: var(--lg-font-weight-name);
+.lgd-side-nav__link[aria-current='page'] {
+  border-left-color: var(--lgd-color-action-text);
+  color: var(--lgd-color-action-text);
+  font-weight: var(--lgd-font-weight-name);
 }
 
-.lg-side-nav__link:focus-visible {
-  outline-offset: calc(var(--lg-border-width-strong) * -1);
+.lgd-side-nav__link:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
 }
 
 /* Denser with a mouse, where 32px is easy to hit. */
 @media (min-width: 48rem) and (pointer: fine) {
-  .lg-side-nav__link {
-    min-height: var(--lg-size-control-sm);
+  .lgd-side-nav__link {
+    min-height: var(--lgd-size-control-sm);
   }
 }

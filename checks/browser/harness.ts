@@ -36,7 +36,7 @@ export async function visit(page: Page, variant: Variant) {
   await page.waitForSelector('[data-lg-ready]');
   await page.evaluate(() => document.fonts.ready);
   // An "open" variant that shows no layer would quietly test the closed state twice.
-  if (variant.open && (await page.locator('dialog[open], .lg-toast').count()) === 0) {
+  if (variant.open && (await page.locator('dialog[open], .lgd-toast').count()) === 0) {
     throw new Error(`${variant.label}: asked for the open state, but no sheet or toast is showing.`);
   }
 }

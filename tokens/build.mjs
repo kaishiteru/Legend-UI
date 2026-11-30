@@ -33,7 +33,7 @@ export function readTokens() {
   return out;
 }
 
-const varName = (path) => `--lg-${path.join('-')}`;
+const varName = (path) => `--lgd-${path.join('-')}`;
 const rem = (px) => `${parseFloat(px) / 16}rem`;
 
 function toCss(type, value) {
@@ -54,9 +54,9 @@ function declarations(token, value) {
   const size = rem(value.fontSize);
   const line = rem(value.lineHeight);
   return [
-    [`--lg-font-size-${role}`, size],
-    [`--lg-line-height-${role}`, line],
-    [`--lg-font-weight-${role}`, String(value.fontWeight)],
+    [`--lgd-font-size-${role}`, size],
+    [`--lgd-line-height-${role}`, line],
+    [`--lgd-font-weight-${role}`, String(value.fontWeight)],
     [varName(token.path), `${value.fontWeight} ${size}/${line} ${reference(value.fontFamily)}`],
   ];
 }
@@ -93,7 +93,7 @@ export function buildTokens() {
     '',
     'export type TokenName = keyof typeof tokens;',
     '',
-    '/** `cssVar("color.action")` returns `var(--lg-color-action)`. */',
+    '/** `cssVar("color.action")` returns `var(--lgd-color-action)`. */',
     'export const cssVar = (name: TokenName): string => `var(${tokens[name].var})`;',
     '',
   ].join('\n');

@@ -36,18 +36,18 @@ export interface SegmentsProps<T extends string = string> {
 export function Segments<T extends string = string>({ label, options, value, onChange, className }: SegmentsProps<T>) {
   const name = useId();
   return (
-    <div role="radiogroup" aria-label={label} className={cx('lg-segments', className)}>
+    <div role="radiogroup" aria-label={label} className={cx('lgd-segments', className)}>
       {options.map((option) => (
-        <label key={option.value} className="lg-segment">
+        <label key={option.value} className="lgd-segment">
           <input
             type="radio"
-            className="lg-segment__input"
+            className="lgd-segment__input"
             name={name}
             value={option.value}
             checked={option.value === value}
             onChange={() => onChange(option.value)}
           />
-          <span className="lg-segment__label">{option.label}</span>
+          <span className="lgd-segment__label">{option.label}</span>
         </label>
       ))}
     </div>

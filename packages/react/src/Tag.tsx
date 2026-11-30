@@ -31,10 +31,10 @@ export interface TagProps {
 export function Tag({ children, onRemove, removeLabel, className }: TagProps) {
   const name = removeLabel ?? `Remove ${typeof children === 'string' ? children : ''}`.trim();
   return (
-    <span className={cx('lg-tag', onRemove ? 'lg-tag--removable' : null, className)}>
-      <span className="lg-tag__label">{children}</span>
+    <span className={cx('lgd-tag', onRemove ? 'lgd-tag--removable' : null, className)}>
+      <span className="lgd-tag__label">{children}</span>
       {onRemove ? (
-        <button type="button" className="lg-tag__remove" aria-label={name} onClick={onRemove}>
+        <button type="button" className="lgd-tag__remove" aria-label={name} onClick={onRemove}>
           <X aria-hidden="true" />
         </button>
       ) : null}

@@ -37,5 +37,5 @@ export interface CardProps {
 }
 
 export function Card({ as: Tag = 'div', flush = false, children, className }: CardProps) {
-  return <Tag className={cx('lg-card', flush && 'lg-card--flush', className)}>{children}</Tag>;
+  return <Tag className={cx('lgd-card', flush && 'lgd-card--flush', className)}>{children}</Tag>;
 }

@@ -39,7 +39,7 @@ export interface StatusTileProps {
 
 export function StatusTile({ label, tone = 'neutral', status, onPress, children, className }: StatusTileProps) {
   const name = `${label}, ${status ?? STATUS[tone]}`;
-  const classes = cx('lg-status-tile', `lg-status-tile--${tone}`, className);
+  const classes = cx('lgd-status-tile', `lgd-status-tile--${tone}`, className);
   if (onPress) {
     return (
       <button type="button" className={classes} aria-label={name} onClick={onPress}>
@@ -80,11 +80,11 @@ export interface TileGroupProps {
 export function TileGroup({ label, children, className }: TileGroupProps) {
   const id = useId();
   return (
-    <div role="group" aria-labelledby={id} className={cx('lg-tile-group', className)}>
-      <p id={id} className="lg-tile-group__label">
+    <div role="group" aria-labelledby={id} className={cx('lgd-tile-group', className)}>
+      <p id={id} className="lgd-tile-group__label">
         {label}
       </p>
-      <div className="lg-tile-group__tiles">{children}</div>
+      <div className="lgd-tile-group__tiles">{children}</div>
     </div>
   );
 }

@@ -1,26 +1,26 @@
-.lg-badge {
+.lgd-badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--lg-space-4) var(--lg-space-8);
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
-  border-radius: var(--lg-radius-6);
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-caption);
-  font-weight: var(--lg-font-weight-name);
+  padding: var(--lgd-space-4) var(--lgd-space-8);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
   white-space: nowrap;
 }
 
-.lg-badge--critical {
-  border-color: var(--lg-color-critical);
-  color: var(--lg-color-critical);
+.lgd-badge--critical {
+  border-color: var(--lgd-color-critical);
+  color: var(--lgd-color-critical);
 }
 
-.lg-badge--caution {
-  border-color: var(--lg-color-caution);
-  color: var(--lg-color-caution);
+.lgd-badge--caution {
+  border-color: var(--lgd-color-caution);
+  color: var(--lgd-color-caution);
 }
 
-.lg-badge--success {
-  border-color: var(--lg-color-success);
-  color: var(--lg-color-success);
+.lgd-badge--success {
+  border-color: var(--lgd-color-success);
+  color: var(--lgd-color-success);
 }

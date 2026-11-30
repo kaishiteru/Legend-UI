@@ -1,0 +1,70 @@
+{
+  "name": "DitherBackdrop",
+  "purpose": "A slow, moving field of square pixels behind a hero banner, drawn in the neutral page and border colours.",
+  "category": "Layout",
+  "import": "import { DitherBackdrop } from '@legend-ui/react';",
+  "source": "packages/react/src/DitherBackdrop.tsx",
+  "add": "npx legend-ui add dither-backdrop",
+  "props": [
+    {
+      "name": "pattern",
+      "type": "'spiral' | 'rings' | 'waves' | 'clouds' | 'rain'",
+      "required": false,
+      "default": "spiral",
+      "description": "The motion. Spiral turns, rings ripple out, waves drift, clouds roll, rain falls."
+    },
+    {
+      "name": "center",
+      "type": "readonly [number, number]",
+      "required": false,
+      "default": "[0.5, 0.5]",
+      "description": "Where the calm centre sits, from 0 to 1 across and down. Put it under the text."
+    },
+    {
+      "name": "pixelSize",
+      "type": "4 | 8 | 12",
+      "required": false,
+      "default": "4",
+      "description": "Size of one pixel cell, in CSS pixels. Keep it on the 4px scale."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether the swirl turns. It always holds still when reduced motion is asked for."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "pattern": [
+      "spiral",
+      "rings",
+      "waves",
+      "clouds",
+      "rain"
+    ]
+  },
+  "whenToUse": [
+    "Behind a Hero, through its `backdrop` prop. Hero places it, sizes it and keeps it behind the text.",
+    "Pick a `pattern`: spiral, rings, waves, clouds or rain. All share the same colours, grain and calm centre.",
+    "Elsewhere, as the first child of an element with `position: relative` and `isolation: isolate`."
+  ],
+  "whenNotToUse": [
+    "Working screens of an app. Motion behind content is a distraction when people are scanning.",
+    "More than one on a screen.",
+    "Tinting it. It draws only in the `page` and `border` tokens, because colour in Legend UI always means something."
+  ],
+  "accessibility": [
+    "Decorative: the canvas is hidden from screen readers and ignores the pointer.",
+    "Holds still for people who ask for reduced motion, and pauses while it is off screen or the tab is hidden.",
+    "Lit pixels use the `border` token, so `fg-faint` text over them still passes 4.5:1 in both themes.",
+    "Without WebGL it draws nothing and the plain page colour shows through."
+  ],
+  "example": "<Hero\n  title=\"Every resource gets an owner\"\n  backdrop={<DitherBackdrop center={[0.3, 0.5]} />}\n/>",
+  "mistake": "// A backdrop behind a working list: the motion competes with every row.\n<Card>\n  <DitherBackdrop />\n  <RowList label=\"Unowned resources\">...</RowList>\n</Card>"
+}

@@ -13,8 +13,10 @@ import {
   Card,
   Checkbox,
   ConfirmSheet,
+  DitherBackdrop,
   Divider,
   Field,
+  Hero,
   LinkButton,
   Radio,
   RadioGroup,
@@ -66,7 +68,7 @@ export interface Example {
 function ButtonExample() {
   const [asking, setAsking] = useState(false);
   return (
-    <div className="lg-actions">
+    <div className="lgd-actions">
       <Button kind="primary">Confirm owner</Button>
       <Button>Ask someone else</Button>
       <Button kind="quiet">Not now</Button>
@@ -231,7 +233,7 @@ function TabsExample() {
         <p>Created on 3 March. Unattached for 41 days.</p>
       </TabPanel>
       <TabPanel tabsId="example-resource" value="cost" selected={tab === 'cost'}>
-        <p className="lg-tabular">$412 a month</p>
+        <p className="lgd-tabular">$412 a month</p>
       </TabPanel>
     </>
   );
@@ -270,7 +272,7 @@ function ToastExample({ open: initial }: { open: boolean }) {
   const [open, setOpen] = useState(initial);
   const [archived, setArchived] = useState(initial);
   return (
-    <div className="lg-actions">
+    <div className="lgd-actions">
       <Button
         disabled={archived}
         onClick={() => {
@@ -364,7 +366,7 @@ export const examples: Example[] = [
     title: 'LinkButton',
     components: ['LinkButton'],
     render: () => (
-      <div className="lg-actions">
+      <div className="lgd-actions">
         <LinkButton href="#/components/button" kind="primary">
           Open resource
         </LinkButton>
@@ -433,7 +435,7 @@ export const examples: Example[] = [
         <div className="docs-row">
           <span>eu-west-1</span>
           <Divider orientation="vertical" />
-          <span className="lg-tabular">$412 a month</span>
+          <span className="lgd-tabular">$412 a month</span>
         </div>
       </Card>
     ),
@@ -499,8 +501,42 @@ export const examples: Example[] = [
     components: ['AiLabel'],
     render: () => (
       <div className="docs-row" data-ai="">
-        <p className="lg-strong">Suggested owner</p>
+        <p className="lgd-strong">Suggested owner</p>
         <AiLabel />
+      </div>
+    ),
+  },
+  {
+    id: 'hero',
+    title: 'Hero',
+    components: ['Hero'],
+    page: true,
+    render: () => (
+      <Page>
+        <Hero
+          eyebrow="Terra One"
+          title="Every resource gets an owner"
+          lede="Find who owns each unmanaged cloud resource, with the evidence to prove it. Nothing changes until a person confirms."
+          backdrop={<DitherBackdrop center={[0.3, 0.45]} />}
+          actions={
+            <>
+              <LinkButton href="#/components/hero" kind="primary">
+                Start a scan
+              </LinkButton>
+              <LinkButton href="#/components/hero">Talk to an engineer</LinkButton>
+            </>
+          }
+        />
+      </Page>
+    ),
+  },
+  {
+    id: 'dither-backdrop',
+    title: 'DitherBackdrop',
+    components: ['DitherBackdrop'],
+    render: () => (
+      <div className="docs-backdrop-demo">
+        <DitherBackdrop />
       </div>
     ),
   },
@@ -510,7 +546,7 @@ export const examples: Example[] = [
     components: ['Card'],
     render: () => (
       <Card>
-        <p className="lg-strong">vol-0a31f2</p>
+        <p className="lgd-strong">vol-0a31f2</p>
         <p>EBS volume in eu-west-1. Unattached for 41 days.</p>
       </Card>
     ),

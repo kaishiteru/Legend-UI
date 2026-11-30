@@ -6,8 +6,11 @@ import {
   Breadcrumbs,
   Button,
   Card,
+  DitherBackdrop,
+  Hero,
   LeadList,
   LeadRow,
+  LinkButton,
   Page,
   PageHead,
   SearchBar,
@@ -15,6 +18,7 @@ import {
   Segments,
   Sheet,
   SideNav,
+  Tag,
 } from '@legend-ui/react';
 import { tokens } from '@legend-ui/core/tokens';
 import agentsMd from '../../AGENTS.md?raw';
@@ -23,7 +27,6 @@ import { Playground } from './Playground';
 import { CATEGORIES, kebab, manifests, navSections, patterns, routes, type Manifest } from './data';
 import { exampleById } from './examples';
 import { OwnershipScreen } from './proof/OwnershipScreen';
-import { PHASES, versaMap } from './versa';
 
 declare global {
   interface Window {
@@ -71,10 +74,19 @@ function List({ items }: { items: string[] }) {
 function GettingStarted() {
   return (
     <>
-      <PageHead
+      <Hero
         eyebrow="Legend UI 0.1"
-        title="A calm UI kit for technical tools"
+        title="A legendary UI kit for technical tools"
         lede="For infrastructure, developer tools, data and AI products, and for the agents that build them."
+        backdrop={<DitherBackdrop center={[0.3, 0.45]} />}
+        actions={
+          <>
+            <LinkButton href="#/components/button" kind="primary">
+              Browse components
+            </LinkButton>
+            <LinkButton href="#/rules">Read the rules</LinkButton>
+          </>
+        }
       />
       <Section heading="What makes it different">
         <Card flush>
@@ -94,7 +106,10 @@ function GettingStarted() {
         <Code label="Setup code">
           {`import '@legend-ui/core/legend.css';\nimport '@legend-ui/react/styles.css';\nimport { Button } from '@legend-ui/react';`}
         </Code>
-        <p>Load Manrope in your app. Dark is the default theme; set data-theme="light" on the html element for light.</p>
+        <p>
+          Load Manrope and Saira Semi Condensed in your app; the second is for page and hero titles. Dark is the default theme; set
+          data-theme="light" on the html element for light.
+        </p>
       </Section>
       <Section heading="Components">
         <Card flush>
@@ -118,76 +133,101 @@ function GettingStarted() {
   );
 }
 
+/** Inline Markdown from our own files (code spans, bold), as HTML. */
+function Inline({ markdown }: { markdown: string }) {
+  return <span dangerouslySetInnerHTML={{ __html: marked.parseInline(markdown, { async: false }) as string }} />;
+}
+
+// Rules are read from AGENTS.md, so this page can't drift from the file agents read.
+const agentRules = [...agentsMd.matchAll(/^(\d+)\. (.+)\r?\n\s+Check: (.+)$/gm)].map(([, number, rule, check]) => ({
+  number: Number(number),
+  rule,
+  // In AGENTS.md the check follows "Check:", so it may start lowercase; here it starts its own line.
+  check: check.replace(/^[a-z]/, (letter) => letter.toUpperCase()),
+}));
+const agentWorkflow = agentsMd.split(/^## Working in this repo\s*$/m)[1]?.trim() ?? '';
+
 function Rules() {
+  // In the order AGENTS.md numbers them, whatever order they are written in.
+  const ordered = [...agentRules].sort((a, b) => a.number - b.number);
   return (
     <>
       <PageHead
         eyebrow="Start"
         title="Rules for agents"
-        lede="Twelve rules from AGENTS.md. Each one names the check that enforces it."
+        lede={`${agentRules.length} rules from AGENTS.md. Each one names the check that enforces it, so an agent can't quietly break it.`}
       />
-      <Prose markdown={agentsMd.replace(/^# .+$/m, '')} />
+      {/* An ordered list, so screen readers announce each rule's number; the visible number is decoration. */}
+      <ol className="docs-rules" role="list">
+        {ordered.map((rule) => (
+          <Card as="li" key={rule.number}>
+            <div className="docs-rule">
+              <span className="docs-rule__number lgd-tabular" aria-hidden="true">
+                {String(rule.number).padStart(2, '0')}
+              </span>
+              <div className="docs-rule__text">
+                <p className="lgd-strong">
+                  <Inline markdown={rule.rule} />
+                </p>
+                <p className="docs-rule__check">
+                  <span className="docs-rule__label">Checked by</span>
+                  <Inline markdown={rule.check} />
+                </p>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </ol>
+      {agentWorkflow ? (
+        <Section heading="Working in this repo">
+          <Prose markdown={agentWorkflow} />
+        </Section>
+      ) : null}
     </>
   );
 }
+
+// Releases are read from CHANGELOG.md: "## 0.1.0 (unreleased)", an intro, then "- **Area:** what changed".
+const releases = changelogMd
+  .split(/^## /m)
+  .slice(1)
+  .map((block) => {
+    const [headingLine, ...rest] = block.split(/\r?\n/);
+    const body = rest.join('\n');
+    const status = /\(([^)]+)\)/.exec(headingLine)?.[1];
+    const items = [...body.matchAll(/^- \*\*(.+?):\*\* ([\s\S]*?)(?=^- |(?![\s\S]))/gm)].map(([, area, text]) => ({
+      area,
+      text: text
+        .replace(/\s*\n\s*/g, ' ')
+        .trim()
+        .replace(/^[a-z]/, (letter) => letter.toUpperCase()),
+    }));
+    const intro = body.split(/^- /m)[0].trim();
+    return { version: headingLine.replace(/\s*\(.*\)\s*$/, '').trim(), status, intro, items };
+  });
 
 function Changelog() {
   return (
     <>
-      <PageHead eyebrow="Start" title="Changelog" />
-      <Prose markdown={changelogMd.replace(/^# .+$/m, '')} />
-    </>
-  );
-}
-
-function FromVersa() {
-  const available = versaMap.filter((entry) => entry.status === 'available');
-  const rest = versaMap.filter((entry) => entry.status === 'not-planned');
-  return (
-    <>
-      <PageHead
-        eyebrow="Start"
-        title="Coming from Versa UI"
-        lede={`Legend UI covers the same ground under its own names and its own rules. ${available.length} of ${versaMap.length} Versa UI components have a Legend equivalent today.`}
-      />
-      <Section heading="Available now">
-        <p>
-          Nothing is copied from Versa UI. Each component is written from Legend's tokens, with no Tailwind and no
-          runtime dependency beyond React.
-        </p>
-        <Card flush>
-          <LeadList>
-            {available.map((entry) => (
-              <LeadRow key={entry.versa} lead={entry.versa}>
-                <a href={`#/components/${kebab(entry.legend!)}`}>{entry.legend}</a>
-                {entry.note === entry.legend ? '' : `: ${entry.note}`}
-              </LeadRow>
+      <PageHead eyebrow="Start" title="Changelog" lede="What changed in each release, newest first." />
+      {releases.map((release) => (
+        <Section key={release.version} heading={`Version ${release.version}`}>
+          <div className="docs-row">
+            {release.status ? <Tag>{release.status.replace(/^\w/, (c) => c.toUpperCase())}</Tag> : null}
+            {release.intro ? <p>{release.intro}</p> : null}
+          </div>
+          <ul className="docs-changes" role="list">
+            {release.items.map((item) => (
+              <Card as="li" key={item.area}>
+                <h3 className="lgd-strong">{item.area}</h3>
+                <p>
+                  <Inline markdown={item.text} />
+                </p>
+              </Card>
             ))}
-          </LeadList>
-        </Card>
-      </Section>
-      {PHASES.map(({ phase, title }) => (
-        <Section key={phase} heading={`Phase ${phase}: ${title}`}>
-          <p>
-            {versaMap
-              .filter((entry) => entry.note === `Planned for phase ${phase}`)
-              .map((entry) => entry.versa)
-              .join(', ')}
-            .
-          </p>
+          </ul>
         </Section>
       ))}
-      <Section heading="Not planned">
-        <Card flush>
-          <LeadList>
-            {rest.map((entry) => (
-              <LeadRow key={entry.versa} lead={entry.versa}>
-                {entry.note}
-              </LeadRow>
-            ))}
-          </LeadList>
-        </Card>
-      </Section>
     </>
   );
 }
@@ -254,6 +294,61 @@ function Tokens() {
             ))}
           </LeadList>
         </Card>
+      </Section>
+    </>
+  );
+}
+
+const BACKDROPS: ReadonlyArray<{ pattern: 'spiral' | 'rings' | 'waves' | 'clouds' | 'rain'; name: string; about: string }> = [
+  { pattern: 'spiral', name: 'Spiral', about: 'Three arms turn slowly around a calm centre. The default, and the most like an orbit.' },
+  { pattern: 'rings', name: 'Rings', about: 'Rings ripple out from the centre, like a signal going out. Good for anything about reach or scale.' },
+  { pattern: 'waves', name: 'Waves', about: 'Horizontal bands drift and bend. The calmest pattern, and the easiest to read text over.' },
+  { pattern: 'clouds', name: 'Clouds', about: 'Soft noise rolls sideways. Organic rather than geometric, for data and AI products.' },
+  { pattern: 'rain', name: 'Rain', about: 'Columns of pixels fall at their own speeds. The most technical look, for developer tools and logs.' },
+];
+
+function Backdrops() {
+  return (
+    <>
+      <PageHead
+        eyebrow="Foundations"
+        title="Backdrops"
+        lede="Quiet, moving pixel fields for hero banners and first-run screens. Each one draws only in the page and border colours, holds still for reduced motion, and needs nothing but React."
+      />
+      <Section heading="Using one">
+        <p>
+          Pass a backdrop to a Hero. Set <code>center</code> to where your text sits, so the busiest pixels stay
+          clear of it.
+        </p>
+        <Code label="Hero with a backdrop">
+          {`import { DitherBackdrop, Hero } from '@legend-ui/react';
+
+<Hero
+  title="Every resource gets an owner"
+  backdrop={<DitherBackdrop pattern="rings" center={[0.3, 0.5]} />}
+/>`}
+        </Code>
+      </Section>
+      {BACKDROPS.map((backdrop) => (
+        <Section key={backdrop.pattern} heading={backdrop.name}>
+          <p>{backdrop.about}</p>
+          <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+            <DitherBackdrop pattern={backdrop.pattern} center={[0.3, 0.5]} />
+            <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+          </div>
+          <Code label={`${backdrop.name} code`}>{`<DitherBackdrop pattern="${backdrop.pattern}" />`}</Code>
+        </Section>
+      ))}
+      <Section heading="Rules">
+        <List
+          items={[
+            'One backdrop per screen, behind a Hero or an empty first-run screen.',
+            'Never behind working screens: lists, forms or anything people scan.',
+            'Put the calm centre under the text with center.',
+            'Do not tint it. Colour in Legend UI always means something.',
+            'Without WebGL it draws nothing, so never put meaning in it.',
+          ]}
+        />
       </Section>
     </>
   );
@@ -357,9 +452,9 @@ function pageFor(route: string): { title: string; content: ReactNode } {
   }
   if (area === 'patterns') return { title: patterns.find((item) => item.id === id)!.title, content: <PatternPage id={id} /> };
   if (area === 'rules') return { title: 'Rules for agents', content: <Rules /> };
-  if (area === 'versa') return { title: 'Coming from Versa UI', content: <FromVersa /> };
   if (area === 'changelog') return { title: 'Changelog', content: <Changelog /> };
   if (area === 'tokens') return { title: 'Tokens', content: <Tokens /> };
+  if (area === 'backdrops') return { title: 'Backdrops', content: <Backdrops /> };
   if (area === 'proof') return { title: 'Ownership flow', content: <Proof /> };
   return { title: 'Getting started', content: <GettingStarted /> };
 }

@@ -220,7 +220,7 @@ export function OwnershipScreen({ as = 'main', initialOpen = false }: { as?: 'ma
                 <Badge tone="success">Goal reached</Badge>
               </div>
             ) : null}
-            <p className="lg-strong">
+            <p className="lgd-strong">
               {confirmed === RESOURCES.length ? `All ${total} resources have an owner` : 'Nothing left to review'}
             </p>
           </Card>

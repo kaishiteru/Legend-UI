@@ -53,7 +53,7 @@ export function Accordion({ singleOpen = false, defaultOpenItems = [], children,
   );
   return (
     <GroupContext.Provider value={group}>
-      <div className={cx('lg-accordion', className)}>{children}</div>
+      <div className={cx('lgd-accordion', className)}>{children}</div>
     </GroupContext.Provider>
   );
 }
@@ -135,19 +135,19 @@ export function AccordionItem({
   }
 
   return (
-    <div className={cx('lg-accordion-item', className)}>
-      <Heading className="lg-accordion-item__heading">
+    <div className={cx('lgd-accordion-item', className)}>
+      <Heading className="lgd-accordion-item__heading">
         <button
           type="button"
           id={`${itemId}-trigger`}
           aria-expanded={isOpen}
           aria-controls={`${itemId}-panel`}
           disabled={disabled}
-          className="lg-accordion-item__trigger"
+          className="lgd-accordion-item__trigger"
           onClick={toggle}
         >
           <span>{title}</span>
-          <Icon aria-hidden="true" className="lg-accordion-item__icon" />
+          <Icon aria-hidden="true" className="lgd-accordion-item__icon" />
         </button>
       </Heading>
       <div
@@ -155,7 +155,7 @@ export function AccordionItem({
         role="region"
         aria-labelledby={`${itemId}-trigger`}
         hidden={!isOpen}
-        className="lg-accordion-item__panel"
+        className="lgd-accordion-item__panel"
       >
         {isOpen ? children : null}
       </div>

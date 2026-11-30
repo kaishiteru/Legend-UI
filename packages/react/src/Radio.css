@@ -1,53 +1,53 @@
-.lg-radio-group {
+.lgd-radio-group {
   display: flex;
   flex-direction: column;
-  gap: var(--lg-space-4);
+  gap: var(--lgd-space-4);
   min-width: 0;
 }
 
-.lg-radio-group__label {
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-body);
-  font-weight: var(--lg-font-weight-name);
+.lgd-radio-group__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
 }
 
-.lg-radio-group__options {
+.lgd-radio-group__options {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.lg-radio {
+.lgd-radio {
   display: inline-flex;
   align-items: center;
-  gap: var(--lg-space-8);
-  min-width: var(--lg-size-control);
-  min-height: var(--lg-size-control);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  gap: var(--lgd-space-8);
+  min-width: var(--lgd-size-control);
+  min-height: var(--lgd-size-control);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
   cursor: pointer;
 }
 
-.lg-radio__input {
+.lgd-radio__input {
   flex: none;
-  width: var(--lg-size-check);
-  height: var(--lg-size-check);
+  width: var(--lgd-size-check);
+  height: var(--lgd-size-check);
   margin: 0;
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
   border-radius: 50%;
-  background: var(--lg-color-surface);
+  background: var(--lgd-color-surface);
   appearance: none;
   cursor: pointer;
 }
 
 /* The dot: an action fill, masked by an inset ring of the surface colour. */
-.lg-radio__input:checked {
-  border-color: var(--lg-color-action);
-  background: var(--lg-color-action);
-  box-shadow: inset 0 0 0 var(--lg-border-width-heavy) var(--lg-color-surface);
+.lgd-radio__input:checked {
+  border-color: var(--lgd-color-action);
+  background: var(--lgd-color-action);
+  box-shadow: inset 0 0 0 var(--lgd-border-width-heavy) var(--lgd-color-surface);
 }
 
-.lg-radio__input:disabled {
+.lgd-radio__input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

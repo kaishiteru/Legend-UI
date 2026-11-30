@@ -1,19 +1,19 @@
-.lg-avatar {
+.lgd-avatar {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--lg-size-avatar);
-  height: var(--lg-size-avatar);
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  width: var(--lgd-size-avatar);
+  height: var(--lgd-size-avatar);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
   border-radius: 50%;
-  background: var(--lg-color-surface);
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-caption);
-  font-weight: var(--lg-font-weight-name);
+  background: var(--lgd-color-surface);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
 }
 
-.lg-avatar--sm {
-  width: var(--lg-size-avatar-sm);
-  height: var(--lg-size-avatar-sm);
+.lgd-avatar--sm {
+  width: var(--lgd-size-avatar-sm);
+  height: var(--lgd-size-avatar-sm);
 }

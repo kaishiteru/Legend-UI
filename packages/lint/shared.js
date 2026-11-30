@@ -1,12 +1,12 @@
 // Shared by the ESLint plugin (index.js) and the Stylelint plugin (stylelint.js).
 
 export const SPACE_SCALE = [4, 8, 12, 16, 24, 32];
-export const TYPE_ROLES = ['title', 'heading', 'name', 'body', 'caption'];
+export const TYPE_ROLES = ['display', 'display-wide', 'title', 'heading', 'name', 'body', 'caption'];
 export const BADGE_TONES = ['critical', 'caution', 'success', 'neutral'];
 
-export const SPACE_VAR = new RegExp(`^var\\(--lg-space-(${SPACE_SCALE.join('|')})\\)$`);
-export const FONT_SIZE_VAR = new RegExp(`^var\\(--lg-font-size-(${TYPE_ROLES.join('|')})\\)$`);
-export const TYPE_VAR = new RegExp(`^var\\(--lg-type-(${TYPE_ROLES.join('|')})\\)$`);
+export const SPACE_VAR = new RegExp(`^var\\(--lgd-space-(${SPACE_SCALE.join('|')})\\)$`);
+export const FONT_SIZE_VAR = new RegExp(`^var\\(--lgd-font-size-(${TYPE_ROLES.join('|')})\\)$`);
+export const TYPE_VAR = new RegExp(`^var\\(--lgd-type-(${TYPE_ROLES.join('|')})\\)$`);
 
 export const HEX = /(^|[^\w&-])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/i;
 export const COLOR_FUNCTION = /\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\(/i;
@@ -70,9 +70,9 @@ export const isSpaceValue = (part) => part === '0' || part === 'auto' || part ==
 
 export const MESSAGES = {
   color: (found) =>
-    `Raw colour "${found}". Use a token instead: var(--lg-color-…). The tokens are listed in packages/core/tokens.flat.json; only tokens/legend.tokens.json may hold raw colours.`,
+    `Raw colour "${found}". Use a token instead: var(--lgd-color-…). The tokens are listed in packages/core/tokens.flat.json; only tokens/legend.tokens.json may hold raw colours.`,
   space: (found) =>
-    `"${found}" is not a spacing token. Use var(--lg-space-${nearestSpace(found)}). The scale is ${SPACE_SCALE.join(', ')}; gaps belong to the parent, so prefer gap over margin.`,
+    `"${found}" is not a spacing token. Use var(--lgd-space-${nearestSpace(found)}). The scale is ${SPACE_SCALE.join(', ')}; gaps belong to the parent, so prefer gap over margin.`,
   fontSize: (found) =>
-    `"${found}" is not a type role. Use one of the five roles: font: var(--lg-type-body), or font-size: var(--lg-font-size-body). Roles: ${TYPE_ROLES.join(', ')}.`,
+    `"${found}" is not a type role. Use a type role: font: var(--lgd-type-body), or font-size: var(--lgd-font-size-body). Roles: ${TYPE_ROLES.join(', ')}.`,
 };

@@ -1,29 +1,29 @@
-.lg-button-group {
+.lgd-button-group {
   display: inline-flex;
   max-width: 100%;
 }
 
-.lg-button-group > .lg-button {
+.lgd-button-group > .lgd-button {
   flex: 1 1 auto;
   border-radius: 0;
 }
 
 /* Neighbours share one border, without a negative margin. */
-.lg-button-group > .lg-button + .lg-button {
+.lgd-button-group > .lgd-button + .lgd-button {
   border-left-width: 0;
 }
 
-.lg-button-group > .lg-button:first-child {
-  border-top-left-radius: var(--lg-radius-6);
-  border-bottom-left-radius: var(--lg-radius-6);
+.lgd-button-group > .lgd-button:first-child {
+  border-top-left-radius: var(--lgd-radius-6);
+  border-bottom-left-radius: var(--lgd-radius-6);
 }
 
-.lg-button-group > .lg-button:last-child {
-  border-top-right-radius: var(--lg-radius-6);
-  border-bottom-right-radius: var(--lg-radius-6);
+.lgd-button-group > .lgd-button:last-child {
+  border-top-right-radius: var(--lgd-radius-6);
+  border-bottom-right-radius: var(--lgd-radius-6);
 }
 
-.lg-button-group > .lg-button:focus-visible {
+.lgd-button-group > .lgd-button:focus-visible {
   position: relative;
   z-index: 1;
 }

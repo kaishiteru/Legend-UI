@@ -9,19 +9,19 @@ interface NavSection {
 function Section({ section, current, onNavigate }: { section: NavSection; current?: string; onNavigate?: (href: string) => void }) {
   const id = useId();
   return (
-    <div className="lg-side-nav__section">
+    <div className="lgd-side-nav__section">
       {section.heading ? (
-        <p id={id} className="lg-side-nav__heading">
+        <p id={id} className="lgd-side-nav__heading">
           {section.heading}
         </p>
       ) : null}
-      <ul role="list" aria-labelledby={section.heading ? id : undefined} className="lg-side-nav__list">
+      <ul role="list" aria-labelledby={section.heading ? id : undefined} className="lgd-side-nav__list">
         {section.items.map((item) => (
           <li key={item.href}>
             <a
               href={item.href}
               aria-current={item.href === current ? 'page' : undefined}
-              className="lg-side-nav__link"
+              className="lgd-side-nav__link"
               onClick={() => onNavigate?.(item.href)}
             >
               {item.label}
@@ -71,7 +71,7 @@ export interface SideNavProps {
 
 export function SideNav({ label, sections, current, onNavigate, className }: SideNavProps) {
   return (
-    <nav aria-label={label} className={cx('lg-side-nav', className)}>
+    <nav aria-label={label} className={cx('lgd-side-nav', className)}>
       {sections.map((section, index) => (
         <Section key={section.heading ?? index} section={section} current={current} onNavigate={onNavigate} />
       ))}

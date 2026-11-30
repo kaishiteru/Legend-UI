@@ -80,7 +80,7 @@ const spacingScale = rule(
 );
 
 const fontSizeRoles = rule(
-  'Font sizes must be one of the five type roles.',
+  'Font sizes must be one of the type roles.',
   { raw: '{{message}}' },
   (context) => ({
     Property(node) {

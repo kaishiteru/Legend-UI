@@ -7,8 +7,10 @@ import {
   Button,
   Card,
   Checkbox,
+  DitherBackdrop,
   Divider,
   Field,
+  Hero,
   LinkButton,
   Note,
   Segments,
@@ -60,6 +62,34 @@ const definitions: Record<string, Definition> = {
       <LinkButton href="#/components/link-button" {...props}>
         Open resource
       </LinkButton>
+    ),
+  },
+  Hero: {
+    block: true,
+    props: { eyebrow: 'Terra One', title: 'Every resource gets an owner', lede: 'Find who owns each unmanaged cloud resource, with the evidence to prove it.' },
+    render: (props) => (
+      <Hero
+        eyebrow={props.eyebrow}
+        title={props.title || 'Title'}
+        lede={props.lede}
+        actions={
+          <>
+            <LinkButton href="#/components/hero" kind="primary">
+              Start a scan
+            </LinkButton>
+            <LinkButton href="#/components/hero">Talk to us</LinkButton>
+          </>
+        }
+      />
+    ),
+  },
+  DitherBackdrop: {
+    block: true,
+    props: { pattern: 'spiral', animate: true },
+    render: (props) => (
+      <div className="docs-backdrop-demo">
+        <DitherBackdrop pattern={props.pattern} animate={props.animate} />
+      </div>
     ),
   },
   Badge: { props: { tone: 'critical' }, children: 'Public', render: (props) => <Badge {...props}>Public</Badge> },
@@ -134,8 +164,9 @@ const definitions: Record<string, Definition> = {
 function codeFor(manifest: Manifest, definition: Definition, values: Values): string {
   const attributes = Object.entries(values).flatMap(([name, value]) => {
     const fallback = manifest.props.find((prop) => prop.name === name)?.default;
-    if (value === '' || value === false || String(value) === fallback) return [];
-    return [value === true ? name : `${name}="${value}"`];
+    if (value === '' || String(value) === fallback || (value === false && fallback === undefined)) return [];
+    if (typeof value === 'boolean') return [value ? name : `${name}={false}`];
+    return [`${name}="${value}"`];
   });
   const open = `<${manifest.name}${attributes.length ? ` ${attributes.join(' ')}` : ''}`;
   return definition.children ? `${open}>${definition.children}</${manifest.name}>` : `${open} />`;

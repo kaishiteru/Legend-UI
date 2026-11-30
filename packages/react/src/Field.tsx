@@ -5,14 +5,14 @@ import { cx } from './cx';
 export function FieldMessage({ id, hint, error }: { id: string; hint?: ReactNode; error?: ReactNode }) {
   if (error) {
     return (
-      <p id={id} className="lg-field__error">
+      <p id={id} className="lgd-field__error">
         <WarningCircle aria-hidden="true" weight="fill" />
         <span>{error}</span>
       </p>
     );
   }
   return hint ? (
-    <p id={id} className="lg-field__hint">
+    <p id={id} className="lgd-field__hint">
       {hint}
     </p>
   ) : null;
@@ -56,14 +56,14 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   const inputId = id ?? autoId;
   const messageId = `${inputId}-message`;
   return (
-    <div className={cx('lg-field', className)}>
-      <label htmlFor={inputId} className={hideLabel ? 'lg-visually-hidden' : 'lg-field__label'}>
+    <div className={cx('lgd-field', className)}>
+      <label htmlFor={inputId} className={hideLabel ? 'lgd-visually-hidden' : 'lgd-field__label'}>
         {label}
       </label>
       <input
         ref={ref}
         id={inputId}
-        className="lg-field__input"
+        className="lgd-field__input"
         placeholder={placeholder ?? (hideLabel ? label : undefined)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error || hint ? messageId : undefined}
@@ -105,16 +105,16 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   const inputId = id ?? autoId;
   const messageId = `${inputId}-message`;
   return (
-    <div className={cx('lg-field', className)}>
-      <div className={cx('lg-textarea', error ? 'lg-textarea--invalid' : null)}>
-        <label htmlFor={inputId} className="lg-textarea__label">
+    <div className={cx('lgd-field', className)}>
+      <div className={cx('lgd-textarea', error ? 'lgd-textarea--invalid' : null)}>
+        <label htmlFor={inputId} className="lgd-textarea__label">
           {label}
         </label>
         <textarea
           ref={ref}
           id={inputId}
           rows={rows}
-          className="lg-textarea__input"
+          className="lgd-textarea__input"
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? messageId : undefined}
           {...rest}

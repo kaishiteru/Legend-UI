@@ -19,7 +19,7 @@ export function EmptyAndDone() {
       <Card>
         {view === 'empty' ? (
           <>
-            <p className="lg-strong">No resources scanned yet</p>
+            <p className="lgd-strong">No resources scanned yet</p>
             <p>The first scan finishes in about 10 minutes. Resources with no owner will be listed here.</p>
           </>
         ) : null}
@@ -28,13 +28,13 @@ export function EmptyAndDone() {
             <div>
               <Badge tone="success">Goal reached</Badge>
             </div>
-            <p className="lg-strong">All 42 resources have an owner</p>
+            <p className="lgd-strong">All 42 resources have an owner</p>
             <Meter label="Resources with an owner" value={42} max={42} valueText="42 of 42" />
           </>
         ) : null}
         {view === 'filtered' ? (
           <>
-            <p className="lg-strong">No resources match your filters</p>
+            <p className="lgd-strong">No resources match your filters</p>
             <div>
               <Button onClick={() => setView('done')}>Clear filters</Button>
             </div>

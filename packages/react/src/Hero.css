@@ -1,0 +1,56 @@
+.lgd-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-16);
+  padding: var(--lgd-space-32) 0;
+}
+
+.lgd-hero__eyebrow {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
+  text-transform: uppercase;
+}
+
+.lgd-hero__title {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lgd-hero__lede {
+  max-width: var(--lgd-size-measure);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-heading);
+  font-weight: var(--lgd-font-weight-body);
+}
+
+.lgd-hero__actions {
+  padding-top: var(--lgd-space-8);
+}
+
+@media (min-width: 48rem) {
+  .lgd-hero {
+    gap: var(--lgd-space-24);
+  }
+
+  .lgd-hero__title {
+    font: var(--lgd-type-display-wide);
+  }
+}
+
+/* The backdrop fills the banner and runs out into the page gutter; the text keeps the page's left edge. */
+.lgd-hero--backdrop {
+  position: relative;
+  isolation: isolate;
+}
+
+.lgd-hero__backdrop {
+  position: absolute;
+  inset: 0 calc(var(--lgd-space-16) * -1);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}

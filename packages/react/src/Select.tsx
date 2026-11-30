@@ -48,22 +48,22 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   const selectId = id ?? autoId;
   const messageId = `${selectId}-message`;
   return (
-    <div className={cx('lg-field', className)}>
-      <label htmlFor={selectId} className={hideLabel ? 'lg-visually-hidden' : 'lg-field__label'}>
+    <div className={cx('lgd-field', className)}>
+      <label htmlFor={selectId} className={hideLabel ? 'lgd-visually-hidden' : 'lgd-field__label'}>
         {label}
       </label>
-      <div className="lg-select">
+      <div className="lgd-select">
         <select
           ref={ref}
           id={selectId}
-          className="lg-select__input"
+          className="lgd-select__input"
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? messageId : undefined}
           {...rest}
         >
           {children}
         </select>
-        <CaretDown aria-hidden="true" className="lg-select__icon" />
+        <CaretDown aria-hidden="true" className="lgd-select__icon" />
       </div>
       <FieldMessage id={messageId} hint={hint} error={error} />
     </div>

@@ -21,7 +21,7 @@ test('every AI-written region carries an AiLabel', async ({ page }) => {
   for (const variant of await variants(page)) {
     if (variant.theme === 'light') continue;
     await visit(page, variant);
-    const unlabelled = await page.locator('[data-ai]:not(:has(.lg-ai-label))').count();
+    const unlabelled = await page.locator('[data-ai]:not(:has(.lgd-ai-label))').count();
     expect.soft(unlabelled, `${variant.label}: add <AiLabel /> or use <Section ai>`).toBe(0);
   }
 });

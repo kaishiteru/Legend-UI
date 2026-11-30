@@ -45,20 +45,20 @@ export interface SelectionBarProps {
 export function SelectionBar({ count, onClear, children, otherActions, label = 'Selection', className }: SelectionBarProps) {
   if (count <= 0) return null;
   return (
-    <section aria-label={label} className={cx('lg-selection-bar', className)}>
-      <div className="lg-selection-bar__summary">
-        <p className="lg-selection-bar__count lg-tabular" role="status">
+    <section aria-label={label} className={cx('lgd-selection-bar', className)}>
+      <div className="lgd-selection-bar__summary">
+        <p className="lgd-selection-bar__count lgd-tabular" role="status">
           {count} selected
         </p>
         <Button kind="quiet" onClick={onClear}>
           Clear
         </Button>
       </div>
-      <div className="lg-selection-bar__actions">{children}</div>
+      <div className="lgd-selection-bar__actions">{children}</div>
       {otherActions ? (
-        <div className="lg-selection-bar__other">
-          <h3 className="lg-selection-bar__heading">Other actions</h3>
-          <div className="lg-selection-bar__actions">{otherActions}</div>
+        <div className="lgd-selection-bar__other">
+          <h3 className="lgd-selection-bar__heading">Other actions</h3>
+          <div className="lgd-selection-bar__actions">{otherActions}</div>
         </div>
       ) : null}
     </section>

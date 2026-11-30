@@ -27,12 +27,13 @@ tidiness. And the AI agents those teams now build with.
 - **WCAG 2.2 AA** in dark and light. Text 4.5:1, non-text 3:1, visible focus, 44px touch targets.
 - **Mobile first.** Every component works at 320px wide before it is styled for desktop.
 - **Dark is the default theme.** Light is a full second theme, not an inversion.
-- **Licence:** MIT. Font: Manrope (SIL Open Font Licence), loaded by the app, not bundled.
+- **Licence:** MIT. Fonts: Manrope, and Saira Semi Condensed for page and hero titles (both SIL Open Font
+  Licence), loaded by the app, not bundled.
 
 ## Tokens
 
 One source of truth: `tokens/legend.tokens.json` in the W3C Design Tokens format. It builds to CSS variables
-(`--lg-*`), a TypeScript object and a flat JSON file for agents.
+(`--lgd-*`), a TypeScript object and a flat JSON file for agents.
 
 These starting values were measured from Terra One. Check contrast again before release.
 
@@ -67,11 +68,13 @@ Base unit 4px. Only these steps exist: `4, 8, 12, 16, 24, 32`.
 
 ### Type
 
-One family (Manrope). Monospace only inside code.
+One family (Manrope) for everything you read. Saira Semi Condensed only for titles: the page title, and the
+title of a hero banner in capitals. Monospace only inside code.
 
 | Role | Size / line | Weight | Used for |
 |---|---|---|---|
-| Title | 24 / 32 | 700 | One per screen |
+| Display | 40 / 40, 64 / 64 from tablet up | 700 | A hero banner's title, in Saira Semi Condensed |
+| Title | 28 / 32 | 700 | One per screen, in Saira Semi Condensed |
 | Heading | 16 / 24 | 600 | Section headings |
 | Name | 15 / 22 | 600 | The first thing to read in a row |
 | Body | 14 / 20 | 400 | Everything you read |
@@ -134,7 +137,7 @@ Written recipes with working examples, in `patterns/`:
 4. **Rules as lint.** An ESLint and Stylelint plugin, `eslint-plugin-legend`:
    - no raw hex, rgb or named colours outside the token file
    - spacing values must be on the 4px scale
-   - font sizes must be one of the five roles
+   - font sizes must be one of the type roles
    - no `Badge` with a decorative tone
    - a destructive `Button` must sit inside a `ConfirmSheet` or be paired with an Undo
    - every AI-generated region needs an `AiLabel`
@@ -211,9 +214,8 @@ requirement). npm workspaces.
 ## Component roadmap
 
 Legend UI covers the same ground as Versa UI's main components, under Legend's own names, tokens and rules.
-The mapping lives in `docs/src/versa.ts` and is shown in the docs under "Coming from Versa UI". The hard
-constraint above still holds: read Versa UI's public docs for behaviour, re-implement from Legend's tokens,
-and copy no source.
+The hard constraint above still holds: read Versa UI's public docs for behaviour, re-implement from Legend's
+tokens, and copy no source.
 
 Each new component ships the same way as the first release: tokens only, its own CSS file, a manifest, tests,
 an example, and a pass through every check.

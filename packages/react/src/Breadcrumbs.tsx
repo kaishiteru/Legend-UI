@@ -35,18 +35,18 @@ export interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items, label = 'Breadcrumb', className }: BreadcrumbsProps) {
   return (
-    <nav aria-label={label} className={cx('lg-breadcrumbs', className)}>
-      <ol role="list" className="lg-breadcrumbs__list">
+    <nav aria-label={label} className={cx('lgd-breadcrumbs', className)}>
+      <ol role="list" className="lgd-breadcrumbs__list">
         {items.map((item, index) => {
           const current = index === items.length - 1;
           return (
-            <li key={`${item.label}-${index}`} className="lg-breadcrumbs__item">
+            <li key={`${item.label}-${index}`} className="lgd-breadcrumbs__item">
               {item.href && !current ? (
-                <a href={item.href} className="lg-breadcrumbs__link">
+                <a href={item.href} className="lgd-breadcrumbs__link">
                   {item.label}
                 </a>
               ) : (
-                <span aria-current={current ? 'page' : undefined} className="lg-breadcrumbs__current">
+                <span aria-current={current ? 'page' : undefined} className="lgd-breadcrumbs__current">
                   {item.label}
                 </span>
               )}

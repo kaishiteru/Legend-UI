@@ -32,9 +32,9 @@ export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
   ref,
 ) {
   return (
-    <label className={cx('lg-toggle', className)}>
-      <input ref={ref} type="checkbox" role="switch" className="lg-toggle__input" {...rest} />
-      <span className={hideLabel ? 'lg-visually-hidden' : 'lg-toggle__label'}>{label}</span>
+    <label className={cx('lgd-toggle', className)}>
+      <input ref={ref} type="checkbox" role="switch" className="lgd-toggle__input" {...rest} />
+      <span className={hideLabel ? 'lgd-visually-hidden' : 'lgd-toggle__label'}>{label}</span>
     </label>
   );
 });

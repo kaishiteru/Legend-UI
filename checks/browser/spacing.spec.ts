@@ -17,7 +17,7 @@ function audit(): string[] {
   const modal = document.querySelector('dialog[open]');
   const scope = modal ?? document.querySelector('[data-lg-ready]')!;
   const elements = [...scope.querySelectorAll('*')].filter(
-    (el) => visible(el) && !el.closest('svg') && !el.classList.contains('lg-visually-hidden') && (modal || !el.closest('dialog')),
+    (el) => visible(el) && !el.closest('svg') && !el.classList.contains('lgd-visually-hidden') && (modal || !el.closest('dialog')),
   );
 
   for (const el of elements) {
@@ -36,14 +36,14 @@ function audit(): string[] {
   }
 
   // One left edge: the direct children of a page column or a section start at the same x.
-  for (const parent of scope.querySelectorAll('.lg-page, .lg-section')) {
+  for (const parent of scope.querySelectorAll('.lgd-page, .lgd-section')) {
     const edges = [...parent.children].filter(visible).map((child) => Math.round(child.getBoundingClientRect().left));
     if (new Set(edges).size > 1) problems.push(`${describe(parent)} has children on different left edges: ${[...new Set(edges)].join(', ')}px`);
   }
 
   // The lead column: text starts 120px from the inside edge of its card.
-  for (const text of scope.querySelectorAll('.lg-lead-row__text')) {
-    const card = text.closest('.lg-card');
+  for (const text of scope.querySelectorAll('.lgd-lead-row__text')) {
+    const card = text.closest('.lgd-card');
     if (!card || !visible(text)) continue;
     const offset = Math.round(text.getBoundingClientRect().left - card.getBoundingClientRect().left - card.clientLeft);
     if (offset !== 120) problems.push(`${describe(text)} starts ${offset}px from its card edge; the lead column puts it at 120px`);
@@ -52,27 +52,27 @@ function audit(): string[] {
   // Touch targets: 44px. Compact controls are smaller to look at, so measure the stretched target
   // their ::before draws; a side-nav link may drop to 32px, but only with a mouse.
   const CONTROLS =
-    '.lg-button, .lg-segment, .lg-tab, .lg-checkbox, .lg-radio, .lg-toggle, .lg-field__input, .lg-select__input, .lg-search-bar, ' +
-    '.lg-search-bar__clear, .lg-accordion-item__trigger, .lg-breadcrumbs__link, .lg-side-nav__link, .lg-tag__remove, button.lg-status-tile, .lg-row__link';
+    '.lgd-button, .lgd-segment, .lgd-tab, .lgd-checkbox, .lgd-radio, .lgd-toggle, .lgd-field__input, .lgd-select__input, .lgd-search-bar, ' +
+    '.lgd-search-bar__clear, .lgd-accordion-item__trigger, .lgd-breadcrumbs__link, .lgd-side-nav__link, .lgd-tag__remove, button.lgd-status-tile, .lgd-row__link';
   const finePointer = matchMedia('(min-width: 48rem) and (pointer: fine)').matches;
   for (const control of scope.querySelectorAll(CONTROLS)) {
     if (!visible(control)) continue;
     // A row's link stretches over the whole row, so measure the row.
-    const target = control.classList.contains('lg-row__link') ? control.closest('.lg-row')! : control;
+    const target = control.classList.contains('lgd-row__link') ? control.closest('.lgd-row')! : control;
     let { width, height } = target.getBoundingClientRect();
-    if (control.matches('.lg-button--sm, .lg-tag__remove')) {
+    if (control.matches('.lgd-button--sm, .lgd-tag__remove')) {
       const stretch = getComputedStyle(control, '::before');
       width -= parseFloat(stretch.left) + parseFloat(stretch.right);
       height -= parseFloat(stretch.top) + parseFloat(stretch.bottom);
     }
-    const minimum = finePointer && control.matches('.lg-side-nav__link') ? 32 : 44;
+    const minimum = finePointer && control.matches('.lgd-side-nav__link') ? 32 : 44;
     if (height < minimum || width < minimum) {
       problems.push(`${describe(control)} has a ${Math.round(width)}x${Math.round(height)}px target; targets are at least ${minimum}px`);
     }
   }
 
   // One primary button per view.
-  const primaries = [...scope.querySelectorAll('.lg-button--primary')].filter(visible).length;
+  const primaries = [...scope.querySelectorAll('.lgd-button--primary')].filter(visible).length;
   if (primaries > 1) problems.push(`${primaries} primary buttons are visible at once; a view has one`);
 
   // Nothing pushes the page sideways.

@@ -1,57 +1,57 @@
-.lg-checkbox {
+.lgd-checkbox {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--lg-space-8);
-  min-width: var(--lg-size-control);
-  min-height: var(--lg-size-control);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  gap: var(--lgd-space-8);
+  min-width: var(--lgd-size-control);
+  min-height: var(--lgd-size-control);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
   cursor: pointer;
 }
 
-.lg-checkbox__box {
+.lgd-checkbox__box {
   position: relative;
   display: flex;
   flex: none;
-  width: var(--lg-size-check);
-  height: var(--lg-size-check);
+  width: var(--lgd-size-check);
+  height: var(--lgd-size-check);
 }
 
-.lg-checkbox__input {
+.lgd-checkbox__input {
   width: 100%;
   height: 100%;
   margin: 0;
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
-  border-radius: var(--lg-radius-2);
-  background: var(--lg-color-surface);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  background: var(--lgd-color-surface);
   appearance: none;
   cursor: pointer;
 }
 
-.lg-checkbox__input:checked,
-.lg-checkbox__input:indeterminate {
-  border-color: var(--lg-color-action);
-  background: var(--lg-color-action);
+.lgd-checkbox__input:checked,
+.lgd-checkbox__input:indeterminate {
+  border-color: var(--lgd-color-action);
+  background: var(--lgd-color-action);
 }
 
-.lg-checkbox__input:disabled {
+.lgd-checkbox__input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.lg-checkbox__mark {
+.lgd-checkbox__mark {
   position: absolute;
-  inset: var(--lg-border-width-strong);
+  inset: var(--lgd-border-width-strong);
   display: none;
-  width: var(--lg-size-icon);
-  height: var(--lg-size-icon);
-  color: var(--lg-color-on-action);
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  color: var(--lgd-color-on-action);
   pointer-events: none;
 }
 
-.lg-checkbox__input:checked:not(:indeterminate) ~ .lg-checkbox__mark--check,
-.lg-checkbox__input:indeterminate ~ .lg-checkbox__mark--dash {
+.lgd-checkbox__input:checked:not(:indeterminate) ~ .lgd-checkbox__mark--check,
+.lgd-checkbox__input:indeterminate ~ .lgd-checkbox__mark--dash {
   display: block;
 }

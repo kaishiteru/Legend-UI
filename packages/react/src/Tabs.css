@@ -1,41 +1,41 @@
-.lg-tabs {
+.lgd-tabs {
   display: flex;
-  gap: var(--lg-space-8);
+  gap: var(--lgd-space-8);
   overflow-x: auto;
-  border-bottom: var(--lg-border-width) solid var(--lg-color-border);
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
 }
 
-.lg-tab {
+.lgd-tab {
   flex: none;
-  min-width: var(--lg-size-control);
-  min-height: var(--lg-size-control);
-  padding: var(--lg-space-8) var(--lg-space-4);
+  min-width: var(--lgd-size-control);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-8) var(--lgd-space-4);
   border: 0;
-  border-bottom: var(--lg-border-width-strong) solid transparent;
+  border-bottom: var(--lgd-border-width-strong) solid transparent;
   background: none;
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
   cursor: pointer;
 }
 
-.lg-tab:hover {
-  color: var(--lg-color-fg-strong);
+.lgd-tab:hover {
+  color: var(--lgd-color-fg-strong);
 }
 
-.lg-tab[aria-selected='true'] {
-  border-bottom-color: var(--lg-color-action-text);
-  color: var(--lg-color-action-text);
-  font-weight: var(--lg-font-weight-name);
+.lgd-tab[aria-selected='true'] {
+  border-bottom-color: var(--lgd-color-action-text);
+  color: var(--lgd-color-action-text);
+  font-weight: var(--lgd-font-weight-name);
 }
 
 /* Inset, so the ring is not clipped by the scrolling list. */
-.lg-tab:focus-visible {
-  outline-offset: calc(var(--lg-border-width-strong) * -1);
+.lgd-tab:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
 }
 
-.lg-tab-panel {
+.lgd-tab-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--lg-space-12);
+  gap: var(--lgd-space-12);
   min-width: 0;
 }

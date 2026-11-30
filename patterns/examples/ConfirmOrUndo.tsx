@@ -20,7 +20,7 @@ export function ConfirmOrUndo({ initialOpen = false }: { initialOpen?: boolean }
         </RowList>
       </Card>
       {state === 'deleted' ? null : (
-        <div className="lg-actions">
+        <div className="lgd-actions">
           {/* Reversible: do it, then offer Undo. */}
           <Button
             disabled={state === 'archived'}

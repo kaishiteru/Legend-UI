@@ -1,0 +1,63 @@
+{
+  "name": "Hero",
+  "purpose": "The opening banner of a landing or marketing page: a large display title in capitals, a lede and actions.",
+  "category": "Layout",
+  "import": "import { Hero } from '@legend-ui/react';",
+  "source": "packages/react/src/Hero.tsx",
+  "add": "npx legend-ui add hero",
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A short caption above the title: the product or area."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Six words or fewer, in sentence case. Shown in capitals."
+    },
+    {
+      "name": "lede",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One or two sentences on what this is and who it is for."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One primary action, and at most one other."
+    },
+    {
+      "name": "backdrop",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Decoration drawn behind the banner, such as a DitherBackdrop. Hidden from screen readers."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Once, at the top of a landing page, a product home or an empty first-run screen.",
+    "Put one `primary` Button or LinkButton in `actions`, and at most one other.",
+    "Pass a DitherBackdrop as `backdrop` for a quiet moving texture behind the title."
+  ],
+  "whenNotToUse": [
+    "Working screens of an app. Use PageHead, which keeps the page calm and dense.",
+    "Long titles. Six words or fewer; the display face is set in capitals, which read slowly.",
+    "A Hero and a PageHead on the same screen. Each renders the page's only `h1`."
+  ],
+  "accessibility": [
+    "The title is the page's `h1`. Capitals are applied in CSS, so screen readers hear the words, not letters.",
+    "The title is 40px on phones and 64px from tablet width up, and wraps rather than shrinking.",
+    "Uses the same display face as PageHead. Load Saira Semi Condensed in the app; without it the title falls back to Manrope."
+  ],
+  "example": "<Hero\n  eyebrow=\"Terra One\"\n  title=\"Every resource gets an owner\"\n  lede=\"Find who owns each unmanaged cloud resource, with the evidence to prove it.\"\n  actions={<LinkButton href=\"/start\" kind=\"primary\">Start a scan</LinkButton>}\n/>",
+  "mistake": "// Capitals typed into the text: screen readers may spell it out, and it can't be restyled.\n<Hero title=\"EVERY RESOURCE GETS AN OWNER\" />"
+}

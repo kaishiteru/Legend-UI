@@ -7,7 +7,7 @@ import { cx } from './cx';
  * @use Two to four actions on the same thing that belong together: Approve and Reject, Previous and Next.
  * @use A toolbar of compact buttons (`size="sm"`).
  * @avoid Choosing one option from a set. That is Segments.
- * @avoid Unrelated actions. Space them with `lg-actions` instead.
+ * @avoid Unrelated actions. Space them with `lgd-actions` instead.
  * @avoid More than one `primary` inside.
  * @a11y A group with an accessible name. Each button stays a separate Tab stop.
  * @a11y Buttons share borders, so the focus ring is raised above its neighbours.
@@ -33,7 +33,7 @@ export interface ButtonGroupProps {
 
 export function ButtonGroup({ label, children, className }: ButtonGroupProps) {
   return (
-    <div role="group" aria-label={label} className={cx('lg-button-group', className)}>
+    <div role="group" aria-label={label} className={cx('lgd-button-group', className)}>
       {children}
     </div>
   );

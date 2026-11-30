@@ -1,51 +1,51 @@
-.lg-tooltip {
+.lgd-tooltip {
   position: relative;
   display: inline-flex;
 }
 
-.lg-tooltip__bubble {
+.lgd-tooltip__bubble {
   position: absolute;
   z-index: 10;
   width: max-content;
-  max-width: min(var(--lg-size-bubble), 80vw);
-  padding: var(--lg-space-8) var(--lg-space-12);
-  border: var(--lg-border-width) solid var(--lg-color-border-strong);
-  border-radius: var(--lg-radius-6);
-  background: var(--lg-color-surface);
-  box-shadow: var(--lg-shadow-float);
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-caption);
+  max-width: min(var(--lgd-size-bubble), 80vw);
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+  box-shadow: var(--lgd-shadow-float);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
 }
 
-.lg-tooltip__bubble--top {
-  bottom: calc(100% + var(--lg-space-4));
+.lgd-tooltip__bubble--top {
+  bottom: calc(100% + var(--lgd-space-4));
 }
 
-.lg-tooltip__bubble--bottom {
-  top: calc(100% + var(--lg-space-4));
+.lgd-tooltip__bubble--bottom {
+  top: calc(100% + var(--lgd-space-4));
 }
 
-.lg-tooltip__bubble--start {
+.lgd-tooltip__bubble--start {
   left: 0;
 }
 
-.lg-tooltip__bubble--end {
+.lgd-tooltip__bubble--end {
   right: 0;
 }
 
 /* Bridges the gap to the trigger, so the pointer can move onto the tooltip without closing it. */
-.lg-tooltip__bubble::after {
+.lgd-tooltip__bubble::after {
   position: absolute;
   right: 0;
   left: 0;
-  height: var(--lg-space-8);
+  height: var(--lgd-space-8);
   content: '';
 }
 
-.lg-tooltip__bubble--top::after {
+.lgd-tooltip__bubble--top::after {
   top: 100%;
 }
 
-.lg-tooltip__bubble--bottom::after {
+.lgd-tooltip__bubble--bottom::after {
   bottom: 100%;
 }

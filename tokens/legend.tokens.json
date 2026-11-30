@@ -52,6 +52,7 @@
     "toggle": { "$value": "36px", "$description": "Toggle track width" },
     "modal": { "$value": "480px", "$description": "Width of a centred sheet on desktop" },
     "nav": { "$value": "256px", "$description": "Side navigation column" },
+    "measure": { "$value": "560px", "$description": "Widest a hero lede gets, for comfortable line length" },
     "bubble": { "$value": "240px", "$description": "Widest a tooltip gets" }
   },
   "border": {
@@ -62,14 +63,17 @@
   },
   "font": {
     "family": { "$type": "fontFamily", "$value": ["Manrope", "system-ui", "sans-serif"] },
+    "display": { "$type": "fontFamily", "$value": ["Saira Semi Condensed", "Manrope", "system-ui", "sans-serif"], "$description": "Page titles and hero titles only. Capitals in a hero, as written elsewhere." },
     "mono": { "$type": "fontFamily", "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"], "$description": "Only inside code" }
   },
   "type": {
     "$type": "typography",
-    "title": { "$value": { "fontFamily": "{font.family}", "fontSize": "24px", "lineHeight": "32px", "fontWeight": 700 }, "$description": "One per screen" },
+    "title": { "$value": { "fontFamily": "{font.display}", "fontSize": "28px", "lineHeight": "32px", "fontWeight": 700 }, "$description": "The page title, one per screen" },
     "heading": { "$value": { "fontFamily": "{font.family}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 600 }, "$description": "Section headings" },
     "name": { "$value": { "fontFamily": "{font.family}", "fontSize": "15px", "lineHeight": "22px", "fontWeight": 600 }, "$description": "The first thing to read in a row" },
     "body": { "$value": { "fontFamily": "{font.family}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400 }, "$description": "Everything you read" },
+    "display": { "$value": { "fontFamily": "{font.display}", "fontSize": "40px", "lineHeight": "40px", "fontWeight": 700 }, "$description": "Hero title on phones" },
+    "display-wide": { "$value": { "fontFamily": "{font.display}", "fontSize": "64px", "lineHeight": "64px", "fontWeight": 700 }, "$description": "Hero title from tablet width up" },
     "caption": { "$value": { "fontFamily": "{font.family}", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 400 }, "$description": "Sources, times, eyebrows" }
   },
   "shadow": {

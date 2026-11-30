@@ -74,17 +74,17 @@ export function Toast({
   }, [open, persist, paused, duration, onDismiss]);
 
   return (
-    <div className="lg-toast-region" role="status" aria-live="polite">
+    <div className="lgd-toast-region" role="status" aria-live="polite">
       {open ? (
         <div
-          className={cx('lg-toast', className)}
+          className={cx('lgd-toast', className)}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <p className="lg-toast__message">{children}</p>
-          <div className="lg-toast__actions">
+          <p className="lgd-toast__message">{children}</p>
+          <div className="lgd-toast__actions">
             {onUndo ? (
               <Button
                 kind="quiet"
@@ -96,7 +96,7 @@ export function Toast({
                 {undoLabel}
               </Button>
             ) : null}
-            <Button kind="quiet" className="lg-toast__dismiss" aria-label={dismissLabel} onClick={onDismiss}>
+            <Button kind="quiet" className="lgd-toast__dismiss" aria-label={dismissLabel} onClick={onDismiss}>
               <X aria-hidden="true" />
             </Button>
           </div>

@@ -8,7 +8,9 @@ import {
   Button,
   ButtonGroup,
   ConfirmSheet,
+  DitherBackdrop,
   Divider,
+  Hero,
   LinkButton,
   Radio,
   RadioGroup,
@@ -28,8 +30,8 @@ describe('Button size and LinkButton', () => {
         <Button size="sm">Compact</Button>
       </>,
     );
-    expect(screen.getByRole('button', { name: 'Default' }).className).not.toContain('lg-button--sm');
-    expect(screen.getByRole('button', { name: 'Compact' }).className).toContain('lg-button--sm');
+    expect(screen.getByRole('button', { name: 'Default' }).className).not.toContain('lgd-button--sm');
+    expect(screen.getByRole('button', { name: 'Compact' }).className).toContain('lgd-button--sm');
   });
 
   it('renders a real link that looks like a button', () => {
@@ -40,7 +42,7 @@ describe('Button size and LinkButton', () => {
     );
     const link = screen.getByRole('link', { name: 'Open resources' });
     expect(link.getAttribute('href')).toBe('/resources');
-    expect(link.className).toContain('lg-button--primary');
+    expect(link.className).toContain('lgd-button--primary');
   });
 });
 
@@ -287,15 +289,70 @@ describe('SideNav', () => {
 describe('Sheet placement', () => {
   it('is a side panel by default and can be centred', () => {
     const { container, rerender } = render(<Sheet open onClose={() => {}} title="Details" />);
-    expect(container.querySelector('dialog')!.className).not.toContain('lg-sheet--center');
+    expect(container.querySelector('dialog')!.className).not.toContain('lgd-sheet--center');
     rerender(<Sheet open onClose={() => {}} title="Details" placement="center" />);
-    expect(container.querySelector('dialog')!.className).toContain('lg-sheet--center');
+    expect(container.querySelector('dialog')!.className).toContain('lgd-sheet--center');
   });
 
   it('centres a ConfirmSheet', () => {
     const { container } = render(
       <ConfirmSheet open title="Delete?" confirmLabel="Delete" onConfirm={() => {}} onCancel={() => {}} />,
     );
-    expect(container.querySelector('dialog')!.className).toContain('lg-sheet--center');
+    expect(container.querySelector('dialog')!.className).toContain('lgd-sheet--center');
+  });
+});
+
+describe('Hero', () => {
+  it('is the page title with its eyebrow, lede and actions', () => {
+    render(
+      <Hero
+        eyebrow="Terra One"
+        title="Every resource gets an owner"
+        lede="Find who owns each resource."
+        actions={<LinkButton href="/start" kind="primary">Start a scan</LinkButton>}
+      />,
+    );
+    const title = screen.getByRole('heading', { level: 1, name: 'Every resource gets an owner' });
+    expect(title.className).toContain('lgd-hero__title');
+    expect(screen.getByText('Terra One')).toBeTruthy();
+    expect(screen.getByText('Find who owns each resource.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Start a scan' }).closest('.lgd-actions')).toBeTruthy();
+  });
+
+  it('leaves out the parts it is not given', () => {
+    const { container } = render(<Hero title="Owners" />);
+    expect(container.querySelectorAll('p')).toHaveLength(0);
+    expect(container.querySelector('.lgd-hero__actions')).toBeNull();
+  });
+});
+
+describe('DitherBackdrop', () => {
+  it('is a hidden canvas that falls back quietly without WebGL', () => {
+    const { container } = render(<DitherBackdrop />);
+    const canvas = container.querySelector('canvas')!;
+    expect(canvas.getAttribute('aria-hidden')).toBe('true');
+    expect(canvas.className).toContain('lgd-dither-backdrop');
+    expect(canvas.hasAttribute('data-fallback')).toBe(true);
+  });
+
+  it('sits behind a Hero, hidden from screen readers', () => {
+    const { container } = render(<Hero title="Owners" backdrop={<DitherBackdrop />} />);
+    const header = container.querySelector('header')!;
+    expect(header.className).toContain('lgd-hero--backdrop');
+    const layer = header.firstElementChild!;
+    expect(layer.getAttribute('aria-hidden')).toBe('true');
+    expect(layer.querySelector('canvas')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Owners' })).toBeTruthy();
+  });
+});
+
+describe('DitherBackdrop patterns', () => {
+  it('defaults to the spiral and takes any of the five patterns', () => {
+    const { container, rerender } = render(<DitherBackdrop />);
+    expect(container.querySelector('canvas')!.dataset.pattern).toBe('spiral');
+    for (const pattern of ['rings', 'waves', 'clouds', 'rain'] as const) {
+      rerender(<DitherBackdrop pattern={pattern} />);
+      expect(container.querySelector('canvas')!.dataset.pattern).toBe(pattern);
+    }
   });
 });

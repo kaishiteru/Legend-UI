@@ -1,50 +1,50 @@
-.lg-accordion {
+.lgd-accordion {
   display: flex;
   flex-direction: column;
 }
 
-.lg-accordion-item + .lg-accordion-item {
-  border-top: var(--lg-border-width) solid var(--lg-color-border);
+.lgd-accordion-item + .lgd-accordion-item {
+  border-top: var(--lgd-border-width) solid var(--lgd-color-border);
 }
 
-.lg-accordion-item__trigger {
+.lgd-accordion-item__trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--lg-space-16);
+  gap: var(--lgd-space-16);
   width: 100%;
-  min-height: var(--lg-size-control);
-  padding: var(--lg-space-12) var(--lg-space-16);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-12) var(--lgd-space-16);
   border: 0;
   background: none;
-  color: var(--lg-color-fg-strong);
-  font: var(--lg-type-name);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
   text-align: start;
   cursor: pointer;
 }
 
 /* Inset, so the ring is not cut off by a card's edge. */
-.lg-accordion-item__trigger:focus-visible {
-  outline-offset: calc(var(--lg-border-width-strong) * -1);
+.lgd-accordion-item__trigger:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
 }
 
-.lg-accordion-item__trigger:disabled {
+.lgd-accordion-item__trigger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.lg-accordion-item__icon {
+.lgd-accordion-item__icon {
   flex: none;
-  width: var(--lg-size-icon);
-  height: var(--lg-size-icon);
-  color: var(--lg-color-action-text);
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  color: var(--lgd-color-action-text);
 }
 
-.lg-accordion-item__panel {
+.lgd-accordion-item__panel {
   display: flex;
   flex-direction: column;
-  gap: var(--lg-space-12);
-  padding: 0 var(--lg-space-16) var(--lg-space-16);
-  color: var(--lg-color-fg);
-  font: var(--lg-type-body);
+  gap: var(--lgd-space-12);
+  padding: 0 var(--lgd-space-16) var(--lgd-space-16);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
 }

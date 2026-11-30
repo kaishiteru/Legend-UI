@@ -42,11 +42,11 @@ export function Meter({ label, value, min = 0, max = 100, valueText, className }
   const fraction = span > 0 ? Math.min(1, Math.max(0, (value - min) / span)) : 0;
   const text = valueText ?? String(value);
   return (
-    <div className={cx('lg-meter', className)}>
-      <span id={id} className="lg-meter__label">
+    <div className={cx('lgd-meter', className)}>
+      <span id={id} className="lgd-meter__label">
         {label}
       </span>
-      <div className="lg-meter__row">
+      <div className="lgd-meter__row">
         <div
           role="meter"
           aria-labelledby={id}
@@ -54,12 +54,12 @@ export function Meter({ label, value, min = 0, max = 100, valueText, className }
           aria-valuemax={max}
           aria-valuenow={value}
           aria-valuetext={text}
-          className="lg-meter__track"
-          style={{ '--lg-meter-fraction': fraction } as CSSProperties}
+          className="lgd-meter__track"
+          style={{ '--lgd-meter-fraction': fraction } as CSSProperties}
         >
-          <div className="lg-meter__fill" />
+          <div className="lgd-meter__fill" />
         </div>
-        <span className="lg-meter__value lg-tabular" aria-hidden="true">
+        <span className="lgd-meter__value lgd-tabular" aria-hidden="true">
           {text}
         </span>
       </div>

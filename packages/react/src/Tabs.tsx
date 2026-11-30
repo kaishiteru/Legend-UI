@@ -61,7 +61,7 @@ export function Tabs({ id, label, items, value, onChange, className }: TabsProps
   }
 
   return (
-    <div ref={list} role="tablist" aria-label={label} className={cx('lg-tabs', className)} onKeyDown={onKeyDown}>
+    <div ref={list} role="tablist" aria-label={label} className={cx('lgd-tabs', className)} onKeyDown={onKeyDown}>
       {items.map((item) => {
         const selected = item.value === value;
         return (
@@ -73,7 +73,7 @@ export function Tabs({ id, label, items, value, onChange, className }: TabsProps
             aria-controls={`${id}-panel-${item.value}`}
             aria-selected={selected}
             tabIndex={selected ? 0 : -1}
-            className="lg-tab"
+            className="lgd-tab"
             onClick={() => onChange(item.value)}
           >
             {item.label}
@@ -118,7 +118,7 @@ export function TabPanel({ tabsId, value, selected, children, className }: TabPa
       aria-labelledby={`${tabsId}-tab-${value}`}
       hidden={!selected}
       tabIndex={0}
-      className={cx('lg-tab-panel', className)}
+      className={cx('lgd-tab-panel', className)}
     >
       {selected ? children : null}
     </div>

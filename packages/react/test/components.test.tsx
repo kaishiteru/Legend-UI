@@ -33,7 +33,7 @@ describe('Button', () => {
     render(<Button>Save</Button>);
     const button = screen.getByRole('button', { name: 'Save' });
     expect(button.getAttribute('type')).toBe('button');
-    expect(button.className).toContain('lg-button--secondary');
+    expect(button.className).toContain('lgd-button--secondary');
   });
 
   it('applies the kind and forwards clicks', () => {
@@ -45,7 +45,7 @@ describe('Button', () => {
     );
     const button = screen.getByRole('button', { name: 'Confirm owner' });
     fireEvent.click(button);
-    expect(button.className).toContain('lg-button--primary');
+    expect(button.className).toContain('lgd-button--primary');
     expect(onClick).toHaveBeenCalledOnce();
   });
 });
@@ -53,9 +53,9 @@ describe('Button', () => {
 describe('Badge', () => {
   it('defaults to neutral and carries its tone as a class', () => {
     const { rerender } = render(<Badge>Waiting</Badge>);
-    expect(screen.getByText('Waiting').className).toContain('lg-badge--neutral');
+    expect(screen.getByText('Waiting').className).toContain('lgd-badge--neutral');
     rerender(<Badge tone="critical">Public</Badge>);
-    expect(screen.getByText('Public').className).toContain('lg-badge--critical');
+    expect(screen.getByText('Public').className).toContain('lgd-badge--critical');
   });
 });
 
@@ -89,7 +89,7 @@ describe('Page, PageHead, Section, Card', () => {
     );
     const region = screen.getByRole('region', { name: 'Suggested owner' });
     expect(region.hasAttribute('data-ai')).toBe(true);
-    expect(region.querySelector('.lg-ai-label')).toBeTruthy();
+    expect(region.querySelector('.lgd-ai-label')).toBeTruthy();
   });
 
   it('renders a flush card as the element asked for', () => {
@@ -99,7 +99,7 @@ describe('Page, PageHead, Section, Card', () => {
       </Card>,
     );
     const card = container.querySelector('article');
-    expect(card?.className).toContain('lg-card--flush');
+    expect(card?.className).toContain('lgd-card--flush');
   });
 });
 
@@ -224,7 +224,7 @@ describe('Field and TextArea', () => {
   it('keeps the TextArea label inside the box', () => {
     const { container } = render(<TextArea label="Reason for the change" />);
     expect(screen.getByLabelText('Reason for the change').tagName).toBe('TEXTAREA');
-    expect(container.querySelector('.lg-textarea label')).toBeTruthy();
+    expect(container.querySelector('.lgd-textarea label')).toBeTruthy();
   });
 });
 
@@ -279,7 +279,7 @@ describe('Meter', () => {
 
   it('clamps the fill to the range', () => {
     render(<Meter label="Load" value={140} />);
-    expect(screen.getByRole('meter').style.getPropertyValue('--lg-meter-fraction')).toBe('1');
+    expect(screen.getByRole('meter').style.getPropertyValue('--lgd-meter-fraction')).toBe('1');
   });
 });
 
@@ -306,7 +306,7 @@ describe('Note', () => {
       </Note>,
     );
     const note = screen.getByRole('alert');
-    expect(note.className).toContain('lg-note--critical');
+    expect(note.className).toContain('lgd-note--critical');
     expect(note.textContent).toContain('3 of 12 owners were not notified');
   });
 });
@@ -323,7 +323,7 @@ describe('StatusTile and TileGroup', () => {
     );
     expect(screen.getByRole('group', { name: 'eu-west-1' })).toBeTruthy();
     expect(screen.getByRole('img', { name: 'db-01, healthy' })).toBeTruthy();
-    expect(screen.getByRole('img', { name: 'db-07, critical' }).className).toContain('lg-status-tile--critical');
+    expect(screen.getByRole('img', { name: 'db-07, critical' }).className).toContain('lgd-status-tile--critical');
   });
 
   it('becomes a button when it can be pressed', () => {

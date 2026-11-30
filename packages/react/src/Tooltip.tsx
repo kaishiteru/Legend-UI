@@ -62,7 +62,7 @@ export function Tooltip({ content, children, placement = 'top', align = 'start',
   return (
     <span
       ref={wrapper}
-      className={cx('lg-tooltip', className)}
+      className={cx('lgd-tooltip', className)}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
@@ -76,7 +76,7 @@ export function Tooltip({ content, children, placement = 'top', align = 'start',
         role="tooltip"
         id={id}
         hidden={!open}
-        className={cx('lg-tooltip__bubble', `lg-tooltip__bubble--${placement}`, `lg-tooltip__bubble--${align}`)}
+        className={cx('lgd-tooltip__bubble', `lgd-tooltip__bubble--${placement}`, `lgd-tooltip__bubble--${align}`)}
       >
         {content}
       </span>

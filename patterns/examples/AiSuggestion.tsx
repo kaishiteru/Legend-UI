@@ -48,7 +48,7 @@ export function AiSuggestion() {
           ))}
         </LeadList>
       </Card>
-      <div className="lg-actions">
+      <div className="lgd-actions">
         <Button kind="primary" onClick={() => setOwner(suggestion.owner)}>
           Confirm {suggestion.owner} as owner
         </Button>

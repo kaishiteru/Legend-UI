@@ -30,7 +30,7 @@ export interface PageProps {
 }
 
 export function Page({ as: Tag = 'main', children, className }: PageProps) {
-  return <Tag className={cx('lg-page', className)}>{children}</Tag>;
+  return <Tag className={cx('lgd-page', className)}>{children}</Tag>;
 }
 
 /**
@@ -39,7 +39,8 @@ export function Page({ as: Tag = 'main', children, className }: PageProps) {
  * @use Once per screen, first inside a Page.
  * @avoid A second title on the same screen. Use Section headings below it.
  * @avoid Buttons in the head. Actions live with the content they act on.
- * @a11y The title is the page's only `h1`.
+ * @a11y The title is the page's only `h1`, in the display face (Saira Semi Condensed) at 28px.
+ * @a11y Load Saira Semi Condensed in the app; without it the title falls back to Manrope.
  * @example
  * <PageHead eyebrow="Terra One" title="Unowned resources" lede="4 resources have no owner." />
  * @mistake
@@ -58,10 +59,10 @@ export interface PageHeadProps {
 
 export function PageHead({ eyebrow, title, lede, className }: PageHeadProps) {
   return (
-    <header className={cx('lg-page-head', className)}>
-      {eyebrow ? <p className="lg-page-head__eyebrow">{eyebrow}</p> : null}
-      <h1 className="lg-page-head__title">{title}</h1>
-      {lede ? <p className="lg-page-head__lede">{lede}</p> : null}
+    <header className={cx('lgd-page-head', className)}>
+      {eyebrow ? <p className="lgd-page-head__eyebrow">{eyebrow}</p> : null}
+      <h1 className="lgd-page-head__title">{title}</h1>
+      {lede ? <p className="lgd-page-head__lede">{lede}</p> : null}
     </header>
   );
 }
@@ -105,9 +106,9 @@ export function Section({ heading, level = 2, ai = false, children, className }:
   const id = useId();
   const Heading = level === 2 ? 'h2' : 'h3';
   return (
-    <section className={cx('lg-section', className)} aria-labelledby={id} data-ai={ai ? '' : undefined}>
-      <div className="lg-section__head">
-        <Heading id={id} className="lg-section__heading">
+    <section className={cx('lgd-section', className)} aria-labelledby={id} data-ai={ai ? '' : undefined}>
+      <div className="lgd-section__head">
+        <Heading id={id} className="lgd-section__heading">
           {heading}
         </Heading>
         {ai ? <AiLabel /> : null}

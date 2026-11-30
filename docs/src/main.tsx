@@ -37,7 +37,7 @@ function Harness({ id }: { id: string }) {
   if (example.page) return <div data-lg-ready="">{content}</div>;
   return (
     <main className="docs-harness" data-lg-ready="">
-      <h1 className="lg-visually-hidden">{example.title}</h1>
+      <h1 className="lgd-visually-hidden">{example.title}</h1>
       {content}
     </main>
   );
