@@ -4,6 +4,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Shows how many items are selected and what can be done with them.
+ * @category Inputs
  * @use Under a list with Checkboxes, once at least one row is picked.
  * @use Put the one likely action in `children`; put the rest in `otherActions`.
  * @avoid Showing it with nothing selected. It renders nothing when `count` is 0.

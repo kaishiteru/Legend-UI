@@ -1,6 +1,7 @@
 {
   "name": "TileGroup",
   "purpose": "A labelled bay of StatusTiles.",
+  "category": "Display",
   "import": "import { TileGroup } from '@legend-ui/react';",
   "source": "packages/react/src/StatusTile.tsx",
   "add": "npx legend-ui add status-tile",

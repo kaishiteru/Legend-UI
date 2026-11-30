@@ -1,0 +1,59 @@
+{
+  "name": "LinkButton",
+  "purpose": "A link that looks like a button, for navigation that deserves a button's weight.",
+  "category": "Actions",
+  "import": "import { LinkButton } from '@legend-ui/react';",
+  "source": "packages/react/src/Button.tsx",
+  "add": "npx legend-ui add button",
+  "props": [
+    {
+      "name": "href",
+      "type": "string",
+      "required": true,
+      "description": "Where the link goes."
+    },
+    {
+      "name": "kind",
+      "type": "'primary' | 'secondary' | 'quiet'",
+      "required": false,
+      "default": "secondary",
+      "description": "Visual weight."
+    },
+    {
+      "name": "size",
+      "type": "'md' | 'sm'",
+      "required": false,
+      "default": "md",
+      "description": "`sm` is the compact size."
+    }
+  ],
+  "variants": {
+    "kind": [
+      "primary",
+      "secondary",
+      "quiet"
+    ],
+    "size": [
+      "md",
+      "sm"
+    ]
+  },
+  "whenToUse": [
+    "Going somewhere: \"Open in console\", \"View docs\", \"Download report\".",
+    "The main next step of a page when that step is another page."
+  ],
+  "whenNotToUse": [
+    "Doing something in place. If nothing navigates, use a Button.",
+    "Links inside a sentence. Use a plain link.",
+    "A destructive look. Links do not delete things."
+  ],
+  "accessibility": [
+    "Renders a real link, so it opens in a new tab, shows its address and is announced as a link.",
+    "Same 44px height and focus ring as Button."
+  ],
+  "example": "<LinkButton href=\"/resources/vol-0a31f2\" kind=\"primary\">Open resource</LinkButton>",
+  "mistake": "// A link with no address that runs an action: it should be a Button.\n<LinkButton href=\"#\" onClick={archive}>Archive</LinkButton>",
+  "extends": [
+    "AnchorHTMLAttributes<HTMLAnchorElement>"
+  ]
+}

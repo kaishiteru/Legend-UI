@@ -9,6 +9,11 @@ First release.
 - **Components:** Button, Badge, AiLabel, Card, Page, PageHead, Section, RowList, Row, LeadList, LeadRow,
   Segments, Tabs, TabPanel, Sheet, Toast, ConfirmSheet, Field, TextArea, Checkbox, SelectionBar, Meter,
   Tooltip, Avatar, Note, StatusTile, TileGroup.
+- **More components:** Accordion, AccordionItem, ButtonGroup, LinkButton, RadioGroup, Radio, Toggle, Select,
+  SearchBar, Divider, Tag, Breadcrumbs and SideNav. Button gains `size="sm"`; Sheet gains
+  `placement="center"`, which ConfirmSheet now uses on desktop.
+- **Docs:** left navigation, one page per component with a playground and controls, and a "Coming from
+  Versa UI" mapping.
 - **Patterns:** AI suggestion with evidence, ownership hand-off, severity review, confirm or undo, partial
   failure, empty and done states.
 - **Agent layer:** `AGENTS.md`, `llms.txt`, a generated manifest per component, `eslint-plugin-legend`

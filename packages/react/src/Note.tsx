@@ -4,6 +4,7 @@ import { cx } from './cx';
 
 /**
  * @purpose An inline warning or error with a plain-words title.
+ * @category Display
  * @use Something went wrong, or will, and the person should know before they go on.
  * @use Say what happened in the title, then what worked, what did not and what to do next.
  * @avoid Success or general information. Calm is the default; say it in plain text.

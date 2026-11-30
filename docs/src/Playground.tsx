@@ -1,0 +1,215 @@
+// The playground on each component page: a live preview, the code for it, and controls built from
+// the component's manifest. A variant prop becomes Segments or a Select, a boolean becomes a Toggle.
+import { useState, type ReactNode } from 'react';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Divider,
+  Field,
+  LinkButton,
+  Note,
+  Segments,
+  Select,
+  Sheet,
+  StatusTile,
+  Tag,
+  Toggle,
+  Tooltip,
+} from '@legend-ui/react';
+import type { Manifest } from './data';
+import { exampleFor } from './examples';
+
+type Value = string | boolean;
+type Values = Record<string, Value>;
+
+interface Definition {
+  /** The props that get a control, with their starting values. */
+  props: Values;
+  /** The preview fills the width: for fields, notes and other block-level components. */
+  block?: boolean;
+  /** Text between the tags in the generated code. */
+  children?: string;
+  render: (props: Record<string, any>) => ReactNode;
+}
+
+function SheetPreview(props: Record<string, any>) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <Button onClick={() => setOpen(true)}>Open sheet</Button>
+      <Sheet open={open} onClose={() => setOpen(false)} title="vol-0a31f2" placement={props.placement}>
+        <p>EBS volume in eu-west-1. Unattached for 41 days.</p>
+      </Sheet>
+    </div>
+  );
+}
+
+const definitions: Record<string, Definition> = {
+  Button: {
+    props: { kind: 'primary', size: 'md', disabled: false },
+    children: 'Confirm owner',
+    render: (props) => <Button {...props}>Confirm owner</Button>,
+  },
+  LinkButton: {
+    props: { kind: 'secondary', size: 'md' },
+    children: 'Open resource',
+    render: (props) => (
+      <LinkButton href="#/components/link-button" {...props}>
+        Open resource
+      </LinkButton>
+    ),
+  },
+  Badge: { props: { tone: 'critical' }, children: 'Public', render: (props) => <Badge {...props}>Public</Badge> },
+  Tag: { props: {}, children: 'eu-west-1', render: () => <Tag>eu-west-1</Tag> },
+  Avatar: {
+    props: { name: 'Dana Okafor', size: 'md', standalone: true },
+    render: (props) => <Avatar name={props.name || 'Dana Okafor'} size={props.size} standalone={props.standalone} />,
+  },
+  Note: {
+    block: true,
+    props: { tone: 'caution', title: 'This bucket has had no owner for 90 days' },
+    children: 'It will be listed in the next cost review.',
+    render: (props) => (
+      <Note tone={props.tone} title={props.title || 'Title'}>
+        It will be listed in the next cost review.
+      </Note>
+    ),
+  },
+  StatusTile: {
+    props: { label: 'db-07', tone: 'caution' },
+    children: '07',
+    render: (props) => (
+      <StatusTile label={props.label || 'db-07'} tone={props.tone}>
+        07
+      </StatusTile>
+    ),
+  },
+  Checkbox: {
+    props: { label: 'Select vol-0a31f2', hideLabel: false, indeterminate: false, disabled: false },
+    render: (props) => (
+      <Checkbox label={props.label || 'Label'} hideLabel={props.hideLabel} indeterminate={props.indeterminate} disabled={props.disabled} />
+    ),
+  },
+  Toggle: {
+    props: { label: 'Notify me when an owner answers', hideLabel: false, disabled: false },
+    render: (props) => <Toggle label={props.label || 'Label'} hideLabel={props.hideLabel} disabled={props.disabled} />,
+  },
+  Divider: {
+    block: true,
+    props: { orientation: 'horizontal' },
+    render: (props) => (
+      <div className={props.orientation === 'vertical' ? 'docs-row' : 'docs-stack'}>
+        <span>eu-west-1</span>
+        <Divider orientation={props.orientation} />
+        <span>$412 a month</span>
+      </div>
+    ),
+  },
+  Tooltip: {
+    props: { content: 'Two of three clues point to the same person.', placement: 'bottom', align: 'start' },
+    children: '<Button kind="quiet">Medium confidence</Button>',
+    render: (props) => (
+      <div className="docs-row docs-row--tall">
+        <Tooltip content={props.content || 'Explanation'} placement={props.placement} align={props.align}>
+          <Button kind="quiet">Medium confidence</Button>
+        </Tooltip>
+      </div>
+    ),
+  },
+  Sheet: {
+    props: { placement: 'side' },
+    render: (props) => <SheetPreview {...props} />,
+  },
+  Field: {
+    block: true,
+    props: { label: "Owner's email", hideLabel: false, hint: 'We send one message asking them to confirm.', error: '' },
+    render: (props) => <Field label={props.label || 'Label'} hideLabel={props.hideLabel} hint={props.hint} error={props.error} />,
+  },
+};
+
+/** JSX for the current control values, leaving out anything at its default. */
+function codeFor(manifest: Manifest, definition: Definition, values: Values): string {
+  const attributes = Object.entries(values).flatMap(([name, value]) => {
+    const fallback = manifest.props.find((prop) => prop.name === name)?.default;
+    if (value === '' || value === false || String(value) === fallback) return [];
+    return [value === true ? name : `${name}="${value}"`];
+  });
+  const open = `<${manifest.name}${attributes.length ? ` ${attributes.join(' ')}` : ''}`;
+  return definition.children ? `${open}>${definition.children}</${manifest.name}>` : `${open} />`;
+}
+
+function Control({ name, value, options, onChange }: { name: string; value: Value; options?: string[]; onChange: (value: Value) => void }) {
+  if (typeof value === 'boolean') {
+    return <Toggle label={name} checked={value} onChange={(event) => onChange(event.target.checked)} />;
+  }
+  if (options && options.length <= 4) {
+    return (
+      <div className="docs-control">
+        <span className="docs-control__label" aria-hidden="true">
+          {name}
+        </span>
+        <Segments label={name} options={options.map((option) => ({ value: option, label: option }))} value={value} onChange={onChange} />
+      </div>
+    );
+  }
+  if (options) {
+    return (
+      <Select label={name} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => (
+          <option key={option}>{option}</option>
+        ))}
+      </Select>
+    );
+  }
+  return <Field label={name} value={value} onChange={(event) => onChange(event.target.value)} />;
+}
+
+const VIEWS = [
+  { value: 'preview', label: 'Preview' },
+  { value: 'code', label: 'Code' },
+];
+
+export function Playground({ manifest }: { manifest: Manifest }) {
+  const definition = definitions[manifest.name];
+  const example = exampleFor(manifest.name);
+  const [view, setView] = useState('preview');
+  const [values, setValues] = useState<Values>(definition?.props ?? {});
+  const controls = Object.keys(definition?.props ?? {});
+
+  const preview = definition ? definition.render(values) : example?.render({ open: false });
+  const code = definition ? codeFor(manifest, definition, values) : manifest.example;
+
+  return (
+    <>
+      <div>
+        <Segments label="Show" options={VIEWS} value={view} onChange={setView} />
+      </div>
+      <Card flush>
+        {view === 'preview' ? (
+          <div className={definition && !definition.block ? 'docs-preview docs-preview--inline' : 'docs-preview'}>{preview}</div>
+        ) : (
+          <pre className="docs-code docs-code--flush docs-scroll" tabIndex={0} role="region" aria-label={`${manifest.name} code`}>
+            <code>{code}</code>
+          </pre>
+        )}
+        {controls.length > 0 ? (
+          <div className="docs-controls" role="group" aria-label="Controls">
+            <p className="docs-controls__heading">Controls</p>
+            {controls.map((name) => (
+              <Control
+                key={name}
+                name={name}
+                value={values[name]}
+                options={manifest.variants[name]}
+                onChange={(value) => setValues((now) => ({ ...now, [name]: value }))}
+              />
+            ))}
+          </div>
+        ) : null}
+      </Card>
+    </>
+  );
+}

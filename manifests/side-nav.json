@@ -1,0 +1,56 @@
+{
+  "name": "SideNav",
+  "purpose": "The main navigation of an app or a docs site: grouped links in a column on the left.",
+  "category": "Navigation",
+  "import": "import { SideNav } from '@legend-ui/react';",
+  "source": "packages/react/src/SideNav.tsx",
+  "add": "npx legend-ui add side-nav",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the landmark: \"Main\", \"Documentation\"."
+    },
+    {
+      "name": "sections",
+      "type": "ReadonlyArray<{ heading?: string; items: ReadonlyArray<{ label: string; href: string }> }>",
+      "required": true,
+      "description": "Groups of links. A group may have a heading."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The `href` of the page the person is on."
+    },
+    {
+      "name": "onNavigate",
+      "type": "(href: string) => void",
+      "required": false,
+      "description": "Called with the `href` when a link is pressed, for example to close a Sheet."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Products with more than five destinations, or destinations that fall into groups.",
+    "On phones, put it in a Sheet opened from a Menu button; it fills whatever holds it."
+  ],
+  "whenNotToUse": [
+    "Fewer than five destinations with no groups. Use Tabs.",
+    "Actions. Every item goes somewhere.",
+    "More than two levels. Split the product instead."
+  ],
+  "accessibility": [
+    "A `nav` landmark with an accessible name; each group is a list named by its heading.",
+    "The current page has `aria-current=\"page\"`, and is shown by a bar and weight as well as colour.",
+    "Links are 44px tall on touch screens and 32px with a mouse."
+  ],
+  "example": "<SideNav\n  label=\"Main\"\n  current=\"/resources\"\n  sections={[\n    { items: [{ label: 'Overview', href: '/' }] },\n    { heading: 'Inventory', items: [{ label: 'Resources', href: '/resources' }, { label: 'Owners', href: '/owners' }] },\n  ]}\n/>",
+  "mistake": "// No `current`, so nothing shows the person where they are.\n<SideNav label=\"Main\" sections={sections} />"
+}

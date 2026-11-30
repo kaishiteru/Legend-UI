@@ -1,6 +1,7 @@
 {
   "name": "PageHead",
   "purpose": "The top of a screen: eyebrow, the one title, and a lede.",
+  "category": "Layout",
   "import": "import { PageHead } from '@legend-ui/react';",
   "source": "packages/react/src/Page.tsx",
   "add": "npx legend-ui add page",

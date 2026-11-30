@@ -1,6 +1,7 @@
 {
   "name": "SelectionBar",
   "purpose": "Shows how many items are selected and what can be done with them.",
+  "category": "Inputs",
   "import": "import { SelectionBar } from '@legend-ui/react';",
   "source": "packages/react/src/SelectionBar.tsx",
   "add": "npx legend-ui add selection-bar",

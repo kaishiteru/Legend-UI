@@ -1,6 +1,7 @@
 {
   "name": "ConfirmSheet",
   "purpose": "Asks before an action that can't be taken back.",
+  "category": "Overlays",
   "import": "import { ConfirmSheet } from '@legend-ui/react';",
   "source": "packages/react/src/ConfirmSheet.tsx",
   "add": "npx legend-ui add confirm-sheet",
@@ -74,7 +75,8 @@
   "accessibility": [
     "An `alertdialog` named by the question and described by the body.",
     "Focus starts on Cancel, so Enter or Space never confirms by accident.",
-    "Cancel is always present; Escape and a tap outside also cancel."
+    "Cancel is always present; Escape and a tap outside also cancel.",
+    "A bottom sheet on phones and a centred modal on desktop."
   ],
   "example": "<ConfirmSheet\n  open={asking}\n  title=\"Delete 2 resources?\"\n  confirmLabel=\"Delete 2 resources\"\n  onConfirm={deleteSelected}\n  onCancel={() => setAsking(false)}\n>\n  The volumes and their snapshots are removed for good. This can't be undone.\n</ConfirmSheet>",
   "mistake": "// A vague title and a vague button: the person can't tell what they are agreeing to.\n<ConfirmSheet open title=\"Are you sure?\" confirmLabel=\"OK\" onConfirm={run} onCancel={close} />"

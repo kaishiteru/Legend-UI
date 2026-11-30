@@ -1,6 +1,7 @@
 {
   "name": "LeadList",
   "purpose": "A list of label-and-text pairs that share the 88px lead column.",
+  "category": "Display",
   "import": "import { LeadList } from '@legend-ui/react';",
   "source": "packages/react/src/Row.tsx",
   "add": "npx legend-ui add row",

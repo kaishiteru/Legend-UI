@@ -10,6 +10,11 @@ import { root } from '../tokens/build.mjs';
 const SRC = 'packages/react/src';
 export const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
+export const CATEGORIES = ['Actions', 'Inputs', 'Navigation', 'Overlays', 'Display', 'Layout', 'AI'];
+function category(value, file, name) {
+  if (!CATEGORIES.includes(value)) throw new Error(`${file}: ${name} has @category "${value}". Use one of: ${CATEGORIES.join(', ')}`);
+  return value;
+}
 const commentOf = (comment) => (ts.getTextOfJSDocComment(comment) ?? '').trim();
 
 function variantsOf(typeNode, aliases) {
@@ -65,6 +70,7 @@ function readFile(file) {
     const manifest = {
       name,
       purpose: clean(one('purpose')),
+      category: category(one('category'), file, name),
       import: `import { ${name} } from '@legend-ui/react';`,
       source: `${SRC}/${file}`,
       add: `npx legend-ui add ${kebab(file.replace(/\.tsx$/, ''))}`,
@@ -116,7 +122,7 @@ export function buildManifests() {
     '',
     '## Components',
     '',
-    ...manifests.map((m) => `- [${m.name}](manifests/${kebab(m.name)}.json): ${m.purpose}`),
+    ...manifests.map((m) => `- [${m.name}](manifests/${kebab(m.name)}.json): ${m.category}. ${m.purpose}`),
     '',
     '## Patterns',
     '',

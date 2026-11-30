@@ -5,6 +5,7 @@ const STATUS = { neutral: 'healthy', caution: 'needs a look', critical: 'critica
 
 /**
  * @purpose One unit in the rack: a 48px tile whose border shows its health.
+ * @category Display
  * @use Many similar things whose health you scan at once: hosts, volumes, jobs.
  * @use Inside a TileGroup, which names the bay the tiles belong to.
  * @avoid A single status. Use a Badge or plain text.
@@ -55,6 +56,7 @@ export function StatusTile({ label, tone = 'neutral', status, onPress, children,
 
 /**
  * @purpose A labelled bay of StatusTiles.
+ * @category Display
  * @use Grouping tiles by something real: a region, a cluster, a team.
  * @avoid Grouping by health. The border already shows it, and position should stay stable.
  * @a11y A group named by its visible label.

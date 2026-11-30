@@ -1,6 +1,7 @@
 {
   "name": "Avatar",
   "purpose": "A person or team shown as initials in an outlined circle.",
+  "category": "Display",
   "import": "import { Avatar } from '@legend-ui/react';",
   "source": "packages/react/src/Avatar.tsx",
   "add": "npx legend-ui add avatar",

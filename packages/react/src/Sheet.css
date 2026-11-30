@@ -77,6 +77,17 @@
     border-radius: 0;
   }
 
+  /* Or a centred modal, for a short task that stands alone. */
+  .lg-sheet--center {
+    inset: 0;
+    width: var(--lg-size-modal);
+    height: fit-content;
+    max-height: 85dvh;
+    margin: auto;
+    border: var(--lg-border-width) solid var(--lg-color-border-strong);
+    border-radius: var(--lg-radius-12);
+  }
+
   .lg-sheet__footer {
     flex-flow: row wrap;
   }

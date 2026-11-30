@@ -1,0 +1,42 @@
+{
+  "name": "Divider",
+  "purpose": "A hairline that separates two groups of content.",
+  "category": "Display",
+  "import": "import { Divider } from '@legend-ui/react';",
+  "source": "packages/react/src/Divider.tsx",
+  "add": "npx legend-ui add divider",
+  "props": [
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "horizontal",
+      "description": "`vertical` goes between items in a row and stretches to their height."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "orientation": [
+      "horizontal",
+      "vertical"
+    ]
+  },
+  "whenToUse": [
+    "Between groups inside one card or toolbar, when spacing alone does not show the break."
+  ],
+  "whenNotToUse": [
+    "Between Sections. The 32px gap already separates them.",
+    "Between rows. RowList, LeadList and Accordion draw their own.",
+    "Adding space. A divider has no margin; the parent's `gap` sets the distance."
+  ],
+  "accessibility": [
+    "Horizontal renders an `hr`; vertical renders a `separator` with its orientation.",
+    "Decorative: it never carries meaning that the structure does not."
+  ],
+  "example": "<Card>\n  <p>Owner: Dana Okafor</p>\n  <Divider />\n  <p>Cost: $412 a month</p>\n</Card>",
+  "mistake": "// Used for spacing, with a margin that doubles the parent's gap.\n<Divider className=\"my-6\" />"
+}

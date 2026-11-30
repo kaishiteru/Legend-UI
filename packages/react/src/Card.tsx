@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose An outlined surface that groups related content.
+ * @category Layout
  * @use One subject: a resource, a suggestion, a list of rows.
  * @use With `flush` when it holds a RowList or LeadList, which bring their own padding.
  * @avoid Nesting a Card in a Card. Use a Section inside, or two Cards side by side.

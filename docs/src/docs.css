@@ -99,3 +99,149 @@
 .docs-prose th {
   color: var(--lg-color-fg-strong);
 }
+
+/* The shell: a bar with a Menu button on phones, a fixed column of navigation from 64rem up. */
+.docs-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.docs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-12);
+  padding: var(--lg-space-8) var(--lg-space-16);
+  border-bottom: var(--lg-border-width) solid var(--lg-color-border);
+  background: var(--lg-color-page);
+}
+
+.docs-bar svg {
+  width: var(--lg-size-icon);
+  height: var(--lg-size-icon);
+}
+
+.docs-brand {
+  color: var(--lg-color-fg-strong);
+  font: var(--lg-type-heading);
+  text-decoration: none;
+}
+
+.docs-side {
+  display: none;
+}
+
+.docs-side__head {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-12);
+}
+
+.docs-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-16);
+}
+
+.docs-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Focus lands here after navigation; the page title says where you are, so no ring is drawn. */
+.docs-content:focus {
+  outline: none;
+}
+
+.docs-skip {
+  position: absolute;
+  top: var(--lg-space-8);
+  left: var(--lg-space-16);
+  z-index: 30;
+  min-height: var(--lg-size-control);
+  padding: var(--lg-space-8) var(--lg-space-16);
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-radius-6);
+  background: var(--lg-color-surface);
+  color: var(--lg-color-action-text);
+  font: var(--lg-type-body);
+  cursor: pointer;
+}
+
+.docs-skip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 64rem) {
+  .docs-shell {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .docs-bar {
+    display: none;
+  }
+
+  .docs-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--lg-space-16);
+    width: var(--lg-size-nav);
+    height: 100dvh;
+    padding: var(--lg-space-24) var(--lg-space-16);
+    overflow-y: auto;
+    border-right: var(--lg-border-width) solid var(--lg-color-border);
+  }
+}
+
+/* Playground: preview on top, controls under a hairline. */
+.docs-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-12);
+  padding: var(--lg-space-24) var(--lg-space-16);
+}
+
+.docs-code--flush {
+  border: 0;
+  border-radius: 0;
+  padding: var(--lg-space-24) var(--lg-space-16);
+}
+
+.docs-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lg-space-12);
+  padding: var(--lg-space-16);
+  border-top: var(--lg-border-width) solid var(--lg-color-border);
+}
+
+.docs-controls__heading,
+.docs-control__label {
+  color: var(--lg-color-fg-faint);
+  font: var(--lg-type-caption);
+}
+
+.docs-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lg-space-4);
+}
+
+/* A single small component keeps its own width instead of stretching across the card. */
+.docs-preview--inline {
+  align-items: flex-start;
+}

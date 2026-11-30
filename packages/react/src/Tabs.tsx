@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Switches between sections of a screen. Pair each tab with a TabPanel.
+ * @category Navigation
  * @use Peer sections that each have their own content: Overview, Evidence, History.
  * @avoid Steps in a flow. Tabs do not imply an order.
  * @avoid Two or three short filter options. Use Segments.
@@ -85,6 +86,7 @@ export function Tabs({ id, label, items, value, onChange, className }: TabsProps
 
 /**
  * @purpose The content that belongs to one tab.
+ * @category Navigation
  * @use One per tab, with the same `tabsId` as the Tabs and the tab's `value`.
  * @avoid Use without Tabs.
  * @a11y A `tabpanel` named by its tab. Hidden panels stay in the page so `aria-controls` always resolves.

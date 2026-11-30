@@ -4,9 +4,11 @@ import { Button } from './Button';
 import { cx } from './cx';
 
 /**
- * @purpose A panel for one focused task: a bottom sheet on phones, a side panel on desktop.
+ * @purpose A panel for one focused task: a bottom sheet on phones, a side panel or centred modal on desktop.
+ * @category Overlays
  * @use Detail or a short task that should keep the page behind it in view.
  * @use Put the task's actions in `footer`, with at most one `primary`.
+ * @use `placement="center"` for a short, self-contained task that does not need the page beside it.
  * @avoid Confirming an action. Use ConfirmSheet.
  * @avoid A sheet opened from a sheet. Finish one task, then start the next.
  * @avoid Long multi-step flows. Give them a page.
@@ -36,6 +38,11 @@ export interface SheetProps {
    */
   role?: 'dialog' | 'alertdialog';
   /**
+   * Where it sits on desktop. On phones it is always a bottom sheet.
+   * @default "side"
+   */
+  placement?: 'side' | 'center';
+  /**
    * Accessible name of the close button.
    * @default "Close"
    */
@@ -50,6 +57,7 @@ export function Sheet({
   title,
   footer,
   role = 'dialog',
+  placement = 'side',
   closeLabel = 'Close',
   children,
   className,
@@ -83,7 +91,7 @@ export function Sheet({
       role={role}
       aria-labelledby={titleId}
       aria-describedby={role === 'alertdialog' && children ? bodyId : undefined}
-      className={cx('lg-sheet', className)}
+      className={cx('lg-sheet', placement === 'center' && 'lg-sheet--center', className)}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

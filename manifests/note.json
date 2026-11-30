@@ -1,6 +1,7 @@
 {
   "name": "Note",
   "purpose": "An inline warning or error with a plain-words title.",
+  "category": "Display",
   "import": "import { Note } from '@legend-ui/react';",
   "source": "packages/react/src/Note.tsx",
   "add": "npx legend-ui add note",

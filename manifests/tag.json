@@ -1,0 +1,49 @@
+{
+  "name": "Tag",
+  "purpose": "A neutral label for a category, a filter or a key-value pair.",
+  "category": "Display",
+  "import": "import { Tag } from '@legend-ui/react';",
+  "source": "packages/react/src/Tag.tsx",
+  "add": "npx legend-ui add tag",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "One or two words."
+    },
+    {
+      "name": "onRemove",
+      "type": "() => void",
+      "required": false,
+      "description": "Shows a remove button and is called when it is pressed."
+    },
+    {
+      "name": "removeLabel",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name of the remove button. Defaults to \"Remove\" plus the tag's text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Metadata that describes a thing: a region, a team, `cost-centre: payments`.",
+    "An applied filter, with `onRemove` to take it off."
+  ],
+  "whenNotToUse": [
+    "Anything that needs doing. That is a Badge, and it has a tone.",
+    "Colour. Tags are always neutral, so they never compete with a Badge.",
+    "Long text. A tag is one or two words."
+  ],
+  "accessibility": [
+    "Plain text to a screen reader. With `onRemove`, the button is named \"Remove\" plus the tag's text.",
+    "The remove button's touch target reaches 44px."
+  ],
+  "example": "<Tag onRemove={() => removeFilter('region')}>eu-west-1</Tag>",
+  "mistake": "// A status in a Tag: it needs action, so it should be a Badge with a tone.\n<Tag>Public</Tag>"
+}

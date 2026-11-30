@@ -11,6 +11,7 @@ export function initials(name: string): string {
 
 /**
  * @purpose A person or team shown as initials in an outlined circle.
+ * @category Display
  * @use Beside a name in a row, so people are easy to tell from resources.
  * @avoid Standing in for the name. Always show the name too.
  * @avoid Colour-coding people. Avatars are neutral.

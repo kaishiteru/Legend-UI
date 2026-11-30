@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose A list of Rows, with a hairline between each.
+ * @category Display
  * @use Around Rows, usually inside a flush Card.
  * @avoid Mixing Rows and LeadRows in one list.
  * @a11y Renders a list, so a screen reader announces how many items it has.
@@ -34,6 +35,7 @@ export function RowList({ label, children, className }: RowListProps) {
 
 /**
  * @purpose One item in a list: a name first, then detail, then metadata.
+ * @category Display
  * @use Things you scan and pick from: resources, people, alerts.
  * @use With `href` or `onPress` when the whole row opens something.
  * @avoid A label paired with text. That is a LeadRow.
@@ -97,6 +99,7 @@ export function Row({ name, detail, meta, leading, trailing, href, onPress, clas
 
 /**
  * @purpose A list of label-and-text pairs that share the 88px lead column.
+ * @category Display
  * @use Around LeadRows, usually inside a flush Card.
  * @avoid Rows of free-form content. Use a RowList.
  * @a11y Renders a description list (`dl`).
@@ -120,6 +123,7 @@ export function LeadList({ children, className }: LeadListProps) {
 
 /**
  * @purpose A short label in the lead column, then text. Text starts 120px from the card edge in every such list.
+ * @category Display
  * @use Evidence with its source, properties of a thing, a record of who did what.
  * @avoid Labels longer than two short words. They wrap in an 88px column.
  * @avoid Use outside a LeadList.

@@ -5,6 +5,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Says what just happened and offers Undo.
+ * @category Overlays
  * @use After an action that can be reversed: archive, assign, snooze, dismiss.
  * @use With `persist` when Undo here is the only way back.
  * @avoid Actions that can't be undone. Ask first with a ConfirmSheet.

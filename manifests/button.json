@@ -1,6 +1,7 @@
 {
   "name": "Button",
   "purpose": "Starts an action. Purple marks the one thing the view most wants you to press.",
+  "category": "Actions",
   "import": "import { Button } from '@legend-ui/react';",
   "source": "packages/react/src/Button.tsx",
   "add": "npx legend-ui add button",
@@ -11,6 +12,13 @@
       "required": false,
       "default": "secondary",
       "description": "Visual weight and meaning."
+    },
+    {
+      "name": "size",
+      "type": "'md' | 'sm'",
+      "required": false,
+      "default": "md",
+      "description": "`sm` is the compact button, for toolbars and table rows."
     }
   ],
   "variants": {
@@ -19,6 +27,10 @@
       "secondary",
       "quiet",
       "destructive"
+    ],
+    "size": [
+      "md",
+      "sm"
     ]
   },
   "whenToUse": [
@@ -33,6 +45,7 @@
   ],
   "accessibility": [
     "Renders a native button, 44px tall, with a visible focus ring.",
+    "`size=\"sm\"` is 32px tall for dense toolbars; its touch target still reaches 44px.",
     "An icon-only button needs an `aria-label`.",
     "Defaults to `type=\"button\"` so it never submits a form by accident."
   ],

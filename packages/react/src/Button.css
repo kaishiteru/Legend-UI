@@ -13,6 +13,7 @@
   font: var(--lg-type-body);
   font-weight: var(--lg-font-weight-name);
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color var(--lg-duration-fast);
 }
@@ -52,4 +53,17 @@
 .lg-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Compact: 32px tall, with the touch target stretched back to 44px. */
+.lg-button--sm {
+  position: relative;
+  min-height: var(--lg-size-control-sm);
+  padding: var(--lg-space-4) var(--lg-space-12);
+}
+
+.lg-button--sm::before {
+  position: absolute;
+  inset: calc((var(--lg-size-control-sm) - var(--lg-size-control)) / 2) 0;
+  content: '';
 }

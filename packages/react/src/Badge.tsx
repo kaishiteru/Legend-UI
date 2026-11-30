@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose A short status chip that says something needs doing.
+ * @category Display
  * @use A row or card that needs the person to act: critical, needs a look, or waiting on them.
  * @use A goal that has just been reached (`success`).
  * @avoid Decoration, categories or counts. If nothing needs doing, write plain text.

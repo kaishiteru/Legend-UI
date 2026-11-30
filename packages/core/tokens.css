@@ -12,6 +12,7 @@
   --lg-radius-8: 8px;
   --lg-radius-12: 12px;
   --lg-size-control: 44px;
+  --lg-size-control-sm: 32px;
   --lg-size-lead: 88px;
   --lg-size-tile: 48px;
   --lg-size-icon: 16px;
@@ -21,6 +22,9 @@
   --lg-size-meter: 16px;
   --lg-size-page: 720px;
   --lg-size-panel: 416px;
+  --lg-size-toggle: 36px;
+  --lg-size-modal: 480px;
+  --lg-size-nav: 256px;
   --lg-size-bubble: 240px;
   --lg-border-width: 1px;
   --lg-border-width-strong: 2px;

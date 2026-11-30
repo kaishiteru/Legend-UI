@@ -1,6 +1,7 @@
 {
   "name": "Tooltip",
   "purpose": "A short explanation that opens beside a control on tap, hover and focus.",
+  "category": "Overlays",
   "import": "import { Tooltip } from '@legend-ui/react';",
   "source": "packages/react/src/Tooltip.tsx",
   "add": "npx legend-ui add tooltip",

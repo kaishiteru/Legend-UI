@@ -20,7 +20,8 @@ export default defineConfig({
     reducedMotion: 'reduce',
   },
   webServer: {
-    command: `npx vite docs --port ${PORT} --strictPort`,
+    // --bypass-lock lets the checks run while `npm run docs:dev` is open in another terminal.
+    command: `npx vite docs --port ${PORT} --strictPort --bypass-lock`,
     cwd: '..',
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,

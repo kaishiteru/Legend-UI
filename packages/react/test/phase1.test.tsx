@@ -1,0 +1,301 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  Accordion,
+  AccordionItem,
+  Breadcrumbs,
+  Button,
+  ButtonGroup,
+  ConfirmSheet,
+  Divider,
+  LinkButton,
+  Radio,
+  RadioGroup,
+  SearchBar,
+  Select,
+  Sheet,
+  SideNav,
+  Tag,
+  Toggle,
+} from '@legend-ui/react';
+
+describe('Button size and LinkButton', () => {
+  it('adds the compact class only for sm', () => {
+    render(
+      <>
+        <Button>Default</Button>
+        <Button size="sm">Compact</Button>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Default' }).className).not.toContain('lg-button--sm');
+    expect(screen.getByRole('button', { name: 'Compact' }).className).toContain('lg-button--sm');
+  });
+
+  it('renders a real link that looks like a button', () => {
+    render(
+      <LinkButton href="/resources" kind="primary">
+        Open resources
+      </LinkButton>,
+    );
+    const link = screen.getByRole('link', { name: 'Open resources' });
+    expect(link.getAttribute('href')).toBe('/resources');
+    expect(link.className).toContain('lg-button--primary');
+  });
+});
+
+describe('ButtonGroup', () => {
+  it('is a named group of separate buttons', () => {
+    render(
+      <ButtonGroup label="Page">
+        <Button>Previous</Button>
+        <Button>Next</Button>
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole('group', { name: 'Page' }).querySelectorAll('button')).toHaveLength(2);
+  });
+});
+
+describe('Accordion', () => {
+  function group(singleOpen: boolean) {
+    return render(
+      <Accordion singleOpen={singleOpen} defaultOpenItems={['a']}>
+        <AccordionItem id="a" title="First">
+          One
+        </AccordionItem>
+        <AccordionItem id="b" title="Second">
+          Two
+        </AccordionItem>
+      </Accordion>,
+    );
+  }
+
+  it('links each trigger to its region and starts with the default items open', () => {
+    group(false);
+    const first = screen.getByRole('button', { name: 'First' });
+    expect(first.getAttribute('aria-expanded')).toBe('true');
+    expect(first.closest('h3')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'First' }).textContent).toBe('One');
+    expect(screen.getByRole('button', { name: 'Second' }).getAttribute('aria-expanded')).toBe('false');
+    expect(document.getElementById('b-panel')!.hidden).toBe(true);
+  });
+
+  it('keeps several open by default and one with singleOpen', () => {
+    const many = group(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Second' }));
+    expect(screen.getByRole('button', { name: 'First' }).getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Second' }).getAttribute('aria-expanded')).toBe('true');
+    many.unmount();
+
+    group(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Second' }));
+    expect(screen.getByRole('button', { name: 'First' }).getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByRole('button', { name: 'Second' }).getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('works alone, uncontrolled and controlled', () => {
+    const onOpenChange = vi.fn();
+    render(
+      <>
+        <AccordionItem title="Alone" defaultOpen onOpenChange={onOpenChange}>
+          Body
+        </AccordionItem>
+        <AccordionItem title="Held" open={false} onOpenChange={onOpenChange}>
+          Body
+        </AccordionItem>
+        <AccordionItem title="Locked" disabled>
+          Body
+        </AccordionItem>
+      </>,
+    );
+    const alone = screen.getByRole('button', { name: 'Alone' });
+    fireEvent.click(alone);
+    expect(alone.getAttribute('aria-expanded')).toBe('false');
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+
+    const held = screen.getByRole('button', { name: 'Held' });
+    fireEvent.click(held);
+    expect(held.getAttribute('aria-expanded')).toBe('false');
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+
+    expect((screen.getByRole('button', { name: 'Locked' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe('RadioGroup and Radio', () => {
+  function Example({ error }: { error?: string }) {
+    const [value, setValue] = useState('30');
+    return (
+      <RadioGroup label="Snooze for" value={value} onChange={setValue} hint="You can change this later." error={error}>
+        <Radio value="7" label="7 days" />
+        <Radio value="30" label="30 days" />
+        <Radio value="90" label="90 days" disabled />
+      </RadioGroup>
+    );
+  }
+
+  it('is a named group whose radios share a name and report the choice', () => {
+    render(<Example />);
+    const group = screen.getByRole('radiogroup', { name: 'Snooze for' });
+    expect(document.getElementById(group.getAttribute('aria-describedby')!)?.textContent).toBe('You can change this later.');
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[];
+    expect(new Set(radios.map((radio) => radio.name)).size).toBe(1);
+    expect(radios[1].checked).toBe(true);
+    fireEvent.click(screen.getByRole('radio', { name: '7 days' }));
+    expect(radios[0].checked).toBe(true);
+    expect(radios[2].disabled).toBe(true);
+  });
+
+  it('marks the group invalid and shows the error', () => {
+    render(<Example error="Choose 30 days or less." />);
+    const group = screen.getByRole('radiogroup');
+    expect(group.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(group.getAttribute('aria-describedby')!)?.textContent).toBe('Choose 30 days or less.');
+  });
+
+  it('refuses a Radio with no group', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() => render(<Radio value="x" label="Alone" />)).toThrow(/RadioGroup/);
+    error.mockRestore();
+  });
+});
+
+describe('Toggle', () => {
+  it('is a switch named by its label', () => {
+    const onChange = vi.fn();
+    render(<Toggle label="Notify me when an owner answers" onChange={onChange} />);
+    const toggle = screen.getByRole('switch', { name: 'Notify me when an owner answers' }) as HTMLInputElement;
+    expect(toggle.checked).toBe(false);
+    fireEvent.click(toggle);
+    expect(onChange).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Select', () => {
+  it('labels a native select and ties the error to it', () => {
+    render(
+      <Select label="Region" defaultValue="us-east-1" error="Choose a region you have access to.">
+        <option value="eu-west-1">eu-west-1</option>
+        <option value="us-east-1">us-east-1</option>
+      </Select>,
+    );
+    const select = screen.getByLabelText('Region') as HTMLSelectElement;
+    expect(select.tagName).toBe('SELECT');
+    expect(select.value).toBe('us-east-1');
+    expect(select.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(select.getAttribute('aria-describedby')!)?.textContent).toBe('Choose a region you have access to.');
+  });
+});
+
+describe('SearchBar', () => {
+  function Example({ onSearch }: { onSearch?: (value: string) => void }) {
+    const [query, setQuery] = useState('');
+    return <SearchBar label="Search resources" value={query} onChange={setQuery} onSearch={onSearch} />;
+  }
+
+  it('is a search landmark whose label is also the placeholder', () => {
+    render(<Example />);
+    expect(screen.getByRole('search', { name: 'Search resources' })).toBeTruthy();
+    expect(screen.getByRole('searchbox', { name: 'Search resources' }).getAttribute('placeholder')).toBe('Search resources');
+    expect(screen.queryByRole('button', { name: 'Clear search' })).toBeNull();
+  });
+
+  it('clears and returns focus to the field', () => {
+    render(<Example />);
+    const input = screen.getByRole('searchbox', { name: 'Search resources' }) as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'vol' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(input.value).toBe('');
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('reports the query on Enter', () => {
+    const onSearch = vi.fn();
+    render(<Example onSearch={onSearch} />);
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search resources' }), { target: { value: 'vol' } });
+    fireEvent.submit(screen.getByRole('search'));
+    expect(onSearch).toHaveBeenCalledWith('vol');
+  });
+});
+
+describe('Divider', () => {
+  it('is an hr, or a vertical separator', () => {
+    const { container, rerender } = render(<Divider />);
+    expect(container.querySelector('hr')).toBeTruthy();
+    rerender(<Divider orientation="vertical" />);
+    expect(screen.getByRole('separator').getAttribute('aria-orientation')).toBe('vertical');
+  });
+});
+
+describe('Tag', () => {
+  it('is plain text until it can be removed', () => {
+    const onRemove = vi.fn();
+    const { rerender } = render(<Tag>eu-west-1</Tag>);
+    expect(screen.queryByRole('button')).toBeNull();
+    rerender(<Tag onRemove={onRemove}>eu-west-1</Tag>);
+    fireEvent.click(screen.getByRole('button', { name: 'Remove eu-west-1' }));
+    expect(onRemove).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Breadcrumbs', () => {
+  it('links every level but the current page', () => {
+    render(
+      <Breadcrumbs
+        items={[
+          { label: 'Resources', href: '/resources' },
+          { label: 'eu-west-1', href: '/resources/eu-west-1' },
+          { label: 'vol-0a31f2', href: '/resources/eu-west-1/vol-0a31f2' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeTruthy();
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Resources', 'eu-west-1']);
+    expect(screen.getByText('vol-0a31f2').getAttribute('aria-current')).toBe('page');
+  });
+});
+
+describe('SideNav', () => {
+  it('names each group, marks the current page and reports navigation', () => {
+    const onNavigate = vi.fn();
+    render(
+      <SideNav
+        label="Main"
+        current="/resources"
+        onNavigate={onNavigate}
+        sections={[
+          { items: [{ label: 'Overview', href: '/' }] },
+          {
+            heading: 'Inventory',
+            items: [
+              { label: 'Resources', href: '/resources' },
+              { label: 'Owners', href: '/owners' },
+            ],
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Inventory' }).querySelectorAll('a')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Resources' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('link', { name: 'Owners' }).hasAttribute('aria-current')).toBe(false);
+    fireEvent.click(screen.getByRole('link', { name: 'Owners' }));
+    expect(onNavigate).toHaveBeenCalledWith('/owners');
+  });
+});
+
+describe('Sheet placement', () => {
+  it('is a side panel by default and can be centred', () => {
+    const { container, rerender } = render(<Sheet open onClose={() => {}} title="Details" />);
+    expect(container.querySelector('dialog')!.className).not.toContain('lg-sheet--center');
+    rerender(<Sheet open onClose={() => {}} title="Details" placement="center" />);
+    expect(container.querySelector('dialog')!.className).toContain('lg-sheet--center');
+  });
+
+  it('centres a ConfirmSheet', () => {
+    const { container } = render(
+      <ConfirmSheet open title="Delete?" confirmLabel="Delete" onConfirm={() => {}} onCancel={() => {}} />,
+    );
+    expect(container.querySelector('dialog')!.className).toContain('lg-sheet--center');
+  });
+});

@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Shows a value within a known range, with the number written beside it.
+ * @category Display
  * @use Progress toward a goal or a share of a whole: "38 of 42 resources have an owner".
  * @avoid A task that is running. That is progress, not a measurement.
  * @avoid Colouring the fill by status. Charts stay neutral; say the status in words or with a Badge.

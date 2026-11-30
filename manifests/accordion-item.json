@@ -1,0 +1,82 @@
+{
+  "name": "AccordionItem",
+  "purpose": "A heading that shows or hides the content under it.",
+  "category": "Actions",
+  "import": "import { AccordionItem } from '@legend-ui/react';",
+  "source": "packages/react/src/Accordion.tsx",
+  "add": "npx legend-ui add accordion",
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The heading text. Says what is inside."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Identifies the item in an Accordion's `defaultOpenItems`. Generated if left out."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Starts open. Only for an item outside an Accordion."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called with the new state when the person toggles it."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Stops it from opening or closing."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": "3",
+      "description": "Heading level of the title."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The content shown when open."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Inside an Accordion, or alone for one optional block of detail.",
+    "Pass `open` and `onOpenChange` to control it from outside."
+  ],
+  "whenNotToUse": [
+    "A title that does not say what is inside. \"More\" tells the reader nothing.",
+    "Nesting an item inside another item."
+  ],
+  "accessibility": [
+    "The trigger is a button inside a heading, with `aria-expanded` and `aria-controls`.",
+    "The content is a region named by its title, and is removed from the page while closed.",
+    "Open and closed differ by icon shape (plus, minus), never colour alone."
+  ],
+  "example": "<AccordionItem title=\"How was this owner suggested?\">\n  Three clues point to Dana Okafor: CloudTrail, git blame and the cost-centre tag.\n</AccordionItem>",
+  "mistake": "// Inside an Accordion, set which items start open on the group, not on the item.\n<Accordion>\n  <AccordionItem title=\"Clues\" defaultOpen>...</AccordionItem>\n</Accordion>"
+}

@@ -1,6 +1,7 @@
 {
   "name": "TabPanel",
   "purpose": "The content that belongs to one tab.",
+  "category": "Navigation",
   "import": "import { TabPanel } from '@legend-ui/react';",
   "source": "packages/react/src/Tabs.tsx",
   "add": "npx legend-ui add tabs",

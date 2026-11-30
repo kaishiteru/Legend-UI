@@ -1,0 +1,42 @@
+{
+  "name": "Toggle",
+  "purpose": "Turns a setting on or off, taking effect at once.",
+  "category": "Inputs",
+  "import": "import { Toggle } from '@legend-ui/react';",
+  "source": "packages/react/src/Toggle.tsx",
+  "add": "npx legend-ui add toggle",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Names the setting, in the positive: what is true when it is on."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Hides the label visually. It stays the accessible name."
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A setting that applies as soon as it is flipped: \"Notify me when an owner answers\"."
+  ],
+  "whenNotToUse": [
+    "A choice that only applies after Save. Use a Checkbox.",
+    "Selecting rows. Use a Checkbox.",
+    "An action. \"Archive\" is a Button, not a state."
+  ],
+  "accessibility": [
+    "A native checkbox with `role=\"switch\"`, announced as on or off. Space toggles it.",
+    "On and off differ by the thumb's position as well as by colour.",
+    "The whole label is a 44px target."
+  ],
+  "example": "<Toggle label=\"Notify me when an owner answers\" checked={notify} onChange={(e) => setNotify(e.target.checked)} />",
+  "mistake": "// The label describes the off state, so \"on\" reads as its opposite.\n<Toggle label=\"Disable notifications\" checked={off} onChange={flip} />",
+  "extends": [
+    "Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'role'>"
+  ]
+}

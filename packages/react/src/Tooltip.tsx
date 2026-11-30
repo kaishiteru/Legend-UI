@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose A short explanation that opens beside a control on tap, hover and focus.
+ * @category Overlays
  * @use Explaining a term or a value in a sentence: what "Medium confidence" means.
  * @use Naming an icon-only button.
  * @avoid Anything the person needs in order to act. Put that in the page.

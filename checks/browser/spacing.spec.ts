@@ -49,13 +49,26 @@ function audit(): string[] {
     if (offset !== 120) problems.push(`${describe(text)} starts ${offset}px from its card edge; the lead column puts it at 120px`);
   }
 
-  // Touch targets.
-  for (const control of scope.querySelectorAll('.lg-button, .lg-segment, .lg-tab, .lg-checkbox, .lg-field__input, button.lg-status-tile, .lg-row__link')) {
+  // Touch targets: 44px. Compact controls are smaller to look at, so measure the stretched target
+  // their ::before draws; a side-nav link may drop to 32px, but only with a mouse.
+  const CONTROLS =
+    '.lg-button, .lg-segment, .lg-tab, .lg-checkbox, .lg-radio, .lg-toggle, .lg-field__input, .lg-select__input, .lg-search-bar, ' +
+    '.lg-search-bar__clear, .lg-accordion-item__trigger, .lg-breadcrumbs__link, .lg-side-nav__link, .lg-tag__remove, button.lg-status-tile, .lg-row__link';
+  const finePointer = matchMedia('(min-width: 48rem) and (pointer: fine)').matches;
+  for (const control of scope.querySelectorAll(CONTROLS)) {
     if (!visible(control)) continue;
     // A row's link stretches over the whole row, so measure the row.
     const target = control.classList.contains('lg-row__link') ? control.closest('.lg-row')! : control;
-    const box = target.getBoundingClientRect();
-    if (box.height < 44 || box.width < 44) problems.push(`${describe(control)} is ${Math.round(box.width)}x${Math.round(box.height)}px; targets are at least 44px`);
+    let { width, height } = target.getBoundingClientRect();
+    if (control.matches('.lg-button--sm, .lg-tag__remove')) {
+      const stretch = getComputedStyle(control, '::before');
+      width -= parseFloat(stretch.left) + parseFloat(stretch.right);
+      height -= parseFloat(stretch.top) + parseFloat(stretch.bottom);
+    }
+    const minimum = finePointer && control.matches('.lg-side-nav__link') ? 32 : 44;
+    if (height < minimum || width < minimum) {
+      problems.push(`${describe(control)} has a ${Math.round(width)}x${Math.round(height)}px target; targets are at least ${minimum}px`);
+    }
   }
 
   // One primary button per view.

@@ -1,0 +1,44 @@
+{
+  "name": "Breadcrumbs",
+  "purpose": "Shows where a page sits in the hierarchy, with links back up.",
+  "category": "Navigation",
+  "import": "import { Breadcrumbs } from '@legend-ui/react';",
+  "source": "packages/react/src/Breadcrumbs.tsx",
+  "add": "npx legend-ui add breadcrumbs",
+  "props": [
+    {
+      "name": "items",
+      "type": "ReadonlyArray<{ label: string; href?: string }>",
+      "required": true,
+      "description": "The trail, from the top level down. The last item is the current page."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Breadcrumb",
+      "description": "Accessible name of the landmark."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Pages three or more levels deep, above the PageHead."
+  ],
+  "whenNotToUse": [
+    "Flat sites, or as the only navigation.",
+    "Showing the steps a person took. It shows the hierarchy, not history.",
+    "Making the current page a link."
+  ],
+  "accessibility": [
+    "A `nav` landmark named \"Breadcrumb\", holding an ordered list.",
+    "The last item is the current page: plain text with `aria-current=\"page\"`.",
+    "Separators are drawn in CSS and are not read out. Wraps at 320px rather than truncating."
+  ],
+  "example": "<Breadcrumbs\n  items={[\n    { label: 'Resources', href: '/resources' },\n    { label: 'eu-west-1', href: '/resources/eu-west-1' },\n    { label: 'vol-0a31f2' },\n  ]}\n/>",
+  "mistake": "// The current page is missing, so the trail ends one level too high.\n<Breadcrumbs items={[{ label: 'Resources', href: '/resources' }]} />"
+}

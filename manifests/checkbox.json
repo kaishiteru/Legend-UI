@@ -1,6 +1,7 @@
 {
   "name": "Checkbox",
   "purpose": "Selects an item, or turns one option on or off.",
+  "category": "Inputs",
   "import": "import { Checkbox } from '@legend-ui/react';",
   "source": "packages/react/src/Checkbox.tsx",
   "add": "npx legend-ui add checkbox",

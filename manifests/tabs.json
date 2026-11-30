@@ -1,6 +1,7 @@
 {
   "name": "Tabs",
   "purpose": "Switches between sections of a screen. Pair each tab with a TabPanel.",
+  "category": "Navigation",
   "import": "import { Tabs } from '@legend-ui/react';",
   "source": "packages/react/src/Tabs.tsx",
   "add": "npx legend-ui add tabs",

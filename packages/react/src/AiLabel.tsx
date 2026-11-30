@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Marks content as written by AI: a spark icon and the letters "AI".
+ * @category AI
  * @use Beside the heading of any AI-written suggestion, summary, explanation or draft.
  * @use Together with the sources and the confidence of what it labels.
  * @avoid Content a person wrote or a rule computed.

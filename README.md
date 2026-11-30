@@ -41,13 +41,19 @@ on the `html` element, or on any element, for light.
 |---|---|
 | `tokens/` | `legend.tokens.json`, the one source of truth (W3C Design Tokens format), and its build script |
 | `packages/core` | The tokens as CSS variables (`--lg-*`), a TypeScript object and flat JSON, plus base styles |
-| `packages/react` | 27 components in 19 files, each with its CSS |
+| `packages/react` | 40 components in 29 files, each with its CSS |
 | `packages/lint` | `eslint-plugin-legend`: six ESLint rules and three Stylelint rules |
 | `packages/cli` | `legend-ui add`, the copy-in installer |
 | `manifests/` | One generated JSON file per component, for agents |
 | `patterns/` | Six recipes with working examples |
-| `docs/` | The docs site, built from the manifests and patterns |
+| `docs/` | The docs site: left navigation, a page and playground per component, built from the manifests and patterns |
 | `checks/` | Contrast, accessibility, spacing, focus and generated-file checks |
+
+## Coming from Versa UI
+
+Legend UI covers the same ground as Versa UI's main components under its own names and rules, with no shared
+code. The docs site has the full mapping under "Coming from Versa UI"; [BRIEF.md](BRIEF.md) has the roadmap for
+the components still to come.
 
 ## Work on it
 

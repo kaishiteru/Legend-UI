@@ -1,0 +1,51 @@
+.lg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lg-space-8);
+  min-width: var(--lg-size-control);
+  min-height: var(--lg-size-control);
+  color: var(--lg-color-fg);
+  font: var(--lg-type-body);
+  cursor: pointer;
+}
+
+.lg-toggle__input {
+  position: relative;
+  flex: none;
+  width: var(--lg-size-toggle);
+  height: var(--lg-size-check);
+  margin: 0;
+  border: var(--lg-border-width) solid var(--lg-color-border-strong);
+  border-radius: var(--lg-size-check);
+  background: var(--lg-color-surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* The thumb. Its position, not only its colour, shows the state. */
+.lg-toggle__input::before {
+  position: absolute;
+  top: var(--lg-border-width-strong);
+  bottom: var(--lg-border-width-strong);
+  left: var(--lg-border-width-strong);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lg-color-fg-strong);
+  content: '';
+  transition: transform var(--lg-duration-fast);
+}
+
+.lg-toggle__input:checked {
+  border-color: var(--lg-color-action);
+  background: var(--lg-color-action);
+}
+
+.lg-toggle__input:checked::before {
+  background: var(--lg-color-on-action);
+  transform: translateX(calc(var(--lg-size-toggle) - var(--lg-size-check)));
+}
+
+.lg-toggle__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

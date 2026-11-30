@@ -2,14 +2,27 @@
 // The docs site shows them; the browser checks (checks/browser) run axe, spacing and focus on each one.
 import { useState, type ReactNode } from 'react';
 import {
+  Accordion,
+  AccordionItem,
   AiLabel,
   Avatar,
   Badge,
+  Breadcrumbs,
   Button,
+  ButtonGroup,
   Card,
   Checkbox,
   ConfirmSheet,
+  Divider,
   Field,
+  LinkButton,
+  Radio,
+  RadioGroup,
+  SearchBar,
+  Select,
+  SideNav,
+  Tag,
+  Toggle,
   LeadList,
   LeadRow,
   Meter,
@@ -61,6 +74,7 @@ function ButtonExample() {
         Delete resource
       </Button>
       <Button disabled>Unavailable</Button>
+      <Button size="sm">Compact</Button>
       <ConfirmSheet
         open={asking}
         title="Delete vol-0a31f2?"
@@ -70,6 +84,109 @@ function ButtonExample() {
       >
         The volume is removed for good. This can't be undone.
       </ConfirmSheet>
+    </div>
+  );
+}
+
+function RadioExample() {
+  const [period, setPeriod] = useState('30');
+  return (
+    <RadioGroup label="Snooze for" value={period} onChange={setPeriod} hint="The resource comes back to this list afterwards.">
+      <Radio value="7" label="7 days" />
+      <Radio value="30" label="30 days" />
+      <Radio value="90" label="90 days" />
+    </RadioGroup>
+  );
+}
+
+function ToggleExample() {
+  const [notify, setNotify] = useState(true);
+  return (
+    <div className="docs-stack">
+      <Toggle label="Notify me when an owner answers" checked={notify} onChange={(event) => setNotify(event.target.checked)} />
+      <Toggle label="Weekly summary by email" disabled />
+    </div>
+  );
+}
+
+function SelectExample() {
+  const [region, setRegion] = useState('eu-west-1');
+  return (
+    <div className="docs-stack">
+      <Select label="Region" value={region} onChange={(event) => setRegion(event.target.value)} hint="Only regions you can access are listed.">
+        <option value="eu-west-1">eu-west-1 (Ireland)</option>
+        <option value="eu-central-1">eu-central-1 (Frankfurt)</option>
+        <option value="us-east-1">us-east-1 (N. Virginia)</option>
+      </Select>
+      <Select label="Team" defaultValue="" error="Choose the team that pays for this resource.">
+        <option value="" disabled>
+          No team
+        </option>
+        <option value="payments">Payments</option>
+        <option value="platform">Platform</option>
+      </Select>
+    </div>
+  );
+}
+
+const SEARCHABLE = ['vol-0a31f2', 'logs-export-2023', 'db-replica-7', 'fn-resize-thumbs'];
+
+function SearchBarExample() {
+  const [query, setQuery] = useState('vol');
+  const found = SEARCHABLE.filter((name) => name.includes(query.trim().toLowerCase()));
+  return (
+    <div className="docs-stack">
+      <SearchBar label="Search resources" value={query} onChange={setQuery} />
+      <p role="status">{found.length > 0 ? found.join(', ') : `No resources match "${query}".`}</p>
+    </div>
+  );
+}
+
+function TagExample() {
+  const [filters, setFilters] = useState(['eu-west-1', 'Payments']);
+  return (
+    <div className="docs-stack">
+      <div className="docs-row">
+        <Tag>EBS volume</Tag>
+        <Tag>cost-centre: payments</Tag>
+      </div>
+      <div className="docs-row">
+        {filters.map((filter) => (
+          <Tag key={filter} onRemove={() => setFilters(filters.filter((item) => item !== filter))}>
+            {filter}
+          </Tag>
+        ))}
+        {filters.length === 0 ? (
+          <Button size="sm" onClick={() => setFilters(['eu-west-1', 'Payments'])}>
+            Reset filters
+          </Button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function SheetCenterExample({ open: initial }: { open: boolean }) {
+  const [open, setOpen] = useState(initial);
+  return (
+    <div>
+      <Button onClick={() => setOpen(true)}>Rename resource</Button>
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Rename vol-0a31f2"
+        placement="center"
+        footer={
+          <>
+            <Button kind="primary" onClick={() => setOpen(false)}>
+              Save name
+            </Button>
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
+          </>
+        }
+      >
+        <Field label="Name" defaultValue="vol-0a31f2" hint="Letters, numbers and hyphens." />
+      </Sheet>
     </div>
   );
 }
@@ -242,6 +359,127 @@ function SelectionBarExample() {
 
 export const examples: Example[] = [
   { id: 'button', title: 'Button', components: ['Button'], render: () => <ButtonExample /> },
+  {
+    id: 'link-button',
+    title: 'LinkButton',
+    components: ['LinkButton'],
+    render: () => (
+      <div className="lg-actions">
+        <LinkButton href="#/components/button" kind="primary">
+          Open resource
+        </LinkButton>
+        <LinkButton href="#/components/button">View in console</LinkButton>
+        <LinkButton href="#/components/button" kind="quiet" size="sm">
+          Read the docs
+        </LinkButton>
+      </div>
+    ),
+  },
+  {
+    id: 'button-group',
+    title: 'ButtonGroup',
+    components: ['ButtonGroup'],
+    render: () => (
+      <div className="docs-stack">
+        <div>
+          <ButtonGroup label="Page">
+            <Button>Previous</Button>
+            <Button>Next</Button>
+          </ButtonGroup>
+        </div>
+        <div>
+          <ButtonGroup label="Zoom">
+            <Button size="sm">1 day</Button>
+            <Button size="sm">7 days</Button>
+            <Button size="sm">30 days</Button>
+          </ButtonGroup>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'accordion',
+    title: 'Accordion and AccordionItem',
+    components: ['Accordion', 'AccordionItem'],
+    render: () => (
+      <Card flush>
+        <Accordion singleOpen defaultOpenItems={['how']}>
+          <AccordionItem id="how" title="How was this owner suggested?">
+            <p>Three clues point to Dana Okafor: CloudTrail, git blame and the cost-centre tag.</p>
+          </AccordionItem>
+          <AccordionItem id="wrong" title="What if the suggestion is wrong?">
+            <p>Pick someone else. Nothing changes until you confirm.</p>
+          </AccordionItem>
+          <AccordionItem id="locked" title="Who can change the owner later?" disabled>
+            <p>Anyone in the owning team.</p>
+          </AccordionItem>
+        </Accordion>
+      </Card>
+    ),
+  },
+  { id: 'radio', title: 'RadioGroup and Radio', components: ['RadioGroup', 'Radio'], render: () => <RadioExample /> },
+  { id: 'toggle', title: 'Toggle', components: ['Toggle'], render: () => <ToggleExample /> },
+  { id: 'select', title: 'Select', components: ['Select'], render: () => <SelectExample /> },
+  { id: 'search-bar', title: 'SearchBar', components: ['SearchBar'], render: () => <SearchBarExample /> },
+  { id: 'tag', title: 'Tag', components: ['Tag'], render: () => <TagExample /> },
+  {
+    id: 'divider',
+    title: 'Divider',
+    components: ['Divider'],
+    render: () => (
+      <Card>
+        <p>Owner: Dana Okafor</p>
+        <Divider />
+        <div className="docs-row">
+          <span>eu-west-1</span>
+          <Divider orientation="vertical" />
+          <span className="lg-tabular">$412 a month</span>
+        </div>
+      </Card>
+    ),
+  },
+  {
+    id: 'breadcrumbs',
+    title: 'Breadcrumbs',
+    components: ['Breadcrumbs'],
+    render: () => (
+      <Breadcrumbs
+        items={[
+          { label: 'Resources', href: '#/components/breadcrumbs' },
+          { label: 'eu-west-1', href: '#/components/breadcrumbs' },
+          { label: 'vol-0a31f2' },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'side-nav',
+    title: 'SideNav',
+    components: ['SideNav'],
+    render: () => (
+      <SideNav
+        label="Example app"
+        current="#/components/side-nav"
+        sections={[
+          { items: [{ label: 'Overview', href: '#/getting-started' }] },
+          {
+            heading: 'Inventory',
+            items: [
+              { label: 'Resources', href: '#/components/side-nav' },
+              { label: 'Owners', href: '#/components/avatar' },
+              { label: 'Cost', href: '#/components/meter' },
+            ],
+          },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'sheet-center',
+    title: 'Sheet, centred',
+    overlay: true,
+    render: ({ open }) => <SheetCenterExample open={open} />,
+  },
   {
     id: 'badge',
     title: 'Badge',

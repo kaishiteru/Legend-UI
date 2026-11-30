@@ -1,6 +1,7 @@
 {
   "name": "StatusTile",
   "purpose": "One unit in the rack: a 48px tile whose border shows its health.",
+  "category": "Display",
   "import": "import { StatusTile } from '@legend-ui/react';",
   "source": "packages/react/src/StatusTile.tsx",
   "add": "npx legend-ui add status-tile",

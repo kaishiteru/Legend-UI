@@ -4,6 +4,7 @@ import { cx } from './cx';
 
 /**
  * @purpose The page column: a 16px gutter, one left edge, and sections 32px apart.
+ * @category Layout
  * @use Once per screen, around a PageHead and its Sections.
  * @avoid Extra wrappers with their own padding. They break the single left edge.
  * @a11y Renders the `main` landmark. Pass `as="div"` when the app already has one.
@@ -34,6 +35,7 @@ export function Page({ as: Tag = 'main', children, className }: PageProps) {
 
 /**
  * @purpose The top of a screen: eyebrow, the one title, and a lede.
+ * @category Layout
  * @use Once per screen, first inside a Page.
  * @avoid A second title on the same screen. Use Section headings below it.
  * @avoid Buttons in the head. Actions live with the content they act on.
@@ -66,6 +68,7 @@ export function PageHead({ eyebrow, title, lede, className }: PageHeadProps) {
 
 /**
  * @purpose A headed group of items, 12px apart, labelled by its heading.
+ * @category Layout
  * @use Each distinct part of a screen, under the PageHead.
  * @use With `ai` when the section's content was written by AI: it adds the AiLabel for you.
  * @avoid A section with no heading. If it needs no name, it is part of the section above.

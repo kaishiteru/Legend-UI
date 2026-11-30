@@ -1,6 +1,7 @@
 {
   "name": "Toast",
   "purpose": "Says what just happened and offers Undo.",
+  "category": "Overlays",
   "import": "import { Toast } from '@legend-ui/react';",
   "source": "packages/react/src/Toast.tsx",
   "add": "npx legend-ui add toast",

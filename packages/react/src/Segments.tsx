@@ -3,6 +3,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Switches between two to four views of the same content.
+ * @category Inputs
  * @use A filter or mode with a few short, fixed options: All, Mine, Unowned.
  * @avoid More than four options, or long labels. Use Tabs.
  * @avoid Switching whole sections of a page. Use Tabs.

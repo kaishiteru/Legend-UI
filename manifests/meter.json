@@ -1,6 +1,7 @@
 {
   "name": "Meter",
   "purpose": "Shows a value within a known range, with the number written beside it.",
+  "category": "Display",
   "import": "import { Meter } from '@legend-ui/react';",
   "source": "packages/react/src/Meter.tsx",
   "add": "npx legend-ui add meter",

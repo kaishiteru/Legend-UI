@@ -1,6 +1,7 @@
 {
   "name": "Badge",
   "purpose": "A short status chip that says something needs doing.",
+  "category": "Display",
   "import": "import { Badge } from '@legend-ui/react';",
   "source": "packages/react/src/Badge.tsx",
   "add": "npx legend-ui add badge",

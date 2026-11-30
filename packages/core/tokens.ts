@@ -175,6 +175,12 @@ export const tokens = {
     "value": "44px",
     "description": "Height of controls and the minimum touch target"
   },
+  "size.control-sm": {
+    "type": "dimension",
+    "var": "--lg-size-control-sm",
+    "value": "32px",
+    "description": "Height of a compact control. Its touch target still reaches 44px."
+  },
   "size.lead": {
     "type": "dimension",
     "var": "--lg-size-lead",
@@ -225,6 +231,24 @@ export const tokens = {
     "var": "--lg-size-panel",
     "value": "416px",
     "description": "Side panel width on desktop"
+  },
+  "size.toggle": {
+    "type": "dimension",
+    "var": "--lg-size-toggle",
+    "value": "36px",
+    "description": "Toggle track width"
+  },
+  "size.modal": {
+    "type": "dimension",
+    "var": "--lg-size-modal",
+    "value": "480px",
+    "description": "Width of a centred sheet on desktop"
+  },
+  "size.nav": {
+    "type": "dimension",
+    "var": "--lg-size-nav",
+    "value": "256px",
+    "description": "Side navigation column"
   },
   "size.bubble": {
     "type": "dimension",

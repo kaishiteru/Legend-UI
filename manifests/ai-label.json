@@ -1,6 +1,7 @@
 {
   "name": "AiLabel",
   "purpose": "Marks content as written by AI: a spark icon and the letters \"AI\".",
+  "category": "AI",
   "import": "import { AiLabel } from '@legend-ui/react';",
   "source": "packages/react/src/AiLabel.tsx",
   "add": "npx legend-ui add ai-label",

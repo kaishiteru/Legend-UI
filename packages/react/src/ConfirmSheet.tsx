@@ -4,6 +4,7 @@ import { Sheet } from './Sheet';
 
 /**
  * @purpose Asks before an action that can't be taken back.
+ * @category Overlays
  * @use Deleting, revoking, sending to other people: anything with no Undo.
  * @use Say in the body what will be lost and that it can't be undone.
  * @avoid Actions that can be reversed. Do them at once and show a Toast with Undo.
@@ -12,6 +13,7 @@ import { Sheet } from './Sheet';
  * @a11y An `alertdialog` named by the question and described by the body.
  * @a11y Focus starts on Cancel, so Enter or Space never confirms by accident.
  * @a11y Cancel is always present; Escape and a tap outside also cancel.
+ * @a11y A bottom sheet on phones and a centred modal on desktop.
  * @example
  * <ConfirmSheet
  *   open={asking}
@@ -67,6 +69,7 @@ export function ConfirmSheet({
       onClose={onCancel}
       title={title}
       role="alertdialog"
+      placement="center"
       closeLabel={cancelLabel}
       footer={
         <>

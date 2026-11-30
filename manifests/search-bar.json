@@ -1,0 +1,62 @@
+{
+  "name": "SearchBar",
+  "purpose": "A search field with an icon and a clear button.",
+  "category": "Inputs",
+  "import": "import { SearchBar } from '@legend-ui/react';",
+  "source": "packages/react/src/SearchBar.tsx",
+  "add": "npx legend-ui add search-bar",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Says what is searched: \"Search resources\". Used as the placeholder and the accessible name."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The current query."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Called with the new query on every change, and with an empty string on clear."
+    },
+    {
+      "name": "onSearch",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the query when the person presses Enter."
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "required": false,
+      "default": "Clear search",
+      "description": "Accessible name of the clear button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Finding items in a list, a table or the whole product.",
+    "Filter as the person types with `onChange`; run a full search on Enter with `onSearch`."
+  ],
+  "whenNotToUse": [
+    "Any other kind of text entry. Use Field.",
+    "A search that silently shows nothing. Say \"No resources match\" and offer to clear."
+  ],
+  "accessibility": [
+    "A `search` landmark named by its label, so screen-reader users can jump to it.",
+    "The label is the placeholder and the accessible name.",
+    "The clear button is a 44px target, appears only when there is text, and returns focus to the field."
+  ],
+  "example": "<SearchBar label=\"Search resources\" value={query} onChange={setQuery} />",
+  "mistake": "// The label says nothing about what is being searched.\n<SearchBar label=\"Search\" value={query} onChange={setQuery} />"
+}

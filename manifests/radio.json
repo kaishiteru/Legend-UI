@@ -1,0 +1,48 @@
+{
+  "name": "Radio",
+  "purpose": "One option in a RadioGroup.",
+  "category": "Inputs",
+  "import": "import { Radio } from '@legend-ui/react';",
+  "source": "packages/react/src/Radio.tsx",
+  "add": "npx legend-ui add radio",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value reported when this option is chosen."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Names the option."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables this option."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Inside a RadioGroup, one per option."
+  ],
+  "whenNotToUse": [
+    "Use outside a RadioGroup. A lone radio can't be unchosen.",
+    "Labels that only make sense after reading the others. Each should stand alone."
+  ],
+  "accessibility": [
+    "A native radio. The whole label is a 44px target.",
+    "The chosen option shows a filled dot as well as the action colour."
+  ],
+  "example": "<Radio value=\"30\" label=\"30 days\" />",
+  "mistake": "// A radio on its own, used as a checkbox.\n<Radio value=\"agree\" label=\"I agree\" />"
+}

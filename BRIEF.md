@@ -208,10 +208,30 @@ requirement). npm workspaces.
 **Done for 0.1 means:** an agent given only `AGENTS.md` and the manifests can build the ownership card screen, and
 `npm run check` passes on what it wrote.
 
+## Component roadmap
+
+Legend UI covers the same ground as Versa UI's main components, under Legend's own names, tokens and rules.
+The mapping lives in `docs/src/versa.ts` and is shown in the docs under "Coming from Versa UI". The hard
+constraint above still holds: read Versa UI's public docs for behaviour, re-implement from Legend's tokens,
+and copy no source.
+
+Each new component ships the same way as the first release: tokens only, its own CSS file, a manifest, tests,
+an example, and a pass through every check.
+
+| Phase | Theme | Components | State |
+|---|---|---|---|
+| 0 | Docs shell | Left navigation, a page per component, playground with controls | Done |
+| 1 | Core gaps | `Accordion`, `ButtonGroup`, `LinkButton`, `Button` `size="sm"`, `RadioGroup`, `Toggle`, `Select`, `SearchBar`, `Divider`, `Tag`, `Breadcrumbs`, `SideNav`, `Sheet` `placement="center"` | Done |
+| 2 | Navigation and feedback | Top navigation, tree view, step indicator, container tabs, notification, status modal, circular progress | Next |
+| 3 | Data display | Table, metrics, bar list, file card, sparkline, bar, line, donut and gauge charts | Planned |
+| 4 | Specialised inputs | Date picker, slider, contained slider, tag input, OTP input, file and image upload, chat input and message | Planned |
+
+Not planned: a social button (brand colours break the colour rule) and Versa UI's alternative visual themes.
+Deferred: a colour picker.
+
 ## Out of scope for now
 
 - Figma library (after 0.1, generated from the tokens)
-- Data tables, date pickers, rich charts
 - Frameworks other than React
 - Theming beyond dark and light
 

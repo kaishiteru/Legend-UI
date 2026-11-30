@@ -1,0 +1,43 @@
+{
+  "name": "ButtonGroup",
+  "purpose": "Joins related buttons into one outlined block.",
+  "category": "Actions",
+  "import": "import { ButtonGroup } from '@legend-ui/react';",
+  "source": "packages/react/src/ButtonGroup.tsx",
+  "add": "npx legend-ui add button-group",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name for the group."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Buttons or LinkButtons."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Two to four actions on the same thing that belong together: Approve and Reject, Previous and Next.",
+    "A toolbar of compact buttons (`size=\"sm\"`)."
+  ],
+  "whenNotToUse": [
+    "Choosing one option from a set. That is Segments.",
+    "Unrelated actions. Space them with `lg-actions` instead.",
+    "More than one `primary` inside."
+  ],
+  "accessibility": [
+    "A group with an accessible name. Each button stays a separate Tab stop.",
+    "Buttons share borders, so the focus ring is raised above its neighbours."
+  ],
+  "example": "<ButtonGroup label=\"Page\">\n  <Button>Previous</Button>\n  <Button>Next</Button>\n</ButtonGroup>",
+  "mistake": "// Used as a switch between views: nothing shows which one is selected.\n<ButtonGroup label=\"View\">\n  <Button onClick={showList}>List</Button>\n  <Button onClick={showRack}>Rack</Button>\n</ButtonGroup>"
+}

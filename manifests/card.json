@@ -1,6 +1,7 @@
 {
   "name": "Card",
   "purpose": "An outlined surface that groups related content.",
+  "category": "Layout",
   "import": "import { Card } from '@legend-ui/react';",
   "source": "packages/react/src/Card.tsx",
   "add": "npx legend-ui add card",

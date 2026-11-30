@@ -1,6 +1,7 @@
 {
   "name": "Sheet",
-  "purpose": "A panel for one focused task: a bottom sheet on phones, a side panel on desktop.",
+  "purpose": "A panel for one focused task: a bottom sheet on phones, a side panel or centred modal on desktop.",
+  "category": "Overlays",
   "import": "import { Sheet } from '@legend-ui/react';",
   "source": "packages/react/src/Sheet.tsx",
   "add": "npx legend-ui add sheet",
@@ -37,6 +38,13 @@
       "description": "`alertdialog` is for sheets that interrupt to ask a question, as ConfirmSheet does."
     },
     {
+      "name": "placement",
+      "type": "'side' | 'center'",
+      "required": false,
+      "default": "side",
+      "description": "Where it sits on desktop. On phones it is always a bottom sheet."
+    },
+    {
       "name": "closeLabel",
       "type": "string",
       "required": false,
@@ -58,11 +66,16 @@
     "role": [
       "dialog",
       "alertdialog"
+    ],
+    "placement": [
+      "side",
+      "center"
     ]
   },
   "whenToUse": [
     "Detail or a short task that should keep the page behind it in view.",
-    "Put the task's actions in `footer`, with at most one `primary`."
+    "Put the task's actions in `footer`, with at most one `primary`.",
+    "`placement=\"center\"` for a short, self-contained task that does not need the page beside it."
   ],
   "whenNotToUse": [
     "Confirming an action. Use ConfirmSheet.",

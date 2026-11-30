@@ -1,0 +1,38 @@
+.lg-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--lg-space-8);
+  font: var(--lg-type-body);
+}
+
+.lg-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  gap: var(--lg-space-8);
+  min-width: 0;
+}
+
+/* The separator: drawn here, with empty alt text so it is not read out. */
+.lg-breadcrumbs__item + .lg-breadcrumbs__item::before {
+  color: var(--lg-color-fg-faint);
+  content: '/' / '';
+}
+
+.lg-breadcrumbs__link,
+.lg-breadcrumbs__current {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--lg-size-control);
+  overflow-wrap: anywhere;
+}
+
+.lg-breadcrumbs__link {
+  min-width: var(--lg-size-control);
+  color: var(--lg-color-action-text);
+}
+
+.lg-breadcrumbs__current {
+  color: var(--lg-color-fg-strong);
+  font-weight: var(--lg-font-weight-name);
+}

@@ -2,7 +2,7 @@ import { WarningCircle } from '@phosphor-icons/react';
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cx } from './cx';
 
-function Message({ id, hint, error }: { id: string; hint?: ReactNode; error?: ReactNode }) {
+export function FieldMessage({ id, hint, error }: { id: string; hint?: ReactNode; error?: ReactNode }) {
   if (error) {
     return (
       <p id={id} className="lg-field__error">
@@ -20,6 +20,7 @@ function Message({ id, hint, error }: { id: string; hint?: ReactNode; error?: Re
 
 /**
  * @purpose A single-line text input with a label.
+ * @category Inputs
  * @use Short free text: a name, a search, an email address.
  * @use With `hideLabel` for a compact field such as search: the label becomes the placeholder and stays the accessible name.
  * @avoid More than one line of text. Use TextArea.
@@ -68,13 +69,14 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         aria-describedby={error || hint ? messageId : undefined}
         {...rest}
       />
-      <Message id={messageId} hint={hint} error={error} />
+      <FieldMessage id={messageId} hint={hint} error={error} />
     </div>
   );
 });
 
 /**
  * @purpose A multi-line text input with its label inside the box.
+ * @category Inputs
  * @use Free text of a sentence or more: a reason, a note, a message draft.
  * @avoid A single short value. Use Field.
  * @a11y The label sits inside the box and stays visible while typing; it is the accessible name.
@@ -118,7 +120,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
           {...rest}
         />
       </div>
-      <Message id={messageId} hint={hint} error={error} />
+      <FieldMessage id={messageId} hint={hint} error={error} />
     </div>
   );
 });

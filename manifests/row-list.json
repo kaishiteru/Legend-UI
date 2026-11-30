@@ -1,6 +1,7 @@
 {
   "name": "RowList",
   "purpose": "A list of Rows, with a hairline between each.",
+  "category": "Display",
   "import": "import { RowList } from '@legend-ui/react';",
   "source": "packages/react/src/Row.tsx",
   "add": "npx legend-ui add row",

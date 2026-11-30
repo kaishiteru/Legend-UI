@@ -1,6 +1,7 @@
 {
   "name": "Field",
   "purpose": "A single-line text input with a label.",
+  "category": "Inputs",
   "import": "import { Field } from '@legend-ui/react';",
   "source": "packages/react/src/Field.tsx",
   "add": "npx legend-ui add field",

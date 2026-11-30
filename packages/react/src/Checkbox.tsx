@@ -4,6 +4,7 @@ import { cx } from './cx';
 
 /**
  * @purpose Selects an item, or turns one option on or off.
+ * @category Inputs
  * @use Picking rows for a bulk action, together with a SelectionBar.
  * @use A single yes-or-no option in a form.
  * @use `indeterminate` on a "select all" box when only some rows are picked.
