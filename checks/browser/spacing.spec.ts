@@ -17,7 +17,8 @@ function audit(): string[] {
   const modal = document.querySelector('dialog[open]');
   const scope = modal ?? document.querySelector('[data-lg-ready]')!;
   const elements = [...scope.querySelectorAll('*')].filter(
-    (el) => visible(el) && !el.closest('svg') && !el.classList.contains('lgd-visually-hidden') && (modal || !el.closest('dialog')),
+    // Skip what nobody sees: drawings, and anything inside a visually hidden element, such as a chart's data table.
+    (el) => visible(el) && !el.closest('svg') && !el.closest('.lgd-visually-hidden') && (modal || !el.closest('dialog')),
   );
 
   for (const el of elements) {
@@ -54,7 +55,7 @@ function audit(): string[] {
   const CONTROLS =
     '.lgd-button, .lgd-segment, .lgd-tab, .lgd-checkbox, .lgd-radio, .lgd-toggle, .lgd-field__input, .lgd-select__input, .lgd-search-bar, ' +
     '.lgd-search-bar__clear, .lgd-accordion-item__trigger, .lgd-breadcrumbs__link, .lgd-side-nav__link, .lgd-tag__remove, button.lgd-status-tile, .lgd-row__link, ' +
-    '.lgd-top-nav__link, .lgd-top-nav__brand, .lgd-tree__item, .lgd-notification__dismiss';
+    '.lgd-top-nav__link, .lgd-top-nav__brand, .lgd-tree__item, .lgd-notification__dismiss, .lgd-table__sort';
   const finePointer = matchMedia('(min-width: 48rem) and (pointer: fine)').matches;
   for (const control of scope.querySelectorAll(CONTROLS)) {
     if (!visible(control)) continue;

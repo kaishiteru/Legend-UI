@@ -1,0 +1,191 @@
+/* Shared chart styles: hairline grids, thin lines, hollow markers. Series differ by shape, never by colour. */
+.lgd-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-12);
+  min-width: 0;
+  margin: 0;
+}
+
+.lgd-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lgd-space-8) var(--lgd-space-16);
+}
+
+.lgd-chart__title {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+}
+
+.lgd-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-4) var(--lgd-space-16);
+}
+
+.lgd-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-chart__legend-value {
+  color: var(--lgd-color-fg-strong);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-chart__swatch {
+  flex: none;
+  overflow: visible;
+}
+
+.lgd-chart__plot {
+  position: relative;
+  min-width: 0;
+}
+
+.lgd-chart__plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.lgd-chart text {
+  fill: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.lgd-chart .lgd-chart__value {
+  fill: var(--lgd-color-fg);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-chart__axis-title {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-chart__grid {
+  stroke: var(--lgd-color-border);
+  stroke-width: var(--lgd-border-width);
+}
+
+.lgd-chart__baseline {
+  stroke: var(--lgd-color-chart-outline);
+  stroke-width: var(--lgd-border-width);
+}
+
+.lgd-chart__guide {
+  stroke: var(--lgd-color-chart-outline);
+  stroke-width: var(--lgd-border-width);
+  stroke-dasharray: 2 3;
+}
+
+/* Lines: solid, dashed, dotted. */
+.lgd-chart__line {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.lgd-chart__line--0 {
+  stroke: var(--lgd-color-chart-fill);
+}
+
+.lgd-chart__line--1 {
+  stroke: var(--lgd-color-chart-outline);
+  stroke-dasharray: 6 4;
+}
+
+.lgd-chart__line--2 {
+  stroke: var(--lgd-color-chart-outline);
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+
+/* Hollow markers, so the line shows through: circle, square, triangle. */
+.lgd-chart__marker {
+  fill: var(--lgd-color-page);
+  stroke: var(--lgd-color-chart-fill);
+  stroke-width: 1.5;
+}
+
+.lgd-chart__marker--1,
+.lgd-chart__marker--2 {
+  stroke: var(--lgd-color-chart-outline);
+}
+
+/* Fills: solid, hatched, outline, dotted, cross-hatched. Every fill has the same outline. */
+.lgd-chart__fill {
+  stroke: var(--lgd-color-chart-fill);
+  stroke-width: var(--lgd-border-width);
+}
+
+.lgd-chart__fill--solid {
+  fill: var(--lgd-color-chart-fill);
+}
+
+.lgd-chart__fill--outline {
+  fill: none;
+}
+
+.lgd-chart__pattern {
+  stroke: var(--lgd-color-chart-fill);
+  stroke-width: 1.5;
+}
+
+.lgd-chart__pattern--dot {
+  fill: var(--lgd-color-chart-fill);
+  stroke: none;
+}
+
+/* The boxed label on the point being read, like "cpu 71%". */
+.lgd-chart__tip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  padding: var(--lgd-space-4) var(--lgd-space-8);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  background: var(--lgd-color-page);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lgd-chart__tip-head {
+  color: var(--lgd-color-fg-faint);
+}
+
+.lgd-chart__tip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-chart__tip-row strong {
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-chart__axis-foot {
+  display: flex;
+  justify-content: center;
+}
+
+/* On a narrow plot the reading is a plain line of text above it, so nothing covers the lines. */
+.lgd-chart__tip--static {
+  position: static;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--lgd-space-4) var(--lgd-space-12);
+  align-self: flex-start;
+}

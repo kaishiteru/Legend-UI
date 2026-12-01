@@ -1,0 +1,76 @@
+.lgd-file-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--lgd-space-12);
+  min-width: 0;
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-12) var(--lgd-space-16);
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-8);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-file-card--link:hover {
+  border-color: var(--lgd-color-border-strong);
+}
+
+.lgd-file-card__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-avatar);
+  height: var(--lgd-size-avatar);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-file-card__icon svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.lgd-file-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+/* Names wrap rather than truncate, so the whole name is always readable. */
+.lgd-file-card__name {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+  overflow-wrap: anywhere;
+}
+
+.lgd-file-card__link {
+  color: var(--lgd-color-action-text);
+  text-decoration: none;
+}
+
+.lgd-file-card__link:hover {
+  text-decoration: underline;
+}
+
+/* The whole card is the link's target. */
+.lgd-file-card__link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.lgd-file-card__facts {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* An action sits above the stretched link, so it stays its own target. */
+.lgd-file-card__action {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}

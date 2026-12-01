@@ -1,0 +1,79 @@
+.lgd-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-12);
+  min-width: 0;
+}
+
+.lgd-bar-list__title {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+}
+
+.lgd-bar-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-12);
+}
+
+/* Phone first: label and value on one line, the bar under them. */
+.lgd-bar-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: var(--lgd-space-4);
+  column-gap: var(--lgd-space-12);
+  align-items: baseline;
+}
+
+.lgd-bar-list__label {
+  min-width: 0;
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  overflow-wrap: anywhere;
+}
+
+.lgd-bar-list__link {
+  color: var(--lgd-color-action-text);
+}
+
+.lgd-bar-list__value {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* The chart rule: an outlined track, and a solid fill inset 2px. */
+.lgd-bar-list__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: var(--lgd-space-12);
+  border: var(--lgd-border-width) solid var(--lgd-color-chart-outline);
+  border-radius: var(--lgd-radius-2);
+}
+
+.lgd-bar-list__fill {
+  position: absolute;
+  top: var(--lgd-border-width-strong);
+  bottom: var(--lgd-border-width-strong);
+  left: var(--lgd-border-width-strong);
+  width: calc((100% - var(--lgd-border-width-strong) * 2) * var(--lgd-bar-fraction, 0));
+  background: var(--lgd-color-chart-fill);
+}
+
+/* Tablet and up: label, bar and value on one line, with the bars sharing a left edge. */
+@media (min-width: 48rem) {
+  .lgd-bar-list__item {
+    grid-template-columns: calc(var(--lgd-size-lead) * 2) minmax(0, 1fr) calc(var(--lgd-size-lead));
+    align-items: center;
+  }
+
+  .lgd-bar-list__track {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .lgd-bar-list__value {
+    grid-column: 3;
+    text-align: end;
+  }
+}

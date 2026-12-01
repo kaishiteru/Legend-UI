@@ -289,6 +289,18 @@ export const tokens = {
     "value": "240px",
     "description": "Widest a tooltip gets"
   },
+  "size.donut": {
+    "type": "dimension",
+    "var": "--lgd-size-donut",
+    "value": "160px",
+    "description": "Diameter of a DonutChart"
+  },
+  "size.gauge": {
+    "type": "dimension",
+    "var": "--lgd-size-gauge",
+    "value": "120px",
+    "description": "Width of a gauge Meter"
+  },
   "border.width": {
     "type": "dimension",
     "var": "--lgd-border-width",

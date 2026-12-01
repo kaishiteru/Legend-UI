@@ -1,0 +1,79 @@
+{
+  "name": "BarChart",
+  "purpose": "Values for a few categories as vertical bars, with each value written on its bar.",
+  "category": "Charts",
+  "import": "import { BarChart } from '@legend-ui/react';",
+  "source": "packages/react/src/BarChart.tsx",
+  "add": "npx legend-ui add bar-chart",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the chart. Shown as its title."
+    },
+    {
+      "name": "categories",
+      "type": "ReadonlyArray<string>",
+      "required": true,
+      "description": "The categories along the x axis."
+    },
+    {
+      "name": "series",
+      "type": "ReadonlyArray<{ name: string; values: ReadonlyArray<number> }>",
+      "required": true,
+      "description": "Up to three series, each with one value per category."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after each value: \"%\", \" $\"."
+    },
+    {
+      "name": "yLabel",
+      "type": "string",
+      "required": false,
+      "description": "Names the y axis and its unit: \"Cost ($)\"."
+    },
+    {
+      "name": "xLabel",
+      "type": "string",
+      "required": false,
+      "description": "Names the x axis: \"Month\"."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "default": "240",
+      "description": "Height of the plot in pixels."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats values and ticks. Defaults to the reader's number format."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Comparing a handful of categories, or the same categories across up to three series: cost by month for two teams.",
+    "Series differ by fill (solid, hatched, outline), never by colour."
+  ],
+  "whenNotToUse": [
+    "Long category names or more than about twelve categories. Use a BarList, which has room for labels.",
+    "A trend over many points in time. Use a LineChart."
+  ],
+  "accessibility": [
+    "Every bar has its value written above it, and a hidden table holds every value.",
+    "The legend draws each series' fill, so it matches without colour."
+  ],
+  "example": "<BarChart\n  label=\"Monthly cost\"\n  unit=\" $\"\n  yLabel=\"Cost ($)\"\n  categories={['Jan', 'Feb', 'Mar']}\n  series={[\n    { name: 'Checkout', values: [1180, 1240, 990] },\n    { name: 'Payments', values: [412, 430, 455] },\n  ]}\n/>",
+  "mistake": "// Bars without written values: people guess from the axis.\n<BarChart label=\"Cost\" categories={months} series={series} format={() => ''} />"
+}

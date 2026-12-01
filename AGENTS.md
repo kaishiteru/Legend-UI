@@ -23,7 +23,7 @@ component you use; `llms.txt` lists them all.
    Check: the spacing check runs at 320px and measures every control.
 10. Every interactive element has a visible focus state and an accessible name.
     Check: the focus check and the accessibility check (axe-core), in dark and light.
-11. Charts: outlined track, no background fill, value written as a number.
+11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
     Check: use `Meter`; `legend/no-raw-color` stops a hand-made fill.
 12. Run `npm run check` before finishing. Do not disable a check to make it pass.
     Check: CI runs `npm run check` and blocks the merge if it fails.

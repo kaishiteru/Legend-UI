@@ -36,16 +36,25 @@ export interface MeterProps {
   /** The value as written beside the bar and read aloud. Defaults to the number. */
   valueText?: string;
   /**
-   * `bar` runs across the width with the number beside it; `ring` is a 72px circle with the number inside.
+   * `bar` runs across the width with the number beside it; `ring` is a 72px circle with the number inside;
+   * `gauge` is a 120px half-ring, like a dial, with the number under its arch.
    * @default "bar"
    */
-  shape?: 'bar' | 'ring';
+  shape?: 'bar' | 'ring' | 'gauge';
   className?: string;
 }
 
 // Ring geometry in a 72-unit box: an outlined track between r 25 and r 36, and a fill 2 units in from each edge.
 const RING = { outer: 35.5, inner: 25.5, fill: 30.5, width: 5 };
 const CIRCUMFERENCE = 2 * Math.PI * RING.fill;
+
+// Gauge geometry in a 120 by 62 box: the same track and inset fill, bent into a half-ring over (60, 60).
+const GAUGE = { cx: 60, cy: 60, outer: 58.5, inner: 44.5, fill: 51.5, width: 9 };
+const HALF = Math.PI * GAUGE.fill;
+const GAUGE_TRACK =
+  `M${GAUGE.cx - GAUGE.outer} ${GAUGE.cy}A${GAUGE.outer} ${GAUGE.outer} 0 0 1 ${GAUGE.cx + GAUGE.outer} ${GAUGE.cy}` +
+  `L${GAUGE.cx + GAUGE.inner} ${GAUGE.cy}A${GAUGE.inner} ${GAUGE.inner} 0 0 0 ${GAUGE.cx - GAUGE.inner} ${GAUGE.cy}Z`;
+const GAUGE_FILL = `M${GAUGE.cx - GAUGE.fill} ${GAUGE.cy}A${GAUGE.fill} ${GAUGE.fill} 0 0 1 ${GAUGE.cx + GAUGE.fill} ${GAUGE.cy}`;
 
 export function Meter({ label, value, min = 0, max = 100, valueText, shape = 'bar', className }: MeterProps) {
   const id = useId();
@@ -60,6 +69,25 @@ export function Meter({ label, value, min = 0, max = 100, valueText, shape = 'ba
     'aria-valuenow': value,
     'aria-valuetext': text,
   } as const;
+
+  if (shape === 'gauge') {
+    return (
+      <div className={cx('lgd-meter lgd-meter--gauge', className)}>
+        <span id={id} className="lgd-meter__label">
+          {label}
+        </span>
+        <div {...meter} className="lgd-meter__gauge">
+          <svg viewBox="0 0 120 62" aria-hidden="true" className="lgd-meter__gauge-art">
+            <path d={GAUGE_TRACK} className="lgd-meter__ring-track" />
+            <path d={GAUGE_FILL} strokeWidth={GAUGE.width} strokeDasharray={`${fraction * HALF} ${HALF}`} className="lgd-meter__ring-fill" />
+          </svg>
+          <span className="lgd-meter__gauge-value lgd-tabular" aria-hidden="true">
+            {text}
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   if (shape === 'ring') {
     return (

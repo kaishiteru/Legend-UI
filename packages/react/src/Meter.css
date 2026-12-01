@@ -80,3 +80,30 @@
   font: var(--lgd-type-body);
   font-weight: var(--lgd-font-weight-name);
 }
+
+/* Gauge: a half-ring with the number under its arch. */
+.lgd-meter--gauge {
+  align-items: flex-start;
+}
+
+.lgd-meter__gauge {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--lgd-size-gauge);
+  aspect-ratio: 120 / 62;
+}
+
+.lgd-meter__gauge-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lgd-meter__gauge-value {
+  position: relative;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+}

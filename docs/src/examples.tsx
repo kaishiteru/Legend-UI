@@ -3,6 +3,14 @@
 import { useState, type ReactNode } from 'react';
 import {
   Accordion,
+  BarChart,
+  BarList,
+  DonutChart,
+  FileCard,
+  LineChart,
+  Metric,
+  Sparkline,
+  Table,
   AccordionItem,
   AiLabel,
   Avatar,
@@ -344,6 +352,38 @@ function StatusSheetExample({ open: initial }: { open: boolean }) {
       >
         <p>The other 9 accounts imported. The 3 that failed have expired credentials; renew them and try again.</p>
       </StatusSheet>
+    </div>
+  );
+}
+
+const RESOURCES = [
+  { id: 'vol-0a31f2', name: 'vol-0a31f2', kind: 'EBS volume', region: 'eu-west-1', cost: 412, age: 41 },
+  { id: 'db-replica-7', name: 'db-replica-7', kind: 'RDS instance', region: 'eu-west-1', cost: 1180, age: 12 },
+  { id: 'logs-export-2023', name: 'logs-export-2023', kind: 'S3 bucket', region: 'us-east-1', cost: 96, age: 203 },
+  { id: 'fn-resize-thumbs', name: 'fn-resize-thumbs', kind: 'Lambda function', region: 'eu-west-1', cost: 3, age: 422 },
+];
+
+function TableExample() {
+  const [picked, setPicked] = useState<string[]>([]);
+  return (
+    <div className="docs-stack">
+      <Table
+        label="Unowned resources"
+        defaultSort={{ key: 'cost', direction: 'descending' }}
+        selected={picked}
+        onSelectedChange={setPicked}
+        columns={[
+          { key: 'name', label: 'Name', sortable: true },
+          { key: 'kind', label: 'Type' },
+          { key: 'region', label: 'Region', sortable: true },
+          { key: 'cost', label: 'Cost a month ($)', numeric: true, sortable: true, render: (row) => row.cost.toLocaleString() },
+          { key: 'age', label: 'Unowned for (days)', numeric: true, sortable: true },
+        ]}
+        rows={RESOURCES}
+      />
+      <SelectionBar count={picked.length} onClear={() => setPicked([])}>
+        <Button kind="primary">Ask suggested owners</Button>
+      </SelectionBar>
     </div>
   );
 }
@@ -817,6 +857,112 @@ export const examples: Example[] = [
     overlay: true,
     render: ({ open }) => <StatusSheetExample open={open} />,
   },
+  { id: 'table', title: 'Table', components: ['Table'], render: () => <TableExample /> },
+  {
+    id: 'metric',
+    title: 'Metric',
+    components: ['Metric'],
+    render: () => (
+      <div className="docs-metrics">
+        <Metric label="Unowned resources" value={4} change="3 fewer since Monday" trend="down" history={[9, 8, 8, 6, 5, 4, 4]} />
+        <Metric label="Owned" value={90} unit="%" change="Goal reached" trend="up" tone="success" />
+        <Metric label="Cost of unowned" value="1,691" unit="$ a month" change="No change this week" trend="flat" />
+      </div>
+    ),
+  },
+  {
+    id: 'bar-list',
+    title: 'BarList',
+    components: ['BarList'],
+    render: () => (
+      <BarList
+        label="Monthly cost of unowned resources by team ($)"
+        items={[
+          { label: 'Checkout', value: 1180 },
+          { label: 'Payments', value: 412 },
+          { label: 'Data platform', value: 96 },
+          { label: 'Platform', value: 3 },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'file-card',
+    title: 'FileCard',
+    components: ['FileCard'],
+    render: () => (
+      <div className="docs-stack">
+        <FileCard name="unowned-resources.csv" size="24 KB" meta="Exported today at 09:14" href="#/components/file-card" />
+        <FileCard name="ownership-report-march.pdf" size="1.2 MB" meta="Added by Priya Raman" action={<Button size="sm">Remove</Button>} />
+        <FileCard name="main.tf" size="3 KB" meta="Evidence from git blame" />
+      </div>
+    ),
+  },
+  {
+    id: 'sparkline',
+    title: 'Sparkline',
+    components: ['Sparkline'],
+    render: () => (
+      <div className="docs-stack">
+        <Sparkline label="CPU" unit="%" data={[40, 52, 48, 61, 58, 66, 71]} />
+        <Sparkline label="Unowned resources" data={[9, 8, 8, 6, 5, 4, 4]} />
+      </div>
+    ),
+  },
+  {
+    id: 'line-chart',
+    title: 'LineChart',
+    components: ['LineChart'],
+    render: () => (
+      <LineChart
+        label="Sandbox load"
+        unit="%"
+        yLabel="Use (%)"
+        xLabel="Hour (UTC)"
+        categories={['08', '09', '10', '11', '12', '13', '14', '15', '16', '17']}
+        series={[
+          { name: 'cpu', values: [22, 28, 24, 46, 38, 52, 41, 55, 50, 71] },
+          { name: 'memory', values: [30, 31, 31, 33, 34, 34, 36, 37, 38, 40] },
+          { name: 'disk', values: [12, 12, 13, 13, 15, 15, 16, 18, 18, 19] },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'bar-chart',
+    title: 'BarChart',
+    components: ['BarChart'],
+    render: () => (
+      <BarChart
+        label="Monthly cost of unowned resources"
+        yLabel="Cost ($)"
+        xLabel="Month"
+        categories={['Jan', 'Feb', 'Mar', 'Apr']}
+        series={[
+          { name: 'Checkout', values: [1180, 1240, 990, 860] },
+          { name: 'Payments', values: [412, 430, 455, 380] },
+          { name: 'Platform', values: [96, 120, 80, 40] },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'donut-chart',
+    title: 'DonutChart',
+    components: ['DonutChart'],
+    render: () => (
+      <DonutChart
+        label="Resources by owner status"
+        totalLabel="Resources"
+        slices={[
+          { label: 'Confirmed', value: 38 },
+          { label: 'Suggested', value: 2 },
+          { label: 'Asked', value: 1 },
+          { label: 'Unknown', value: 1 },
+        ]}
+      />
+    ),
+  },
   { id: 'segments', title: 'Segments', components: ['Segments'], render: () => <SegmentsExample /> },
   { id: 'tabs', title: 'Tabs and TabPanel', components: ['Tabs', 'TabPanel'], render: () => <TabsExample /> },
   { id: 'sheet', title: 'Sheet', components: ['Sheet'], overlay: true, render: ({ open }) => <SheetExample open={open} /> },
@@ -852,6 +998,7 @@ export const examples: Example[] = [
         <Meter label="Resources with an owner" value={38} max={42} valueText="38 of 42" />
         <Meter label="Monthly budget used" value={64} valueText="64%" />
         <Meter shape="ring" label="Owned" value={90} valueText="90%" />
+        <Meter shape="gauge" label="Disk used" value={64} valueText="64%" />
       </div>
     ),
   },

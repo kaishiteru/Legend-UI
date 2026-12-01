@@ -1,0 +1,21 @@
+.lgd-sparkline {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-sparkline__art {
+  flex: none;
+  overflow: visible;
+}
+
+.lgd-sparkline__dot {
+  fill: var(--lgd-color-chart-fill);
+}
+
+.lgd-sparkline__value {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
+}

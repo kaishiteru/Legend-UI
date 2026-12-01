@@ -1,0 +1,76 @@
+{
+  "name": "Table",
+  "purpose": "Rows of records compared across the same columns: resources, owners, costs, events.",
+  "category": "Display",
+  "import": "import { Table } from '@legend-ui/react';",
+  "source": "packages/react/src/Table.tsx",
+  "add": "npx legend-ui add table",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the table. Used as its caption and the name of its scroll region."
+    },
+    {
+      "name": "columns",
+      "type": "ReadonlyArray<TableColumn<T>>",
+      "required": true,
+      "description": "The columns, in order. The first one names each row and stays pinned when the table scrolls."
+    },
+    {
+      "name": "rows",
+      "type": "ReadonlyArray<T>",
+      "required": true,
+      "description": "The rows. Each needs a unique `id`."
+    },
+    {
+      "name": "defaultSort",
+      "type": "{ key: Extract<keyof T, string>; direction: Direction }",
+      "required": false,
+      "description": "The column and direction to sort by at first."
+    },
+    {
+      "name": "selected",
+      "type": "ReadonlyArray<string>",
+      "required": false,
+      "description": "The ids of the selected rows. Turns on selection."
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "(ids: string[]) => void",
+      "required": false,
+      "description": "Called with the new list of selected ids."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "required": false,
+      "default": "Nothing to show.",
+      "description": "Shown when there are no rows."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Data people scan, compare and sort, with more than two or three fields per record.",
+    "`numeric` on columns of numbers, so they right-align and line up digit by digit.",
+    "`selected` and `onSelectedChange` with a SelectionBar for bulk actions."
+  ],
+  "whenNotToUse": [
+    "Two fields or fewer. Use a RowList, which reads better on a phone.",
+    "Layout. A table is for data, never for placing things side by side.",
+    "Actions in every row. Make the name a link, or use selection and a SelectionBar."
+  ],
+  "accessibility": [
+    "A real `table` with a caption and column headers. A sortable heading is a button, and the sorted column has `aria-sort`.",
+    "The table scrolls sideways inside a focusable, labelled region, so it works at 320px and by keyboard; the first column stays pinned.",
+    "Each row's checkbox is named after the row, and the header checkbox selects every row."
+  ],
+  "example": "<Table\n  label=\"Unowned resources\"\n  defaultSort={{ key: 'cost', direction: 'descending' }}\n  columns={[\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'region', label: 'Region' },\n    { key: 'cost', label: 'Cost a month ($)', numeric: true, sortable: true },\n  ]}\n  rows={resources}\n/>",
+  "mistake": "// Numbers left-aligned and in body figures: the digits never line up, so nothing compares.\n<Table label=\"Costs\" columns={[{ key: 'cost', label: 'Cost' }]} rows={rows} />"
+}

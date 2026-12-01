@@ -1,0 +1,62 @@
+{
+  "name": "DonutChart",
+  "purpose": "How a whole splits into a few parts, with every part's value and share written beside the ring.",
+  "category": "Charts",
+  "import": "import { DonutChart } from '@legend-ui/react';",
+  "source": "packages/react/src/DonutChart.tsx",
+  "add": "npx legend-ui add donut-chart",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the chart. Shown as its title."
+    },
+    {
+      "name": "slices",
+      "type": "ReadonlyArray<{ label: string; value: number }>",
+      "required": true,
+      "description": "Two to five parts, largest first."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after each value: \"%\", \" $\"."
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false,
+      "default": "Total",
+      "description": "Caption under the total in the middle."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats values. Defaults to the reader's number format."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Two to five parts of one total: spend by team, resources by owner status.",
+    "Slices differ by fill (solid, hatched, outline, dotted, cross-hatched), never by colour."
+  ],
+  "whenNotToUse": [
+    "More than five parts. Group the smallest into \"Other\", or use a BarList.",
+    "Comparing parts that are close in size. Angles are hard to compare; a BarList is clearer.",
+    "Values that do not add up to a meaningful whole."
+  ],
+  "accessibility": [
+    "The ring is decoration; the list beside it holds every label, value and share as text.",
+    "The total is written in the middle."
+  ],
+  "example": "<DonutChart\n  label=\"Resources by owner status\"\n  slices={[\n    { label: 'Confirmed', value: 38 },\n    { label: 'Suggested', value: 3 },\n    { label: 'Unknown', value: 1 },\n  ]}\n/>",
+  "mistake": "// Eight slices: the small ones are slivers nobody can read. Group them into \"Other\".\n<DonutChart label=\"Cost\" slices={eightTeams} />"
+}

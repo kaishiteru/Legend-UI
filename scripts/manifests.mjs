@@ -10,7 +10,7 @@ import { root } from '../tokens/build.mjs';
 const SRC = 'packages/react/src';
 export const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
-export const CATEGORIES = ['Actions', 'Inputs', 'Navigation', 'Overlays', 'Display', 'Layout', 'AI'];
+export const CATEGORIES = ['Actions', 'Inputs', 'Navigation', 'Overlays', 'Display', 'Charts', 'Layout', 'AI'];
 function category(value, file, name) {
   if (!CATEGORIES.includes(value)) throw new Error(`${file}: ${name} has @category "${value}". Use one of: ${CATEGORIES.join(', ')}`);
   return value;

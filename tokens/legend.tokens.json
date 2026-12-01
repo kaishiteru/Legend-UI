@@ -149,7 +149,11 @@
     "stage": {
       "$value": "#161616",
       "$description": "Behind a component shown as an example, in docs and galleries. No border, so the box is never mistaken for part of the component. White in light theme, where a grey would drop orange text below 4.5:1.",
-      "$extensions": { "legend": { "light": "#ffffff" } }
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
     },
     "hover": {
       "$value": "#1f1f1f",
@@ -280,6 +284,14 @@
     "bubble": {
       "$value": "240px",
       "$description": "Widest a tooltip gets"
+    },
+    "donut": {
+      "$value": "160px",
+      "$description": "Diameter of a DonutChart"
+    },
+    "gauge": {
+      "$value": "120px",
+      "$description": "Width of a gauge Meter"
     }
   },
   "border": {

@@ -43,6 +43,7 @@ export const CATEGORIES: ReadonlyArray<{ id: string; heading: string }> = [
   { id: 'Navigation', heading: 'Navigation' },
   { id: 'Overlays', heading: 'Overlays' },
   { id: 'Display', heading: 'Data display' },
+  { id: 'Charts', heading: 'Charts' },
   { id: 'Layout', heading: 'Layout' },
   { id: 'AI', heading: 'AI' },
 ];

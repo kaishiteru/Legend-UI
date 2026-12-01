@@ -1,0 +1,66 @@
+{
+  "name": "FileCard",
+  "purpose": "A file shown as one compact card: its type, name, size and one action.",
+  "category": "Display",
+  "import": "import { FileCard } from '@legend-ui/react';",
+  "source": "packages/react/src/FileCard.tsx",
+  "add": "npx legend-ui add file-card",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The full file name, with its extension."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "required": false,
+      "description": "The type, written out. Defaults to the extension in capitals: \"PDF\"."
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "required": false,
+      "description": "The size as people read it: \"24 KB\"."
+    },
+    {
+      "name": "meta",
+      "type": "string",
+      "required": false,
+      "description": "One more fact: when it was made, or who added it."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Opens or downloads the file. Makes the whole card a link."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One small Button, such as Remove."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Attachments, exports, uploads and evidence: a CSV export, a Terraform plan, a report.",
+    "`href` to open or download the file; the whole card is then the link."
+  ],
+  "whenNotToUse": [
+    "Long lists of files. Use a Table with name, type, size and date columns.",
+    "More than one action. Put the rest where the file is opened."
+  ],
+  "accessibility": [
+    "With `href`, the name is a link whose target covers the card; an `action` stays a separate control.",
+    "The type is written out (\"PDF\"), so the icon is decoration."
+  ],
+  "example": "<FileCard name=\"unowned-resources.csv\" size=\"24 KB\" meta=\"Exported today at 09:14\" href=\"/exports/unowned-resources.csv\" />",
+  "mistake": "// The type only shown by the icon, and the name cut short: people can't tell which file it is.\n<FileCard name=\"unowned-resour...\" />"
+}

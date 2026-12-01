@@ -1,0 +1,60 @@
+{
+  "name": "BarList",
+  "purpose": "A ranked list where each row has a label, an outlined bar and its value written out.",
+  "category": "Charts",
+  "import": "import { BarList } from '@legend-ui/react';",
+  "source": "packages/react/src/BarList.tsx",
+  "add": "npx legend-ui add bar-list",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the list."
+    },
+    {
+      "name": "items",
+      "type": "ReadonlyArray<{ label: string; value: number; href?: string }>",
+      "required": true,
+      "description": "The rows, in the order shown."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "The value a full bar stands for. Defaults to the largest value."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after each value: \"%\", \" ms\"."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats each value. Defaults to the reader's number format."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Comparing a handful of things by one number: cost by team, resources by region, errors by service.",
+    "Biggest first, unless the order itself means something, such as days of the week."
+  ],
+  "whenNotToUse": [
+    "More than about ten rows. Show the top ten and link to a Table.",
+    "Values that do not share a unit or a scale."
+  ],
+  "accessibility": [
+    "A list named by its label. Each row reads as its label then its value; the bar is hidden from screen readers.",
+    "Bars follow the chart rule: an outlined track, a solid fill inset 2px, and the value as a number."
+  ],
+  "example": "<BarList\n  label=\"Monthly cost by team\"\n  unit=\" $\"\n  items={[\n    { label: 'Checkout', value: 1180 },\n    { label: 'Payments', value: 412 },\n  ]}\n/>",
+  "mistake": "// Bars with no values: people can see Checkout is bigger, but not by how much.\n<BarList label=\"Cost\" items={items} format={() => ''} />"
+}

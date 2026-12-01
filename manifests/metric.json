@@ -1,0 +1,85 @@
+{
+  "name": "Metric",
+  "purpose": "One headline number with its label, its change and, if useful, a sparkline of its history.",
+  "category": "Display",
+  "import": "import { Metric } from '@legend-ui/react';",
+  "source": "packages/react/src/Metric.tsx",
+  "add": "npx legend-ui add metric",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured. Shown as a small capital eyebrow."
+    },
+    {
+      "name": "value",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The figure. Pass a number or text you have already formatted."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after the value: \"%\", \"ms\", \"$\"."
+    },
+    {
+      "name": "change",
+      "type": "string",
+      "required": false,
+      "description": "How it moved, in words: \"+12 since Monday\"."
+    },
+    {
+      "name": "trend",
+      "type": "'up' | 'down' | 'flat'",
+      "required": false,
+      "description": "Which way it moved. Shown by the arrow's shape."
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'success' | 'caution' | 'critical'",
+      "required": false,
+      "default": "neutral",
+      "description": "Colours the change only when it means something: it needs action, or a goal was reached."
+    },
+    {
+      "name": "history",
+      "type": "ReadonlyArray<number>",
+      "required": false,
+      "description": "Recent values, oldest first, drawn as a sparkline."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "trend": [
+      "up",
+      "down",
+      "flat"
+    ],
+    "tone": [
+      "neutral",
+      "success",
+      "caution",
+      "critical"
+    ]
+  },
+  "whenToUse": [
+    "The few figures a screen is about: owned resources, monthly cost, open alerts. Three to four in a row.",
+    "`change` with `trend` to say how it moved; `tone` only when the change needs action or a goal was reached."
+  ],
+  "whenNotToUse": [
+    "Every number on the page. If everything is a metric, nothing stands out.",
+    "Colouring a change because it went up or down. Up is not good and down is not bad; say what it means with `tone` only when it needs doing."
+  ],
+  "accessibility": [
+    "The label, value, unit and change read in order. The trend arrow is announced as words: \"Up\", \"Down\", \"No change\".",
+    "A sparkline, when given, is an image named with its first and latest values."
+  ],
+  "example": "<Metric label=\"Unowned resources\" value={4} change=\"3 fewer since Monday\" trend=\"down\" history={[9, 8, 8, 6, 5, 4, 4]} />",
+  "mistake": "// Red because the number went down, though fewer unowned resources is good.\n<Metric label=\"Unowned resources\" value={4} change=\"-3\" trend=\"down\" tone=\"critical\" />"
+}

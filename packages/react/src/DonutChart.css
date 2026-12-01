@@ -1,0 +1,73 @@
+/* Phone first: the ring above its list of parts; side by side from tablet up. */
+.lgd-donut-chart__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lgd-space-24);
+}
+
+.lgd-donut-chart__ring {
+  position: relative;
+  flex: none;
+  width: var(--lgd-size-donut);
+  height: var(--lgd-size-donut);
+}
+
+.lgd-donut-chart__ring svg {
+  display: block;
+}
+
+.lgd-donut-chart__total {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lgd-donut-chart__total-value {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+}
+
+.lgd-donut-chart__total-label {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Wide enough for a label and its numbers, never so wide that the numbers drift away from their labels. */
+.lgd-donut-chart__parts {
+  display: flex;
+  flex: 0 1 calc(var(--lgd-size-lead) * 3);
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: calc(var(--lgd-size-lead) * 2);
+}
+
+.lgd-donut-chart__part {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+.lgd-donut-chart__part-label {
+  overflow-wrap: anywhere;
+}
+
+.lgd-donut-chart__part-value {
+  display: inline-flex;
+  gap: var(--lgd-space-8);
+  color: var(--lgd-color-fg-strong);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-donut-chart__part-share {
+  min-width: calc(var(--lgd-space-32) + var(--lgd-space-4));
+  color: var(--lgd-color-fg-faint);
+  font-weight: var(--lgd-font-weight-body);
+  text-align: end;
+}

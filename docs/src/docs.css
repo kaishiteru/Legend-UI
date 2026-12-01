@@ -360,3 +360,10 @@
   gap: var(--lgd-space-12);
   padding: var(--lgd-space-24) var(--lgd-space-16);
 }
+
+/* A row of metrics: one column on phones, as many as fit from tablet up. */
+.docs-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--lgd-size-lead) * 2), 1fr));
+  gap: var(--lgd-space-24);
+}

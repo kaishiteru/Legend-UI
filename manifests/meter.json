@@ -40,10 +40,10 @@
     },
     {
       "name": "shape",
-      "type": "'bar' | 'ring'",
+      "type": "'bar' | 'ring' | 'gauge'",
       "required": false,
       "default": "bar",
-      "description": "`bar` runs across the width with the number beside it; `ring` is a 72px circle with the number inside."
+      "description": "`bar` runs across the width with the number beside it; `ring` is a 72px circle with the number inside; `gauge` is a 120px half-ring, like a dial, with the number under its arch."
     },
     {
       "name": "className",
@@ -54,7 +54,8 @@
   "variants": {
     "shape": [
       "bar",
-      "ring"
+      "ring",
+      "gauge"
     ]
   },
   "whenToUse": [

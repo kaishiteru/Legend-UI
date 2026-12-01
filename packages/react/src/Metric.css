@@ -1,0 +1,55 @@
+.lgd-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.lgd-metric__label {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* The figure in the display face, so headline numbers match the page titles. */
+.lgd-metric__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--lgd-space-4);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-title);
+}
+
+.lgd-metric__unit {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-body);
+}
+
+.lgd-metric__change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lgd-space-4);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-metric__trend {
+  flex: none;
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+.lgd-metric__change--success {
+  color: var(--lgd-color-success);
+}
+
+.lgd-metric__change--caution {
+  color: var(--lgd-color-caution);
+}
+
+.lgd-metric__change--critical {
+  color: var(--lgd-color-critical);
+}

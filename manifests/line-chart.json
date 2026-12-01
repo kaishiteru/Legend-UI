@@ -1,0 +1,81 @@
+{
+  "name": "LineChart",
+  "purpose": "Values over an ordered axis, such as time, as thin lines on a hairline grid.",
+  "category": "Charts",
+  "import": "import { LineChart } from '@legend-ui/react';",
+  "source": "packages/react/src/LineChart.tsx",
+  "add": "npx legend-ui add line-chart",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the chart. Shown as its title."
+    },
+    {
+      "name": "categories",
+      "type": "ReadonlyArray<string>",
+      "required": true,
+      "description": "The points along the x axis, in order: hours, days, months."
+    },
+    {
+      "name": "series",
+      "type": "ReadonlyArray<{ name: string; values: ReadonlyArray<number> }>",
+      "required": true,
+      "description": "Up to three series, each with one value per category."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after each value: \"%\", \" ms\"."
+    },
+    {
+      "name": "yLabel",
+      "type": "string",
+      "required": false,
+      "description": "Names the y axis and its unit: \"CPU (%)\"."
+    },
+    {
+      "name": "xLabel",
+      "type": "string",
+      "required": false,
+      "description": "Names the x axis: \"Hour\"."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "default": "240",
+      "description": "Height of the plot in pixels."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats values and ticks. Defaults to the reader's number format."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A trend people read over time: CPU by hour, cost by month, resources owned by week.",
+    "Up to three series. They differ by line style and marker shape (solid and circle, dashed and square, dotted and triangle), never by colour.",
+    "`unit` for the values and `yLabel` to name the axis and its unit: \"CPU (%)\"."
+  ],
+  "whenNotToUse": [
+    "Categories with no order. Use a BarChart or a BarList.",
+    "More than three series. Split the chart, or show the top three and say what was left out."
+  ],
+  "accessibility": [
+    "The plot is a focusable group: arrow keys, Home and End move a boxed label from point to point, and each move is announced.",
+    "A hidden table holds every value, so nothing is only in the picture.",
+    "The legend draws each series' line and marker, so it matches without colour."
+  ],
+  "example": "<LineChart\n  label=\"CPU and memory\"\n  unit=\"%\"\n  yLabel=\"Use (%)\"\n  xLabel=\"Hour\"\n  categories={['09', '10', '11', '12']}\n  series={[\n    { name: 'cpu', values: [40, 52, 61, 71] },\n    { name: 'memory', values: [30, 32, 33, 35] },\n  ]}\n/>",
+  "mistake": "// No unit and no axis title: 71 of what?\n<LineChart label=\"Load\" categories={hours} series={[{ name: 'cpu', values }]} />"
+}

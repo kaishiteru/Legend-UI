@@ -17,6 +17,10 @@ First release.
 - **Button states:** every button has hover, pressed and focus states; the primary button glows orange on hover
   and focus. A new loading state shows a spinner and ignores clicks, set with `loading` or by returning a
   promise from `onClick`.
+- **Data display:** Table (sortable, selectable, pinned first column), Metric, BarList and FileCard.
+- **Charts:** Sparkline, LineChart, BarChart and DonutChart, plus a gauge Meter. Line-centric and neutral: series
+  differ by line style, marker and fill pattern, never colour. Each has a title, legend, axis titles with units,
+  written values and a hidden data table; LineChart reads point by point from the keyboard. No chart library.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

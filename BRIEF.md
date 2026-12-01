@@ -98,6 +98,20 @@ Every button has a hover, a pressed and a focus state, and a loading state that 
 - **The lead column.** A row that pairs a short label with text is a two-column grid: 16px padding, an 88px lead
   column, a 16px gap, then text. So text in every such list starts 120px from the card edge.
 
+### Charts
+
+Line-centric and calm: hairline grids, thin lines, hollow markers, and a boxed label on the point being read.
+
+- **Shapes, not colours.** Series are told apart by line style and marker (solid and circle, dashed and square,
+  dotted and triangle) and fills by pattern (solid, hatched, outline, dotted, cross-hatched). Charts stay in the
+  neutral `chart-fill` and `chart-outline` tokens. At most three series per chart and five slices per donut.
+- **Every chart says what it shows.** A title, a legend that draws each series' shape, the y axis named with its
+  unit ("CPU (%)"), labelled x axis, and values written as numbers: on bars, beside slices, in the boxed label.
+- **Nothing only in the picture.** Every chart has a hidden data table, and a line chart reads point by point
+  from the keyboard.
+- **No chart library.** Small helpers in `packages/react/src/chart.tsx` handle scales, round ticks and paths, so
+  the kit stays React-only. Adopt `d3-scale` and `d3-shape` if date axes or curves are ever needed.
+
 ## Components, first release
 
 Build in this order. Each one ships with its accessibility behaviour, a manifest and tests.
@@ -168,7 +182,7 @@ Written recipes with working examples, in `patterns/`:
 8. AI never decides. A person confirms owners, severity and approvals.
 9. Build for 320px wide first. Touch targets are at least 44px.
 10. Every interactive element has a visible focus state and an accessible name.
-11. Charts: outlined track, no background fill, value written as a number.
+11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
 12. Run `npm run check` before finishing. Do not disable a check to make it pass.
 ```
 
@@ -230,8 +244,8 @@ an example, and a pass through every check.
 | 0 | Docs shell | Left navigation, a page per component, playground with controls | Done |
 | 1 | Core gaps | `Accordion`, `ButtonGroup`, `LinkButton`, `Button` `size="sm"`, `RadioGroup`, `Toggle`, `Select`, `SearchBar`, `Divider`, `Tag`, `Breadcrumbs`, `SideNav`, `Sheet` `placement="center"` | Done |
 | 2 | Navigation and feedback | `TopNav`, `TreeView`, `Steps`, `Tabs` `kind="contained"`, `Notification` and `NotificationList`, `StatusSheet`, `Meter` `shape="ring"` | Done |
-| 3 | Data display | Table, metrics, bar list, file card, sparkline, bar, line, donut and gauge charts | Next |
-| 4 | Specialised inputs | Date picker, slider, contained slider, tag input, OTP input, file and image upload, chat input and message | Planned |
+| 3 | Data display | `Table`, `Metric`, `BarList`, `FileCard`, `Sparkline`, `LineChart`, `BarChart`, `DonutChart`, `Meter` `shape="gauge"` | Done |
+| 4 | Specialised inputs | Date picker, slider, contained slider, tag input, OTP input, file and image upload, chat input and message | Next |
 
 Not planned: a social button (brand colours break the colour rule) and Versa UI's alternative visual themes.
 Deferred: a colour picker.

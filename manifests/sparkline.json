@@ -1,0 +1,54 @@
+{
+  "name": "Sparkline",
+  "purpose": "A small inline line showing which way a number has been going, with the latest value beside it.",
+  "category": "Charts",
+  "import": "import { Sparkline } from '@legend-ui/react';",
+  "source": "packages/react/src/Sparkline.tsx",
+  "add": "npx legend-ui add sparkline",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured. Part of the accessible name."
+    },
+    {
+      "name": "data",
+      "type": "ReadonlyArray<number>",
+      "required": true,
+      "description": "Recent values, oldest first. Two or more."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after the latest value: \"%\", \"ms\"."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats the values. Defaults to the reader's number format."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Next to a figure in a Metric, a Row or a table cell, where a full chart would be too much.",
+    "Oldest value first."
+  ],
+  "whenNotToUse": [
+    "Reading exact values off it. It shows a direction; put exact values in a LineChart.",
+    "Several sparklines on different scales next to each other. They look comparable but are not."
+  ],
+  "accessibility": [
+    "An image named by its label, its first value and its latest value: \"CPU: 40% to 71%\".",
+    "Neutral: a thin line in the chart colour and a dot on the latest value."
+  ],
+  "example": "<Sparkline label=\"CPU\" unit=\"%\" data={[40, 52, 48, 61, 58, 71]} />",
+  "mistake": "// One value: there is no line to draw, and no direction to show.\n<Sparkline label=\"CPU\" data={[71]} />"
+}

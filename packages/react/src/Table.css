@@ -1,0 +1,118 @@
+/* The table scrolls inside its own outlined box, so the page never scrolls sideways. */
+.lgd-table {
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-12);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+.lgd-table th,
+.lgd-table td {
+  padding: var(--lgd-space-12) var(--lgd-space-16);
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.lgd-table thead th {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* The row name: the first thing to read. */
+.lgd-table tbody th {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+}
+
+.lgd-table tbody tr {
+  border-top: var(--lgd-border-width) solid var(--lgd-color-border);
+}
+
+.lgd-table .lgd-table__num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.lgd-table__empty {
+  color: var(--lgd-color-fg-faint);
+}
+
+/* Sortable headings: the whole heading is the button. */
+.lgd-table thead th:has(.lgd-table__sort) {
+  padding: 0 var(--lgd-space-8);
+}
+
+.lgd-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lgd-space-4);
+  min-height: var(--lgd-size-control);
+  padding: 0 var(--lgd-space-8);
+  border: 0;
+  border-radius: var(--lgd-radius-2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lgd-table__sort:hover {
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-table th[aria-sort] .lgd-table__sort {
+  color: var(--lgd-color-action-text);
+}
+
+.lgd-table__num .lgd-table__sort {
+  flex-direction: row-reverse;
+}
+
+.lgd-table__sort-icon {
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+.lgd-table__sort:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
+}
+
+/* Selection: a fixed checkbox column. */
+.lgd-table .lgd-table__select {
+  width: var(--lgd-size-control);
+  padding: 0 var(--lgd-space-4);
+}
+
+.lgd-table tr[data-selected] {
+  background: var(--lgd-color-hover);
+}
+
+/* The first column stays put while the rest scrolls; with selection, so does the checkbox column. */
+.lgd-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--lgd-color-surface);
+}
+
+.lgd-table tr[data-selected] > :first-child,
+.lgd-table--selectable tr[data-selected] > :nth-child(2) {
+  background: var(--lgd-color-hover);
+}
+
+.lgd-table--selectable tr > :nth-child(2) {
+  position: sticky;
+  left: calc(var(--lgd-size-control) + var(--lgd-space-8));
+  z-index: 1;
+  background: var(--lgd-color-surface);
+}
