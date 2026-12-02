@@ -57,6 +57,12 @@
       "description": "Small Buttons under the message, such as Copy."
     },
     {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Lets other controls jump to this message: with an id it can take focus, though Tab still skips it."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -70,6 +76,7 @@
   },
   "whenToUse": [
     "Inside a ChatThread. `kind=\"ai\"` for anything a model wrote: it carries the AiLabel and its sources.",
+    "`kind=\"person\"` for what the person using the app wrote: it sits on the right, in a quiet box.",
     "`pending` while an AI answer is still being written.",
     "`status` for a word on where it stands when stopped or rewritten: \"Paused\", \"Stopped\", \"Shorter\"."
   ],

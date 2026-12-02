@@ -11,14 +11,15 @@ import { cx } from './cx';
  * @use Around the ChatMessages of an assistant panel or a support thread.
  * @avoid A feed of events that nobody replies to. Use a NotificationList.
  * @a11y A `log` region: new messages are announced politely, without moving focus.
- * @a11y Messages share one left edge; who wrote each one is written in its head, not shown by which side it sits on.
+ * @a11y The person's messages sit on the right and the assistant's on the left, so a scan tells them apart.
+ * @a11y Side is never the only cue: every message names its writer in its head, and AI messages carry the AiLabel.
  * @example
  * <ChatThread label="Ask about this resource">
  *   <ChatMessage name="Priya Raman">Who created vol-0a31f2?</ChatMessage>
  *   <ChatMessage kind="ai" name="Assistant" sources={[{ label: 'CloudTrail, 3 March' }]}>Dana Okafor created it on 3 March.</ChatMessage>
  * </ChatThread>
  * @mistake
- * // Bubbles on both sides: two left edges, and who said what is told by position alone.
+ * // Sides with no names: who said what is told by position alone, which a screen reader never hears.
  * <div style={{ textAlign: 'right' }}>{message}</div>
  */
 export interface ChatThreadProps {
@@ -41,6 +42,7 @@ export function ChatThread({ label, children, className }: ChatThreadProps) {
  * @purpose One message in a conversation, from a person or from AI.
  * @category AI
  * @use Inside a ChatThread. `kind="ai"` for anything a model wrote: it carries the AiLabel and its sources.
+ * @use `kind="person"` for what the person using the app wrote: it sits on the right, in a quiet box.
  * @use `pending` while an AI answer is still being written.
  * @avoid An AI message with no sources when it states facts. Pass `sources`, so people can check it.
  * @avoid Letting an AI message decide: it suggests, and a person confirms with a Button outside it.
@@ -79,14 +81,18 @@ export interface ChatMessageProps {
   status?: string;
   /** Small Buttons under the message, such as Copy. */
   actions?: ReactNode;
+  /** Lets other controls jump to this message: with an id it can take focus, though Tab still skips it. */
+  id?: string;
   className?: string;
 }
 
-export function ChatMessage({ kind = 'person', name, time, children, sources, pending = false, status, actions, className }: ChatMessageProps) {
+export function ChatMessage({ kind = 'person', name, time, children, sources, pending = false, status, actions, id, className }: ChatMessageProps) {
   const ai = kind === 'ai';
   const empty = children === undefined || children === null || children === '';
   return (
     <article
+      id={id}
+      tabIndex={id ? -1 : undefined}
       className={cx('lgd-chat-message', `lgd-chat-message--${kind}`, className)}
       data-ai={ai ? '' : undefined}
       aria-busy={pending || undefined}

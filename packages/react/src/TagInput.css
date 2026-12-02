@@ -54,3 +54,9 @@
 .lgd-tag-input--disabled {
   opacity: 0.5;
 }
+
+/* Inside the field a tag is a value the person typed, so it wraps rather than being cut short. */
+.lgd-tag-input__tags .lgd-tag__label {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

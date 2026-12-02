@@ -4,13 +4,24 @@
   gap: var(--lgd-space-24);
 }
 
-/* Every part of a message starts on the same left edge, whoever wrote it. */
+/* The assistant's messages keep the left edge. */
 .lgd-chat-message {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--lgd-space-8);
   min-width: 0;
+}
+
+/* The person's own messages sit on the right, a little narrower, so the two sides never read as one column. */
+.lgd-chat-message--person {
+  align-items: flex-end;
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.lgd-chat-message--person .lgd-chat-message__head {
+  justify-content: flex-end;
 }
 
 .lgd-chat-message__head {

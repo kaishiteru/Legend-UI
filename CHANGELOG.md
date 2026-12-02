@@ -25,11 +25,16 @@ First release.
   TagInput, OtpInput (one real input under the boxes, so paste and autofill work), DatePicker (a calendar grid
   that hangs under its button, or rises from the bottom on phones), FileUpload and ImageUpload. Every value is
   written out, and every refused value says why.
-- **Chat:** ChatThread, ChatMessage and ChatInput. AI messages carry the AiLabel and their sources; every message
-  shares one left edge, and the send button turns into Stop while an answer is written.
+- **Chat:** ChatThread, ChatMessage and ChatInput. AI messages carry the AiLabel and their sources; the person's
+  messages sit on the right and the assistant's on the left, and the send button turns into Stop while an answer is written.
 - **Chatbot patterns:** a new "AI · Chatbot" group in the docs with five patterns, each a recipe, rules and a
   scripted simulation that plays without a model: Streaming, Response refinement, Chat artifacts, Follow-up
   chips, and Interrupt and resume. ChatMessage gains `status` and a caret while `pending`; ChatSuggestions is new.
+- **More chatbot patterns:** Thread branching, Regeneration carousel, Repair contract and Memory scope toggle.
+  The new `Pager` steps through versions with a written count, "2 / 3".
+- **Organising chats:** five more chatbot patterns: Conversation history search, Message pinning, Conversation
+  tags and labels, Export conversation (real Markdown and JSON files) and Conversation templates. ChatMessage
+  gains `id`, so a control can jump to a message. All fourteen chatbot patterns are now in.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

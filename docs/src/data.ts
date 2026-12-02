@@ -26,7 +26,22 @@ const patternFiles = import.meta.glob<string>('../../patterns/*.md', { eager: tr
 const chatbotFiles = import.meta.glob<string>('../../patterns/chatbot/*.md', { eager: true, query: '?raw', import: 'default' });
 
 /** The chatbot patterns read in the order a chat is built: first the stream, then what people do with an answer. */
-const CHATBOT_ORDER = ['streaming', 'response-refinement', 'chat-artifacts', 'follow-up-chips', 'interrupt-and-resume'];
+const CHATBOT_ORDER = [
+  'streaming',
+  'response-refinement',
+  'chat-artifacts',
+  'follow-up-chips',
+  'interrupt-and-resume',
+  'thread-branching',
+  'regeneration-carousel',
+  'repair-contract',
+  'memory-scope-toggle',
+  'history-search',
+  'message-pinning',
+  'conversation-tags',
+  'export-conversation',
+  'conversation-templates',
+];
 export const CHATBOT_GROUP = 'AI · Chatbot';
 
 function readPatterns(files: Record<string, string>, group: string, prefix = '') {

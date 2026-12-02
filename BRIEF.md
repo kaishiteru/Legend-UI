@@ -94,7 +94,8 @@ Every button has a hover, a pressed and a focus state, and a loading state that 
 
 ### Layout
 
-- **One left edge.** Titles, links, chips and controls on a screen share the same left edge.
+- **One left edge.** Titles, links, chips and controls on a screen share the same left edge. The one exception is a
+  chat transcript: the person's own messages sit on the right, so a scan tells them from the assistant's.
 - **The lead column.** A row that pairs a short label with text is a two-column grid: 16px padding, an 88px lead
   column, a 16px gap, then text. So text in every such list starts 120px from the card edge.
 
@@ -175,7 +176,7 @@ Written recipes with working examples, in `patterns/`:
 1. Use tokens. Never write a raw colour, spacing or font-size value.
 2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
 3. Add a Badge only when the person must act on it.
-4. Keep one left edge per screen. Use LeadRow for label-and-text lists.
+4. Keep one left edge per screen. Use LeadRow for label-and-text lists. In a ChatThread, the person's own messages sit on the right.
 5. One primary Button per view.
 6. Irreversible action: ConfirmSheet. Reversible action: Toast with Undo.
 7. Label AI-written content with AiLabel, and show its sources.
@@ -263,8 +264,8 @@ rests in its settled state, and people who ask for less motion get every answer 
 | Step | Theme | Patterns | New kit pieces | State |
 |---|---|---|---|---|
 | 1 | Essentials | Streaming, Response refinement, Chat artifacts, Follow-up chips, Interrupt and resume | `ChatSuggestions`; `ChatMessage` `status` and streaming caret; `useStream` simulation helper | Done |
-| 2 | Steering the conversation | Thread branching, Regeneration carousel, Repair contract, Memory scope toggle | `Pager` | Next |
-| 3 | Organising conversations | History search, Message pinning, Tags and labels, Export, Templates | None expected | Planned |
+| 2 | Steering the conversation | Thread branching, Regeneration carousel, Repair contract, Memory scope toggle | `Pager` | Done |
+| 3 | Organising conversations | History search, Message pinning, Tags and labels, Export, Templates | `ChatMessage` `id`, for jumping to a message | Done |
 
 ## Out of scope for now
 

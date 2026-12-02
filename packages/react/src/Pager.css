@@ -1,0 +1,33 @@
+.lgd-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lgd-space-4);
+}
+
+.lgd-pager__position {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  white-space: nowrap;
+}
+
+/* A 32px square to look at; its target reaches 44px each way. */
+.lgd-pager__step {
+  flex: none;
+  width: var(--lgd-size-control-sm);
+  min-width: var(--lgd-size-control-sm);
+  padding: 0;
+}
+
+.lgd-pager__step::before {
+  inset: calc((var(--lgd-size-control-sm) - var(--lgd-size-control)) / 2);
+}
+
+.lgd-pager__step svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.lgd-pager__step[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

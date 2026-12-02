@@ -33,8 +33,9 @@
   ],
   "accessibility": [
     "A `log` region: new messages are announced politely, without moving focus.",
-    "Messages share one left edge; who wrote each one is written in its head, not shown by which side it sits on."
+    "The person's messages sit on the right and the assistant's on the left, so a scan tells them apart.",
+    "Side is never the only cue: every message names its writer in its head, and AI messages carry the AiLabel."
   ],
   "example": "<ChatThread label=\"Ask about this resource\">\n  <ChatMessage name=\"Priya Raman\">Who created vol-0a31f2?</ChatMessage>\n  <ChatMessage kind=\"ai\" name=\"Assistant\" sources={[{ label: 'CloudTrail, 3 March' }]}>Dana Okafor created it on 3 March.</ChatMessage>\n</ChatThread>",
-  "mistake": "// Bubbles on both sides: two left edges, and who said what is told by position alone.\n<div style={{ textAlign: 'right' }}>{message}</div>"
+  "mistake": "// Sides with no names: who said what is told by position alone, which a screen reader never hears.\n<div style={{ textAlign: 'right' }}>{message}</div>"
 }

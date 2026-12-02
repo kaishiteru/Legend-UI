@@ -35,6 +35,7 @@ export { Metric, type MetricProps } from './Metric';
 export { Note, type NoteProps } from './Note';
 export { OtpInput, type OtpInputProps } from './OtpInput';
 export { Notification, NotificationList, type NotificationListProps, type NotificationProps } from './Notification';
+export { Pager, type PagerProps } from './Pager';
 export { Page, PageHead, Section, type PageHeadProps, type PageProps, type SectionProps } from './Page';
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from './Radio';
 export { LeadList, LeadRow, Row, RowList, type LeadListProps, type LeadRowProps, type RowListProps, type RowProps } from './Row';

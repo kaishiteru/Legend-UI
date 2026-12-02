@@ -10,7 +10,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: [['list']],
-  timeout: 180_000,
+  // Each check visits every example, so its time grows with the kit. Six minutes leaves room at about 90 examples.
+  timeout: 360_000,
   use: {
     baseURL: `http://localhost:${PORT}`,
     browserName: 'chromium',

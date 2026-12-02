@@ -1,0 +1,61 @@
+{
+  "name": "Pager",
+  "purpose": "Steps through a short, numbered set one at a time: \"2 / 3\" between a back and a forward button.",
+  "category": "Navigation",
+  "import": "import { Pager } from '@legend-ui/react';",
+  "source": "packages/react/src/Pager.tsx",
+  "add": "npx legend-ui add pager",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names what is being stepped through, in the singular: \"Answer\", \"Branch\", \"Page\"."
+    },
+    {
+      "name": "page",
+      "type": "number",
+      "required": true,
+      "description": "The one shown, counting from 1."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": true,
+      "description": "How many there are."
+    },
+    {
+      "name": "onChange",
+      "type": "(page: number) => void",
+      "required": true,
+      "description": "Called with the new position."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables both buttons, for example while an answer is being written."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Versions of one thing shown in the same place: regenerated answers, branches of a conversation, pages of a table."
+  ],
+  "whenNotToUse": [
+    "Jumping to any page of a long set. Add a Field or a Select for the page number.",
+    "Moving between different pages of the app. Use links."
+  ],
+  "accessibility": [
+    "A group named by `label`. The buttons are named \"Previous\" and \"Next\" plus the label in lower case.",
+    "The position is read as \"2 of 3\" and announced when it changes.",
+    "At either end the button stays focusable and is marked disabled, so keyboard focus is never lost."
+  ],
+  "example": "<Pager label=\"Answer\" page={shown} count={answers.length} onChange={setShown} />",
+  "mistake": "// Arrows with no count: people can't tell how many there are or where they are.\n<Button aria-label=\"Next\">›</Button>"
+}

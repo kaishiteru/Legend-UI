@@ -11,6 +11,7 @@ import {
   FileUpload,
   ImageUpload,
   OtpInput,
+  Pager,
   Slider,
   TagInput,
   formatBytes,
@@ -73,10 +74,19 @@ import {
   type TreeNode,
 } from '@legend-ui/react';
 import { ChatArtifacts } from '../../patterns/examples/chatbot/ChatArtifacts';
+import { ConversationTags } from '../../patterns/examples/chatbot/ConversationTags';
+import { ConversationTemplates } from '../../patterns/examples/chatbot/ConversationTemplates';
+import { ExportConversation } from '../../patterns/examples/chatbot/ExportConversation';
 import { FollowUpChips } from '../../patterns/examples/chatbot/FollowUpChips';
+import { HistorySearch } from '../../patterns/examples/chatbot/HistorySearch';
 import { InterruptResume } from '../../patterns/examples/chatbot/InterruptResume';
+import { MemoryScope } from '../../patterns/examples/chatbot/MemoryScope';
+import { MessagePinning } from '../../patterns/examples/chatbot/MessagePinning';
+import { RegenerationCarousel } from '../../patterns/examples/chatbot/RegenerationCarousel';
+import { RepairContract } from '../../patterns/examples/chatbot/RepairContract';
 import { ResponseRefinement } from '../../patterns/examples/chatbot/ResponseRefinement';
 import { Streaming } from '../../patterns/examples/chatbot/Streaming';
+import { ThreadBranching } from '../../patterns/examples/chatbot/ThreadBranching';
 import { AiSuggestion } from '../../patterns/examples/AiSuggestion';
 import { ConfirmOrUndo } from '../../patterns/examples/ConfirmOrUndo';
 import { EmptyAndDone } from '../../patterns/examples/EmptyAndDone';
@@ -573,6 +583,18 @@ function SelectionBarExample() {
   );
 }
 
+function PagerExample() {
+  const [page, setPage] = useState(2);
+  return (
+    <div className="docs-stack">
+      <div>
+        <Pager label="Answer" page={page} count={3} onChange={setPage} />
+      </div>
+      <p>Answer {page} of 3 is shown.</p>
+    </div>
+  );
+}
+
 function SliderExample() {
   const [days, setDays] = useState(30);
   const [rate, setRate] = useState(25);
@@ -793,6 +815,7 @@ export const examples: Example[] = [
   { id: 'select', title: 'Select', components: ['Select'], render: () => <SelectExample /> },
   { id: 'search-bar', title: 'SearchBar', components: ['SearchBar'], render: () => <SearchBarExample /> },
   { id: 'tag', title: 'Tag', components: ['Tag'], render: () => <TagExample /> },
+  { id: 'pager', title: 'Pager', components: ['Pager'], render: () => <PagerExample /> },
   { id: 'slider', title: 'Slider', components: ['Slider'], render: () => <SliderExample /> },
   { id: 'tag-input', title: 'TagInput', components: ['TagInput'], render: () => <TagInputExample /> },
   { id: 'otp-input', title: 'OtpInput', components: ['OtpInput'], render: () => <OtpInputExample /> },
@@ -1299,6 +1322,35 @@ export const examples: Example[] = [
     title: 'Interrupt and resume',
     simulated: true,
     render: ({ play }) => <InterruptResume play={play} />,
+  },
+  { id: 'pattern-chatbot-thread-branching', title: 'Thread branching', simulated: true, render: ({ play }) => <ThreadBranching play={play} /> },
+  {
+    id: 'pattern-chatbot-regeneration-carousel',
+    title: 'Regeneration carousel',
+    simulated: true,
+    render: ({ play }) => <RegenerationCarousel play={play} />,
+  },
+  { id: 'pattern-chatbot-repair-contract', title: 'Repair contract', simulated: true, render: ({ play }) => <RepairContract play={play} /> },
+  { id: 'pattern-chatbot-memory-scope-toggle', title: 'Memory scope toggle', simulated: true, render: ({ play }) => <MemoryScope play={play} /> },
+  { id: 'pattern-chatbot-history-search', title: 'Conversation history search', simulated: true, render: ({ play }) => <HistorySearch play={play} /> },
+  { id: 'pattern-chatbot-message-pinning', title: 'Message pinning', simulated: true, render: ({ play }) => <MessagePinning play={play} /> },
+  {
+    id: 'pattern-chatbot-conversation-tags',
+    title: 'Conversation tags and labels',
+    simulated: true,
+    render: ({ play }) => <ConversationTags play={play} />,
+  },
+  {
+    id: 'pattern-chatbot-export-conversation',
+    title: 'Export conversation',
+    simulated: true,
+    render: ({ play }) => <ExportConversation play={play} />,
+  },
+  {
+    id: 'pattern-chatbot-conversation-templates',
+    title: 'Conversation templates',
+    simulated: true,
+    render: ({ play }) => <ConversationTemplates play={play} />,
   },
   {
     id: 'proof-ownership',

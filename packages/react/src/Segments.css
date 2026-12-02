@@ -5,10 +5,11 @@
   border-radius: var(--lgd-radius-6);
 }
 
+/* Each segment is as wide as its label, so a two-word label only wraps when the row runs out of room. */
 .lgd-segment {
   position: relative;
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   min-width: var(--lgd-size-control);

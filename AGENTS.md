@@ -9,7 +9,7 @@ component you use; `llms.txt` lists them all.
    Check: `legend/no-raw-color`, and the contrast check on every token pair.
 3. Add a Badge only when the person must act on it.
    Check: `legend/badge-tone`.
-4. Keep one left edge per screen. Use LeadRow for label-and-text lists.
+4. Keep one left edge per screen. Use LeadRow for label-and-text lists. In a ChatThread, the person's own messages sit on the right.
    Check: the spacing check (left edges line up; lead text starts 120px from the card edge).
 5. One primary Button per view.
    Check: the spacing check counts primary buttons in each view.
