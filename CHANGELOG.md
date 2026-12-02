@@ -21,6 +21,12 @@ First release.
 - **Charts:** Sparkline, LineChart, BarChart and DonutChart, plus a gauge Meter. Line-centric and neutral: series
   differ by line style, marker and fill pattern, never colour. Each has a title, legend, axis titles with units,
   written values and a hidden data table; LineChart reads point by point from the keyboard. No chart library.
+- **Specialised inputs:** Slider (plain, or `kind="contained"` with the label and value inside a hatched track),
+  TagInput, OtpInput (one real input under the boxes, so paste and autofill work), DatePicker (a calendar grid
+  that hangs under its button, or rises from the bottom on phones), FileUpload and ImageUpload. Every value is
+  written out, and every refused value says why.
+- **Chat:** ChatThread, ChatMessage and ChatInput. AI messages carry the AiLabel and their sources; every message
+  shares one left edge, and the send button turns into Stop while an answer is written.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

@@ -292,6 +292,10 @@
     "gauge": {
       "$value": "120px",
       "$description": "Width of a gauge Meter"
+    },
+    "preview": {
+      "$value": "96px",
+      "$description": "Side of an ImageUpload preview"
     }
   },
   "border": {

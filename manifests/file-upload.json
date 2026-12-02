@@ -1,0 +1,94 @@
+{
+  "name": "FileUpload",
+  "purpose": "A drop zone with a button for choosing files to upload.",
+  "category": "Inputs",
+  "import": "import { FileUpload } from '@legend-ui/react';",
+  "source": "packages/react/src/FileUpload.tsx",
+  "add": "npx legend-ui add file-upload",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names what the files are for. Always shown."
+    },
+    {
+      "name": "onFiles",
+      "type": "(files: File[]) => void",
+      "required": true,
+      "description": "Called with the files that pass `accept` and `maxSize`."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": "The types taken, as for a file input: \".csv,.json\" or \"image/*\"."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "description": "The largest file taken, in bytes."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Takes more than one file at a time."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "required": false,
+      "default": "Choose files",
+      "description": "The button's text."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the zone: the types and size taken."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the button and the drop zone."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The chosen files, usually FileCards, shown under the zone."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Attaching evidence, importing a CSV, adding files to a report.",
+    "Show the chosen files under it as FileCards, passed as `children`, each with a Remove action."
+  ],
+  "whenNotToUse": [
+    "A single picture that needs a preview, such as an avatar. Use ImageUpload.",
+    "Starting the upload on drop without showing what was dropped. List the files first."
+  ],
+  "accessibility": [
+    "The button is the way in: dragging is a shortcut, never the only route.",
+    "A refused file is named in the error with the reason and what to choose instead.",
+    "The zone is a group named by the label, so the button reads in context."
+  ],
+  "example": "<FileUpload label=\"Evidence\" accept=\".csv,.json,.tf\" maxSize={10 * 1024 * 1024} onFiles={add} hint=\"CSV, JSON or Terraform, up to 10 MB each.\">\n  {files.map((file) => <FileCard key={file.name} name={file.name} size={formatBytes(file.size)} action={<Button size=\"sm\" onClick={() => remove(file)}>Remove</Button>} />)}\n</FileUpload>",
+  "mistake": "// Drag only, with no button: keyboard and many touch users can't add a file.\n<div onDrop={add}>Drop files here</div>"
+}

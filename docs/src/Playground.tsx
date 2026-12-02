@@ -6,6 +6,7 @@ import {
   Badge,
   Button,
   Card,
+  ChatMessage,
   Checkbox,
   DitherBackdrop,
   Divider,
@@ -16,6 +17,7 @@ import {
   Segments,
   Select,
   Sheet,
+  Slider,
   StatusTile,
   Tag,
   Toggle,
@@ -49,7 +51,35 @@ function SheetPreview(props: Record<string, any>) {
   );
 }
 
+function SliderPreview(props: Record<string, any>) {
+  const [value, setValue] = useState(30);
+  return (
+    <Slider label={props.label || 'Label'} kind={props.kind} unit={props.unit} disabled={props.disabled} min={1} max={90} value={value} onChange={setValue} />
+  );
+}
+
 const definitions: Record<string, Definition> = {
+  Slider: {
+    block: true,
+    props: { label: 'Snooze for', kind: 'plain', unit: ' days', disabled: false },
+    render: (props) => <SliderPreview {...props} />,
+  },
+  ChatMessage: {
+    block: true,
+    props: { kind: 'ai', name: 'Assistant', time: '09:14', pending: false },
+    children: 'Dana Okafor created vol-0a31f2 on 3 March.',
+    render: (props) => (
+      <ChatMessage
+        kind={props.kind}
+        name={props.name || 'Assistant'}
+        time={props.time}
+        pending={props.pending}
+        sources={props.kind === 'ai' ? [{ label: 'CloudTrail, 3 March' }] : undefined}
+      >
+        Dana Okafor created vol-0a31f2 on 3 March.
+      </ChatMessage>
+    ),
+  },
   Button: {
     props: { kind: 'primary', size: 'md', loading: false, disabled: false },
     children: 'Confirm owner',

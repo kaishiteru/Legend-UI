@@ -1,8 +1,19 @@
 // One working example per component, pattern and proof screen.
 // The docs site shows them; the browser checks (checks/browser) run axe, spacing and focus on each one.
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Accordion,
+  ChatInput,
+  ChatMessage,
+  ChatThread,
+  DatePicker,
+  FileUpload,
+  ImageUpload,
+  OtpInput,
+  Slider,
+  TagInput,
+  formatBytes,
+  toIsoDate,
   BarChart,
   BarList,
   DonutChart,
@@ -554,6 +565,161 @@ function SelectionBarExample() {
   );
 }
 
+function SliderExample() {
+  const [days, setDays] = useState(30);
+  const [rate, setRate] = useState(25);
+  return (
+    <div className="docs-stack">
+      <Slider label="Snooze for" unit=" days" min={1} max={90} value={days} onChange={setDays} hint="The resource comes back to this list afterwards." />
+      <Slider kind="contained" label="Sample rate" unit="%" step={5} value={rate} onChange={setRate} />
+    </div>
+  );
+}
+
+const REGIONS = /^[a-z]{2}-[a-z]+-\d$/;
+
+function TagInputExample() {
+  const [regions, setRegions] = useState(['eu-west-1', 'us-east-1']);
+  return (
+    <TagInput
+      label="Regions to scan"
+      value={regions}
+      onChange={setRegions}
+      max={5}
+      placeholder="eu-central-1"
+      validate={(tag) => (REGIONS.test(tag) ? undefined : `${tag} is not a region code. Use the form eu-west-1.`)}
+      hint="Press Enter or type a comma after each region. Up to 5."
+    />
+  );
+}
+
+function OtpInputExample() {
+  const [code, setCode] = useState('');
+  const [checked, setChecked] = useState<'right' | 'wrong' | null>(null);
+  return (
+    <div className="docs-stack">
+      <OtpInput
+        label="Verification code"
+        value={code}
+        onChange={(next) => {
+          setCode(next);
+          setChecked(null);
+        }}
+        onComplete={(full) => setChecked(full === '123456' ? 'right' : 'wrong')}
+        hint="Sent to d.okafor@example.com. Try 123456."
+        error={checked === 'wrong' ? 'That code is not right. Check the latest email and try again.' : undefined}
+      />
+      {checked === 'right' ? <p role="status">Code accepted.</p> : null}
+    </div>
+  );
+}
+
+function DatePickerExample() {
+  const today = new Date();
+  const [until, setUntil] = useState(toIsoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7)));
+  return (
+    <div className="docs-stack">
+      <DatePicker
+        label="Snooze until"
+        value={until}
+        onChange={setUntil}
+        min={toIsoDate(today)}
+        hint="The resource comes back to this list on that day."
+      />
+      <DatePicker label="Report from" value="" onChange={() => {}} />
+    </div>
+  );
+}
+
+/** For the checks: with `open`, presses the first DatePicker's button once, so its calendar is tested too. */
+function DatePickerOpen({ open }: { open: boolean }) {
+  const wrapper = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (open) wrapper.current?.querySelector<HTMLButtonElement>('.lgd-date-picker__trigger')?.click();
+  }, [open]);
+  return (
+    <div ref={wrapper}>
+      <DatePickerExample />
+    </div>
+  );
+}
+
+function FileUploadExample() {
+  const [files, setFiles] = useState<File[]>([]);
+  return (
+    <FileUpload
+      label="Evidence"
+      accept=".csv,.json,.tf,.txt"
+      maxSize={10 * 1024 * 1024}
+      onFiles={(added) => setFiles((now) => [...now, ...added.filter((file) => !now.some((item) => item.name === file.name))])}
+      hint="CSV, JSON, Terraform or text, up to 10 MB each."
+    >
+      {files.map((file) => (
+        <FileCard
+          key={file.name}
+          name={file.name}
+          size={formatBytes(file.size)}
+          meta="Not uploaded yet"
+          action={
+            <Button size="sm" onClick={() => setFiles((now) => now.filter((item) => item !== file))}>
+              Remove
+            </Button>
+          }
+        />
+      ))}
+    </FileUpload>
+  );
+}
+
+function ImageUploadExample() {
+  const [logo, setLogo] = useState<File | string | null>(null);
+  return <ImageUpload label="Team logo" value={logo} onChange={setLogo} maxSize={2 * 1024 * 1024} hint="PNG or JPEG, square, up to 2 MB." />;
+}
+
+function ChatExample() {
+  const [draft, setDraft] = useState('');
+  const [asked, setAsked] = useState<string[]>([]);
+  return (
+    <Card>
+      <ChatThread label="Ask about vol-0a31f2">
+        <ChatMessage name="Priya Raman" time="09:14">
+          Who created vol-0a31f2, and is anyone still using it?
+        </ChatMessage>
+        <ChatMessage
+          kind="ai"
+          name="Assistant"
+          time="09:14"
+          sources={[
+            { label: 'CloudTrail, 3 March', href: '#/components/chat-message' },
+            { label: 'Git blame, main.tf', href: '#/components/chat-message' },
+          ]}
+        >
+          <p>Dana Okafor created it on 3 March from the payments Terraform module.</p>
+          <p>It has been unattached for 41 days, so nothing reads from it now. Confirm Dana as owner from the resource page.</p>
+        </ChatMessage>
+        {asked.map((question, index) => (
+          <ChatMessage key={index} name="Priya Raman" time="Now">
+            {question}
+          </ChatMessage>
+        ))}
+        {asked.length > 0 ? <ChatMessage kind="ai" name="Assistant" pending /> : null}
+      </ChatThread>
+      <ChatInput
+        label="Ask about vol-0a31f2"
+        value={draft}
+        onChange={setDraft}
+        busy={asked.length > 0}
+        onStop={() => setAsked([])}
+        onSend={(text) => {
+          setAsked((now) => [...now, text]);
+          setDraft('');
+        }}
+        hint="The assistant sees this resource's evidence. It can be wrong; check its sources."
+      />
+    </Card>
+  );
+}
+
 export const examples: Example[] = [
   { id: 'button', title: 'Button', components: ['Button'], render: () => <ButtonExample /> },
   {
@@ -619,6 +785,13 @@ export const examples: Example[] = [
   { id: 'select', title: 'Select', components: ['Select'], render: () => <SelectExample /> },
   { id: 'search-bar', title: 'SearchBar', components: ['SearchBar'], render: () => <SearchBarExample /> },
   { id: 'tag', title: 'Tag', components: ['Tag'], render: () => <TagExample /> },
+  { id: 'slider', title: 'Slider', components: ['Slider'], render: () => <SliderExample /> },
+  { id: 'tag-input', title: 'TagInput', components: ['TagInput'], render: () => <TagInputExample /> },
+  { id: 'otp-input', title: 'OtpInput', components: ['OtpInput'], render: () => <OtpInputExample /> },
+  { id: 'date-picker', title: 'DatePicker', components: ['DatePicker'], overlay: true, render: ({ open }) => <DatePickerOpen open={open} /> },
+  { id: 'file-upload', title: 'FileUpload', components: ['FileUpload'], render: () => <FileUploadExample /> },
+  { id: 'image-upload', title: 'ImageUpload', components: ['ImageUpload'], render: () => <ImageUploadExample /> },
+  { id: 'chat', title: 'ChatThread, ChatMessage and ChatInput', components: ['ChatThread', 'ChatMessage', 'ChatInput'], render: () => <ChatExample /> },
   {
     id: 'divider',
     title: 'Divider',

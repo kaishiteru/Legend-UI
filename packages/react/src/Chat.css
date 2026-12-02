@@ -1,0 +1,171 @@
+.lgd-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-24);
+}
+
+/* Every part of a message starts on the same left edge, whoever wrote it. */
+.lgd-chat-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+.lgd-chat-message__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-chat-message__name {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-chat-message__time {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* The AI mark: an outlined square with the spark, sized like a small Avatar. */
+.lgd-chat-message__mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-avatar-sm);
+  height: var(--lgd-size-avatar-sm);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-chat-message__mark svg {
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+.lgd-chat-message__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  max-width: 100%;
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  overflow-wrap: anywhere;
+}
+
+/* A person's words sit in a quiet box; the AI's are plain text under its label. */
+.lgd-chat-message--person .lgd-chat-message__body {
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border-radius: var(--lgd-radius-8);
+  background: var(--lgd-color-hover);
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-chat-message__pending {
+  color: var(--lgd-color-fg-faint);
+}
+
+.lgd-chat-message__sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-chat-message__sources-label {
+  color: var(--lgd-color-fg-faint);
+  text-transform: uppercase;
+}
+
+.lgd-chat-message__sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.lgd-chat-message__sources li {
+  color: var(--lgd-color-fg);
+}
+
+.lgd-chat-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+}
+
+/* ChatInput: the box holds the text and a toolbar, like TextArea holds its label. */
+.lgd-chat-input__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-12) var(--lgd-space-12) var(--lgd-space-8);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-8);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-chat-input__box:has(.lgd-chat-input__input:focus-visible) {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: var(--lgd-border-width-strong);
+}
+
+.lgd-chat-input__box--disabled {
+  opacity: 0.5;
+}
+
+.lgd-chat-input__input {
+  width: 100%;
+  max-height: calc(var(--lgd-size-control) * 4);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-size: var(--lgd-font-size-heading);
+  resize: none;
+}
+
+.lgd-chat-input__input::placeholder {
+  color: var(--lgd-color-fg-faint);
+  opacity: 1;
+}
+
+.lgd-chat-input__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-chat-input__actions {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-chat-input__send {
+  flex: none;
+  width: var(--lgd-size-control-sm);
+  padding: 0;
+}
+
+/* A 32px square to look at; its target reaches 44px each way. */
+.lgd-chat-input__send::before {
+  inset: calc((var(--lgd-size-control-sm) - var(--lgd-size-control)) / 2);
+}
+
+.lgd-chat-input__send svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}

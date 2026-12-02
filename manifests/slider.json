@@ -1,0 +1,105 @@
+{
+  "name": "Slider",
+  "purpose": "Picks a number from a range by dragging, with the value always written out.",
+  "category": "Inputs",
+  "import": "import { Slider } from '@legend-ui/react';",
+  "source": "packages/react/src/Slider.tsx",
+  "add": "npx legend-ui add slider",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the value. Always shown."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "The current value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "required": true,
+      "description": "Called with the new value as it moves."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "The lowest value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "100",
+      "description": "The highest value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "The size of one step."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "A short unit after the value: \"%\", \" days\"."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats the written value. Defaults to the reader's number format plus `unit`."
+    },
+    {
+      "name": "kind",
+      "type": "'plain' | 'contained'",
+      "required": false,
+      "default": "plain",
+      "description": "`contained` puts the label and value inside a track that fills as it moves."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the slider."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    }
+  ],
+  "variants": {
+    "kind": [
+      "plain",
+      "contained"
+    ]
+  },
+  "whenToUse": [
+    "A value where the rough size matters more than the exact digits: a threshold, a retention period, a sample rate.",
+    "`kind=\"contained\"` in dense settings panels: the label and value sit inside the track, which fills as it moves."
+  ],
+  "whenNotToUse": [
+    "An exact value the person already knows, such as a port number. Use a Field with `type=\"number\"`.",
+    "A range with more than about 100 steps that people must hit exactly. Add a Field beside it, or use one instead."
+  ],
+  "accessibility": [
+    "A native range input: arrow keys step, Page Up and Page Down take bigger steps, Home and End jump to the ends.",
+    "`aria-valuetext` reads the value with its unit (\"30 days\"), not a bare number.",
+    "The value is written as a number beside the label, so the fill is never the only cue.",
+    "The whole track is a 44px target."
+  ],
+  "example": "<Slider label=\"Snooze for\" unit=\" days\" min={1} max={90} value={days} onChange={setDays} />",
+  "mistake": "// No written value: people have to guess where the thumb sits.\n<input type=\"range\" min={1} max={90} />",
+  "extends": [
+    "Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'defaultValue' | 'onChange' | 'size'>"
+  ]
+}

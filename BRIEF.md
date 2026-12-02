@@ -245,7 +245,7 @@ an example, and a pass through every check.
 | 1 | Core gaps | `Accordion`, `ButtonGroup`, `LinkButton`, `Button` `size="sm"`, `RadioGroup`, `Toggle`, `Select`, `SearchBar`, `Divider`, `Tag`, `Breadcrumbs`, `SideNav`, `Sheet` `placement="center"` | Done |
 | 2 | Navigation and feedback | `TopNav`, `TreeView`, `Steps`, `Tabs` `kind="contained"`, `Notification` and `NotificationList`, `StatusSheet`, `Meter` `shape="ring"` | Done |
 | 3 | Data display | `Table`, `Metric`, `BarList`, `FileCard`, `Sparkline`, `LineChart`, `BarChart`, `DonutChart`, `Meter` `shape="gauge"` | Done |
-| 4 | Specialised inputs | Date picker, slider, contained slider, tag input, OTP input, file and image upload, chat input and message | Next |
+| 4 | Specialised inputs | `DatePicker`, `Slider` and `kind="contained"`, `TagInput`, `OtpInput`, `FileUpload`, `ImageUpload`, `ChatThread`, `ChatMessage`, `ChatInput` | Done |
 
 Not planned: a social button (brand colours break the colour rule) and Versa UI's alternative visual themes.
 Deferred: a colour picker.

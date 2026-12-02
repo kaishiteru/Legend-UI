@@ -1,0 +1,88 @@
+{
+  "name": "DatePicker",
+  "purpose": "Picks one day from a calendar that opens from a field-like button.",
+  "category": "Inputs",
+  "import": "import { DatePicker } from '@legend-ui/react';",
+  "source": "packages/react/src/DatePicker.tsx",
+  "add": "npx legend-ui add date-picker",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the date. Always shown."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The chosen day as \"YYYY-MM-DD\", or an empty string for none."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Called with the chosen day as \"YYYY-MM-DD\"."
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "required": false,
+      "description": "The earliest day that can be picked, as \"YYYY-MM-DD\"."
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "required": false,
+      "description": "The latest day that can be picked, as \"YYYY-MM-DD\"."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "Choose a date",
+      "description": "Shown in the button while no day is chosen."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the button."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A day in the near past or future: snooze until, report from, expires on.",
+    "`min` and `max` to keep the choice inside a window; days outside it can be seen but not picked."
+  ],
+  "whenNotToUse": [
+    "A date far away, such as a year of creation. Use a Field, so people type it.",
+    "A date and a time. Add a separate time Select beside it."
+  ],
+  "accessibility": [
+    "The button is named by the label and the chosen date (\"Snooze until 3 Mar 2026\"), and says it opens a dialog.",
+    "The calendar is a grid: arrow keys move by day and week, Page Up and Page Down by month, Home and End to the week's ends, Enter picks, Escape closes.",
+    "Each day is named in full (\"Tuesday 3 March 2026\"); today is marked with `aria-current` and an underline, the chosen day with `aria-selected` and a fill.",
+    "On a phone the calendar rises from the bottom edge, wide enough for 44px days."
+  ],
+  "example": "<DatePicker label=\"Snooze until\" value={until} onChange={setUntil} min={today} hint=\"The resource comes back to this list on that day.\" />",
+  "mistake": "// A free-text field for a date: \"03/04\" means March to some people and April to others.\n<Field label=\"Snooze until\" placeholder=\"dd/mm/yyyy\" />"
+}

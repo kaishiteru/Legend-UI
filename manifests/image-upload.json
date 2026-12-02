@@ -1,0 +1,86 @@
+{
+  "name": "ImageUpload",
+  "purpose": "Chooses one picture and shows it as a square preview, with Replace and Remove.",
+  "category": "Inputs",
+  "import": "import { ImageUpload } from '@legend-ui/react';",
+  "source": "packages/react/src/FileUpload.tsx",
+  "add": "npx legend-ui add file-upload",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the picture. Always shown."
+    },
+    {
+      "name": "value",
+      "type": "File | string | null",
+      "required": true,
+      "description": "The chosen File, the URL of the saved picture, or null for none."
+    },
+    {
+      "name": "onChange",
+      "type": "(file: File | null) => void",
+      "required": true,
+      "description": "Called with the new File, or null when removed."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "required": false,
+      "description": "Describes a saved picture given as a URL."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "default": "image/png,image/jpeg,image/webp,image/gif",
+      "description": "The picture types taken."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "description": "The largest file taken, in bytes."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under it: the types, shape and size taken."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables both buttons and dropping."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "An avatar, a team logo, a screenshot attached as evidence.",
+    "`value` takes the chosen File, or the URL of the picture already saved."
+  ],
+  "whenNotToUse": [
+    "Several files, or files that aren't pictures. Use FileUpload."
+  ],
+  "accessibility": [
+    "The preview has alt text: `alt` for a saved picture, the file's name for a new one.",
+    "The buttons say what they do to the picture (\"Replace image\", \"Remove image\"); dropping on the preview is a shortcut.",
+    "A refused file is named in the error with the reason."
+  ],
+  "example": "<ImageUpload label=\"Team logo\" value={logo} onChange={setLogo} maxSize={2 * 1024 * 1024} hint=\"PNG or JPEG, square, up to 2 MB.\" />",
+  "mistake": "// The preview has no alt text, so a screen reader hears only \"image\".\n<img src={preview} />"
+}

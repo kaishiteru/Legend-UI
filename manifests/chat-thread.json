@@ -1,0 +1,40 @@
+{
+  "name": "ChatThread",
+  "purpose": "The transcript of a conversation: ChatMessages in order, newest last.",
+  "category": "AI",
+  "import": "import { ChatThread } from '@legend-ui/react';",
+  "source": "packages/react/src/Chat.tsx",
+  "add": "npx legend-ui add chat",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the conversation for screen readers."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "ChatMessages, oldest first."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Around the ChatMessages of an assistant panel or a support thread."
+  ],
+  "whenNotToUse": [
+    "A feed of events that nobody replies to. Use a NotificationList."
+  ],
+  "accessibility": [
+    "A `log` region: new messages are announced politely, without moving focus.",
+    "Messages share one left edge; who wrote each one is written in its head, not shown by which side it sits on."
+  ],
+  "example": "<ChatThread label=\"Ask about this resource\">\n  <ChatMessage name=\"Priya Raman\">Who created vol-0a31f2?</ChatMessage>\n  <ChatMessage kind=\"ai\" name=\"Assistant\" sources={[{ label: 'CloudTrail, 3 March' }]}>Dana Okafor created it on 3 March.</ChatMessage>\n</ChatThread>",
+  "mistake": "// Bubbles on both sides: two left edges, and who said what is told by position alone.\n<div style={{ textAlign: 'right' }}>{message}</div>"
+}

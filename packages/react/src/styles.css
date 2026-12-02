@@ -7,17 +7,21 @@
 @import './Button.css';
 @import './ButtonGroup.css';
 @import './Card.css';
+@import './Chat.css';
 @import './Checkbox.css';
+@import './DatePicker.css';
 @import './DitherBackdrop.css';
 @import './Divider.css';
 @import './DonutChart.css';
 @import './Field.css';
 @import './FileCard.css';
+@import './FileUpload.css';
 @import './Hero.css';
 @import './Meter.css';
 @import './Metric.css';
 @import './Note.css';
 @import './Notification.css';
+@import './OtpInput.css';
 @import './Page.css';
 @import './Radio.css';
 @import './Row.css';
@@ -27,6 +31,7 @@
 @import './SelectionBar.css';
 @import './Sheet.css';
 @import './SideNav.css';
+@import './Slider.css';
 @import './Sparkline.css';
 @import './StatusSheet.css';
 @import './StatusTile.css';
@@ -34,6 +39,7 @@
 @import './Table.css';
 @import './Tabs.css';
 @import './Tag.css';
+@import './TagInput.css';
 @import './Toast.css';
 @import './Toggle.css';
 @import './Tooltip.css';

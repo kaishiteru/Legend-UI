@@ -1,0 +1,87 @@
+{
+  "name": "ChatInput",
+  "purpose": "A message box that grows as you type, with a send button that turns into Stop while an answer is written.",
+  "category": "AI",
+  "import": "import { ChatInput } from '@legend-ui/react';",
+  "source": "packages/react/src/Chat.tsx",
+  "add": "npx legend-ui add chat",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the box. Read by screen readers and shown as the placeholder."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The draft."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Called with the new draft as it is typed."
+    },
+    {
+      "name": "onSend",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Called with the trimmed draft when it is sent. Clear `value` yourself."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "An answer is being written: send turns into Stop."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Stop is pressed."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One line under the box: what the assistant can see, and that it can be wrong."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Small quiet Buttons at the start of the toolbar, such as Attach."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the box and the button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Under a ChatThread, to ask an assistant or reply in a thread.",
+    "`hint` to say what the assistant can see and that it can be wrong.",
+    "`busy` with `onStop` while an answer is being written."
+  ],
+  "whenNotToUse": [
+    "A form field that is not a conversation. Use TextArea."
+  ],
+  "accessibility": [
+    "The label is the textarea's name and its placeholder; it is never only a placeholder.",
+    "Enter sends and Shift+Enter starts a new line. The send button is named \"Send\" and is disabled while the box is empty.",
+    "While `busy`, the button is named \"Stop\" so the answer can be cut short from the keyboard."
+  ],
+  "example": "<ChatInput label=\"Ask about vol-0a31f2\" value={draft} onChange={setDraft} onSend={ask} hint=\"The assistant sees this resource's evidence. It can be wrong.\" />",
+  "mistake": "// No way to stop a long answer, and no hint that the assistant can be wrong.\n<ChatInput label=\"Ask\" value={draft} onChange={setDraft} onSend={ask} busy />"
+}

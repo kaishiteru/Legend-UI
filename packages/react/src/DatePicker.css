@@ -1,0 +1,168 @@
+/* The button looks like a Field, with the calendar icon at its end. */
+.lgd-date-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+  width: 100%;
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-size: var(--lgd-font-size-heading);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lgd-date-picker__trigger:not(:disabled):hover {
+  border-color: var(--lgd-color-fg-strong);
+}
+
+.lgd-date-picker__trigger--empty {
+  color: var(--lgd-color-fg-faint);
+}
+
+.lgd-date-picker__trigger[aria-invalid='true'] {
+  border-color: var(--lgd-color-critical);
+}
+
+.lgd-date-picker__trigger svg {
+  flex: none;
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  color: var(--lgd-color-action-text);
+}
+
+.lgd-date-picker__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Phone first: the calendar rises from the bottom edge, full width, so each day is a 44px target. */
+.lgd-date-picker__dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-bottom: 0;
+  border-radius: var(--lgd-radius-12) var(--lgd-radius-12) 0 0;
+  background: var(--lgd-color-surface);
+  box-shadow: var(--lgd-shadow-float);
+  color: var(--lgd-color-fg);
+}
+
+.lgd-date-picker__dialog::backdrop {
+  background: var(--lgd-color-scrim);
+}
+
+.lgd-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-8) var(--lgd-space-4) var(--lgd-space-16);
+}
+
+.lgd-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-calendar__month {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-heading);
+}
+
+.lgd-calendar__nav {
+  flex: none;
+  width: var(--lgd-size-control);
+  padding: 0;
+}
+
+.lgd-calendar__nav svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.lgd-calendar__grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.lgd-calendar__grid th,
+.lgd-calendar__grid td {
+  padding: 0;
+  text-align: center;
+}
+
+.lgd-calendar__grid th {
+  height: var(--lgd-size-avatar);
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-calendar__day {
+  width: 100%;
+  min-width: var(--lgd-size-control);
+  height: var(--lgd-size-control);
+  padding: 0;
+  border: var(--lgd-border-width) solid transparent;
+  border-radius: var(--lgd-radius-6);
+  background: none;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  cursor: pointer;
+}
+
+.lgd-calendar__day:not([aria-disabled='true']):hover {
+  border-color: var(--lgd-color-fg-strong);
+  background: var(--lgd-color-hover);
+}
+
+/* Today: underlined, so it reads without colour. */
+.lgd-calendar__day[aria-current='date'] {
+  font-weight: var(--lgd-font-weight-name);
+  text-decoration: underline;
+  text-decoration-thickness: var(--lgd-border-width-strong);
+  text-underline-offset: var(--lgd-space-4);
+}
+
+.lgd-calendar__day--selected,
+.lgd-calendar__day--selected:not([aria-disabled='true']):hover {
+  border-color: var(--lgd-color-action);
+  background: var(--lgd-color-action);
+  color: var(--lgd-color-on-action);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-calendar__day[aria-disabled='true'] {
+  color: var(--lgd-color-fg-faint);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* From tablet up: a small panel hanging under the button. Nothing dims the page. */
+@media (min-width: 48rem) {
+  .lgd-date-picker__dialog {
+    inset: var(--lgd-anchor-top, 0) auto auto var(--lgd-anchor-left, 0);
+    width: calc(var(--lgd-size-control) * 7 + var(--lgd-space-16) * 2);
+    border-bottom: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+    border-radius: var(--lgd-radius-8);
+  }
+
+  .lgd-date-picker__dialog::backdrop {
+    background: transparent;
+  }
+
+  .lgd-calendar {
+    padding: var(--lgd-space-8) var(--lgd-space-16) var(--lgd-space-16);
+  }
+}

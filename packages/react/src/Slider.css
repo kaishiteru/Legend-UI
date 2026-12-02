@@ -1,0 +1,157 @@
+.lgd-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-slider__value {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+  white-space: nowrap;
+}
+
+/* Plain: a thin outlined track, filled in orange up to the thumb. The input itself is the 44px target. */
+.lgd-slider__input {
+  width: 100%;
+  height: var(--lgd-size-control);
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* The track is as tall as the thumb, so the thumb centres without a margin; the line is a 4px band through its middle. */
+.lgd-slider__input::-webkit-slider-runnable-track {
+  height: var(--lgd-size-check);
+  background: linear-gradient(
+      to right,
+      var(--lgd-color-action) var(--lgd-slider-fill),
+      var(--lgd-color-border-strong) var(--lgd-slider-fill)
+    )
+    center / 100% var(--lgd-border-width-heavy) no-repeat;
+}
+
+.lgd-slider__input::-moz-range-track {
+  height: var(--lgd-border-width-heavy);
+  border-radius: var(--lgd-border-width-heavy);
+  background: var(--lgd-color-border-strong);
+}
+
+.lgd-slider__input::-moz-range-progress {
+  height: var(--lgd-border-width-heavy);
+  border-radius: var(--lgd-border-width-heavy);
+  background: var(--lgd-color-action);
+}
+
+.lgd-slider__input::-webkit-slider-thumb {
+  width: var(--lgd-size-check);
+  height: var(--lgd-size-check);
+  box-sizing: border-box;
+  border: var(--lgd-border-width-strong) solid var(--lgd-color-action);
+  border-radius: 50%;
+  background: var(--lgd-color-fg-strong);
+  appearance: none;
+  transition: box-shadow var(--lgd-duration-fast);
+}
+
+.lgd-slider__input::-moz-range-thumb {
+  width: var(--lgd-size-check);
+  height: var(--lgd-size-check);
+  box-sizing: border-box;
+  border: var(--lgd-border-width-strong) solid var(--lgd-color-action);
+  border-radius: 50%;
+  background: var(--lgd-color-fg-strong);
+}
+
+.lgd-slider--plain .lgd-slider__input:not(:disabled):hover::-webkit-slider-thumb {
+  box-shadow: var(--lgd-shadow-glow);
+}
+
+.lgd-slider--plain .lgd-slider__input:not(:disabled):hover::-moz-range-thumb {
+  box-shadow: var(--lgd-shadow-glow);
+}
+
+.lgd-slider__input[aria-invalid='true']::-webkit-slider-runnable-track {
+  outline: var(--lgd-border-width) solid var(--lgd-color-critical);
+}
+
+/* Contained: the box is the track. A hatched fill, edged in orange, grows behind the label and value. */
+.lgd-slider__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+  min-height: var(--lgd-size-control);
+  padding: 0 var(--lgd-space-12);
+  overflow: hidden;
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-slider__box--invalid {
+  border-color: var(--lgd-color-critical);
+}
+
+.lgd-slider__box:has(.lgd-slider__input:focus-visible) {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: var(--lgd-border-width-strong);
+}
+
+.lgd-slider__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--lgd-slider-fill);
+  border-right: var(--lgd-border-width-strong) solid var(--lgd-color-action);
+  background: repeating-linear-gradient(-45deg, var(--lgd-color-border) 0 1px, transparent 1px 6px);
+}
+
+.lgd-slider__label {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lgd-slider--contained .lgd-slider__value {
+  position: relative;
+}
+
+/* The real input lies over the whole box, unseen, so dragging anywhere on the box moves the value. */
+.lgd-slider--contained .lgd-slider__input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.lgd-slider--contained .lgd-slider__input::-webkit-slider-thumb {
+  width: var(--lgd-border-width-strong);
+  height: var(--lgd-size-control);
+  appearance: none;
+}
+
+.lgd-slider--contained .lgd-slider__input::-moz-range-thumb {
+  width: var(--lgd-border-width-strong);
+  height: var(--lgd-size-control);
+}
+
+.lgd-slider--contained:not(.lgd-slider--disabled) .lgd-slider__box:hover {
+  border-color: var(--lgd-color-fg-strong);
+}
+
+.lgd-slider--disabled {
+  opacity: 0.5;
+}
+
+.lgd-slider--disabled .lgd-slider__input {
+  cursor: not-allowed;
+}

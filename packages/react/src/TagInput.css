@@ -1,0 +1,56 @@
+/* The box wraps: tags first, then the text input, which takes what room is left on the line. */
+.lgd-tag-input__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-tag-input__box--invalid {
+  border-color: var(--lgd-color-critical);
+}
+
+.lgd-tag-input__box:has(.lgd-tag-input__input:focus-visible) {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: var(--lgd-border-width-strong);
+}
+
+.lgd-tag-input__tags {
+  display: contents;
+  padding: 0;
+  list-style: none;
+}
+
+.lgd-tag-input__tags > li {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* At least a short word's room, else it moves to its own line. */
+.lgd-tag-input__input {
+  flex: 1 1 calc(var(--lgd-size-lead) + var(--lgd-space-32));
+  min-width: 0;
+  min-height: var(--lgd-size-avatar-sm);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-size: var(--lgd-font-size-heading);
+}
+
+.lgd-tag-input__input::placeholder {
+  color: var(--lgd-color-fg-faint);
+  opacity: 1;
+}
+
+.lgd-tag-input--disabled {
+  opacity: 0.5;
+}

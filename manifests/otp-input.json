@@ -1,0 +1,93 @@
+{
+  "name": "OtpInput",
+  "purpose": "A one-time code typed into a row of boxes, one character each.",
+  "category": "Inputs",
+  "import": "import { OtpInput } from '@legend-ui/react';",
+  "source": "packages/react/src/OtpInput.tsx",
+  "add": "npx legend-ui add otp-input",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the code. Always shown."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The characters typed so far."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Called with the new value on every change."
+    },
+    {
+      "name": "onComplete",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called once with the full code when the last character is typed or pasted."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "required": false,
+      "default": "6",
+      "description": "How many characters the code has."
+    },
+    {
+      "name": "kind",
+      "type": "'numeric' | 'text'",
+      "required": false,
+      "default": "numeric",
+      "description": "`numeric` takes digits only and shows a number pad on phones."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the boxes: where the code was sent."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the input, for example while the code is checked."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "kind": [
+      "numeric",
+      "text"
+    ]
+  },
+  "whenToUse": [
+    "Verification and sign-in codes sent by email, text or an authenticator app.",
+    "`onComplete` to check the code as soon as the last character is in, without a submit button."
+  ],
+  "whenNotToUse": [
+    "Passwords or anything long-lived. Use a Field with `type=\"password\"`.",
+    "Codes longer than eight characters. Use a Field, so people can see the whole value."
+  ],
+  "accessibility": [
+    "One real input sits under the boxes, so paste, autofill from a text message and screen readers all see a single field.",
+    "`autocomplete=\"one-time-code\"` lets phones offer the code from a text message.",
+    "The boxes draw what is typed; the one being typed into has the focus ring."
+  ],
+  "example": "<OtpInput label=\"Verification code\" value={code} onChange={setCode} onComplete={verify} hint=\"Sent to d.okafor@example.com.\" />",
+  "mistake": "// Six separate inputs: paste and autofill break, and a screen reader hears six unnamed fields.\n{[0, 1, 2, 3, 4, 5].map((i) => <input key={i} maxLength={1} />)}"
+}

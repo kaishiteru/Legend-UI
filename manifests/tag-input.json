@@ -1,0 +1,86 @@
+{
+  "name": "TagInput",
+  "purpose": "A field that turns typed words into removable Tags.",
+  "category": "Inputs",
+  "import": "import { TagInput } from '@legend-ui/react';",
+  "source": "packages/react/src/TagInput.tsx",
+  "add": "npx legend-ui add tag-input",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the field. Always shown."
+    },
+    {
+      "name": "value",
+      "type": "ReadonlyArray<string>",
+      "required": true,
+      "description": "The tags."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string[]) => void",
+      "required": true,
+      "description": "Called with the new list after a tag is added or removed."
+    },
+    {
+      "name": "validate",
+      "type": "(tag: string) => string | undefined",
+      "required": false,
+      "description": "Returns why a value can't be added, or nothing to accept it."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "The most tags allowed."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the field. Say how to add a tag."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Shown in the empty input."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the field and every remove button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A short list of free-form values: labels on a resource, email recipients, regions to include.",
+    "`validate` to refuse a value with a reason, such as a malformed email address."
+  ],
+  "whenNotToUse": [
+    "Picking from a known, short list. Use Checkboxes or a Select.",
+    "Values that need colour or a status. Tags are always neutral."
+  ],
+  "accessibility": [
+    "The text input keeps the label as its name; the tags are a list named by the same label.",
+    "Enter or a comma adds the typed value; Backspace in an empty field removes the last tag. Each tag also has its own remove button.",
+    "Every add and remove is announced, and a refused value is explained in the error."
+  ],
+  "example": "<TagInput label=\"Regions\" value={regions} onChange={setRegions} hint=\"Press Enter after each region.\" />",
+  "mistake": "// Nothing tells people how to add a tag, so they type a whole sentence.\n<TagInput label=\"Regions\" value={regions} onChange={setRegions} />"
+}

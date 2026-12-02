@@ -301,6 +301,12 @@ export const tokens = {
     "value": "120px",
     "description": "Width of a gauge Meter"
   },
+  "size.preview": {
+    "type": "dimension",
+    "var": "--lgd-size-preview",
+    "value": "96px",
+    "description": "Side of an ImageUpload preview"
+  },
   "border.width": {
     "type": "dimension",
     "var": "--lgd-border-width",

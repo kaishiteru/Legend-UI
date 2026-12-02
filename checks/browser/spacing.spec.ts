@@ -55,13 +55,18 @@ function audit(): string[] {
   const CONTROLS =
     '.lgd-button, .lgd-segment, .lgd-tab, .lgd-checkbox, .lgd-radio, .lgd-toggle, .lgd-field__input, .lgd-select__input, .lgd-search-bar, ' +
     '.lgd-search-bar__clear, .lgd-accordion-item__trigger, .lgd-breadcrumbs__link, .lgd-side-nav__link, .lgd-tag__remove, button.lgd-status-tile, .lgd-row__link, ' +
-    '.lgd-top-nav__link, .lgd-top-nav__brand, .lgd-tree__item, .lgd-notification__dismiss, .lgd-table__sort';
+    '.lgd-top-nav__link, .lgd-top-nav__brand, .lgd-tree__item, .lgd-notification__dismiss, .lgd-table__sort, ' +
+    '.lgd-slider__input, .lgd-tag-input__box, .lgd-otp__input, .lgd-date-picker__trigger, .lgd-calendar__day, .lgd-chat-input__input';
   const finePointer = matchMedia('(min-width: 48rem) and (pointer: fine)').matches;
   for (const control of scope.querySelectorAll(CONTROLS)) {
     if (!visible(control)) continue;
     // A row's link stretches over the whole row, so measure the row.
     const target = control.classList.contains('lgd-row__link') ? control.closest('.lgd-row')! : control;
     let { width, height } = target.getBoundingClientRect();
+    // The chat box's textarea grows from one line, and a contained slider's input lies inside its box's border:
+    // in both, the box around the control is the target.
+    const box = control.closest('.lgd-chat-input__box, .lgd-slider__box');
+    if (box) ({ width, height } = box.getBoundingClientRect());
     if (control.matches('.lgd-button--sm, .lgd-tag__remove')) {
       const stretch = getComputedStyle(control, '::before');
       width -= parseFloat(stretch.left) + parseFloat(stretch.right);
