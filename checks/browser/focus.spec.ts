@@ -47,21 +47,25 @@ function focused() {
   };
 }
 
-test('every control is reachable by keyboard and shows a focus ring', async ({ page }) => {
-  for (const variant of await variants(page)) {
-    await visit(page, variant);
-    const expected = await page.evaluate(tagControls, CONTROLS);
-    // Start from a known place: nothing focused.
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+// One test per theme, so the two run in parallel and each stays well inside the time limit.
+for (const theme of ['dark', 'light'] as const) {
+  test(`every control is reachable by keyboard and shows a focus ring (${theme})`, async ({ page }) => {
+    for (const variant of await variants(page)) {
+      if (variant.theme !== theme) continue;
+      await visit(page, variant);
+      const expected = await page.evaluate(tagControls, CONTROLS);
+      // Start from a known place: nothing focused.
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
 
-    const reached = new Set<string>();
-    for (let presses = 0; presses < expected + 5 && reached.size < expected; presses += 1) {
-      await page.keyboard.press('Tab');
-      const now = await page.evaluate(focused);
-      if (!now) continue;
-      if (now.control) reached.add(now.control);
-      expect.soft(now.ring, `${variant.label}: ${now.name} shows no focus ring`).toBe(true);
+      const reached = new Set<string>();
+      for (let presses = 0; presses < expected + 5 && reached.size < expected; presses += 1) {
+        await page.keyboard.press('Tab');
+        const now = await page.evaluate(focused);
+        if (!now) continue;
+        if (now.control) reached.add(now.control);
+        expect.soft(now.ring, `${variant.label}: ${now.name} shows no focus ring`).toBe(true);
+      }
+      expect.soft(reached.size, `${variant.label}: Tab reached ${reached.size} of ${expected} controls`).toBe(expected);
     }
-    expect.soft(reached.size, `${variant.label}: Tab reached ${reached.size} of ${expected} controls`).toBe(expected);
-  }
-});
+  });
+}

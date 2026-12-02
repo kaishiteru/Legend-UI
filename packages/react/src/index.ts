@@ -9,7 +9,16 @@ export { Button, LinkButton, type ButtonProps, type LinkButtonProps } from './Bu
 export { ButtonGroup, type ButtonGroupProps } from './ButtonGroup';
 export { Card, type CardProps } from './Card';
 export { niceTicks } from './chart';
-export { ChatInput, ChatMessage, ChatThread, type ChatInputProps, type ChatMessageProps, type ChatThreadProps } from './Chat';
+export {
+  ChatInput,
+  ChatMessage,
+  ChatSuggestions,
+  ChatThread,
+  type ChatInputProps,
+  type ChatMessageProps,
+  type ChatSuggestionsProps,
+  type ChatThreadProps,
+} from './Chat';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ConfirmSheet, type ConfirmSheetProps } from './ConfirmSheet';
 export { DatePicker, fromIsoDate, toIsoDate, type DatePickerProps } from './DatePicker';

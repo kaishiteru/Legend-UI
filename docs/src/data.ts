@@ -23,18 +23,33 @@ export const manifests = Object.values(
 
 const patternFiles = import.meta.glob<string>('../../patterns/*.md', { eager: true, query: '?raw', import: 'default' });
 
-export const patterns = Object.entries(patternFiles)
-  .map(([path, text]) => {
-    const id = path.split('/').pop()!.replace(/\.md$/, '');
+const chatbotFiles = import.meta.glob<string>('../../patterns/chatbot/*.md', { eager: true, query: '?raw', import: 'default' });
+
+/** The chatbot patterns read in the order a chat is built: first the stream, then what people do with an answer. */
+const CHATBOT_ORDER = ['streaming', 'response-refinement', 'chat-artifacts', 'follow-up-chips', 'interrupt-and-resume'];
+export const CHATBOT_GROUP = 'AI · Chatbot';
+
+function readPatterns(files: Record<string, string>, group: string, prefix = '') {
+  return Object.entries(files).map(([path, text]) => {
+    const name = path.split('/').pop()!.replace(/\.md$/, '');
     const parts = text.split(/\r?\n\r?\n/);
     return {
-      id,
-      title: /^# (.+)$/m.exec(text)?.[1] ?? id,
+      id: `${prefix}${name}`,
+      name,
+      group,
+      title: /^# (.+)$/m.exec(text)?.[1] ?? name,
       summary: (parts[1] ?? '').replace(/\s+/g, ' ').trim(),
       body: parts.slice(2).join('\n\n').replace(/## Example[\s\S]*$/, ''),
     };
-  })
-  .sort((a, b) => a.title.localeCompare(b.title));
+  });
+}
+
+const order = (name: string) => (CHATBOT_ORDER.includes(name) ? CHATBOT_ORDER.indexOf(name) : CHATBOT_ORDER.length);
+
+export const patterns = [
+  ...readPatterns(patternFiles, 'Patterns').sort((a, b) => a.title.localeCompare(b.title)),
+  ...readPatterns(chatbotFiles, CHATBOT_GROUP, 'chatbot-').sort((a, b) => order(a.name) - order(b.name) || a.title.localeCompare(b.title)),
+];
 
 /** Category order in the navigation, with the heading shown for each. */
 export const CATEGORIES: ReadonlyArray<{ id: string; heading: string }> = [
@@ -75,7 +90,10 @@ export const navSections: NavSection[] = [
       .filter((manifest) => manifest.category === category.id)
       .map((manifest) => ({ label: manifest.name, href: `#/components/${kebab(manifest.name)}` })),
   })),
-  { heading: 'Patterns', items: patterns.map((pattern) => ({ label: pattern.title, href: `#/patterns/${pattern.id}` })) },
+  ...[CHATBOT_GROUP, 'Patterns'].map((group) => ({
+    heading: group,
+    items: patterns.filter((pattern) => pattern.group === group).map((pattern) => ({ label: pattern.title, href: `#/patterns/${pattern.id}` })),
+  })),
   { heading: 'Proof', items: [{ label: 'Ownership flow', href: '#/proof' }] },
 ];
 

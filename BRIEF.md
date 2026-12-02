@@ -250,6 +250,22 @@ an example, and a pass through every check.
 Not planned: a social button (brand colours break the colour rule) and Versa UI's alternative visual themes.
 Deferred: a colour picker.
 
+## AI patterns roadmap
+
+Patterns for AI products live under "AI" in the docs, one group per kind of product. The first group is the
+chatbot. The list of patterns follows AI UX Playground's chatbot set (aiuxplayground.com/patterns/chatbot); only
+the behaviour is taken from it. The words, the content and the look are Legend's own.
+
+Each pattern ships as a recipe and rules in `patterns/chatbot/`, plus a scripted simulation in
+`patterns/examples/chatbot/` that plays on its docs page with no model behind it. In the checks, a simulation
+rests in its settled state, and people who ask for less motion get every answer whole.
+
+| Step | Theme | Patterns | New kit pieces | State |
+|---|---|---|---|---|
+| 1 | Essentials | Streaming, Response refinement, Chat artifacts, Follow-up chips, Interrupt and resume | `ChatSuggestions`; `ChatMessage` `status` and streaming caret; `useStream` simulation helper | Done |
+| 2 | Steering the conversation | Thread branching, Regeneration carousel, Repair contract, Memory scope toggle | `Pager` | Next |
+| 3 | Organising conversations | History search, Message pinning, Tags and labels, Export, Templates | None expected | Planned |
+
 ## Out of scope for now
 
 - Figma library (after 0.1, generated from the tokens)

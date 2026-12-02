@@ -1,0 +1,55 @@
+{
+  "name": "ChatSuggestions",
+  "purpose": "Suggested next messages, as a short row of chips under an answer or in an empty chat.",
+  "category": "AI",
+  "import": "import { ChatSuggestions } from '@legend-ui/react';",
+  "source": "packages/react/src/Chat.tsx",
+  "add": "npx legend-ui add chat",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the group. Shown above the chips: \"Ask next\"."
+    },
+    {
+      "name": "items",
+      "type": "ReadonlyArray<string>",
+      "required": true,
+      "description": "The messages, each written out in full as it will be sent."
+    },
+    {
+      "name": "onPick",
+      "type": "(item: string) => void",
+      "required": true,
+      "description": "Called with the chosen message."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables every chip, for example while an answer is being written."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Two to four follow-up questions after an answer, so the next turn is one press away.",
+    "Starters in an empty chat, to show what the assistant can be asked."
+  ],
+  "whenNotToUse": [
+    "Actions that change something. A chip only sends a message; a change needs a Button and a person's confirmation.",
+    "More than four. Past that, people stop reading them."
+  ],
+  "accessibility": [
+    "A group named by `label`, which is also shown above the chips.",
+    "Each chip is a button whose name is the full message it sends, so nothing is hidden behind a short label."
+  ],
+  "example": "<ChatSuggestions label=\"Ask next\" items={['Who most likely owns db-replica-7?', 'List them by cost']} onPick={ask} />",
+  "mistake": "// Vague chips: nobody can tell what will be sent.\n<ChatSuggestions label=\"Ask next\" items={['More', 'Why?']} onPick={ask} />"
+}

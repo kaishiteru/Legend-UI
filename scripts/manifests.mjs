@@ -97,13 +97,16 @@ export function buildManifests() {
     out[`manifests/${kebab(manifest.name)}.json`] = `${JSON.stringify(manifest, null, 2)}\n`;
   }
 
-  const patterns = readdirSync(join(root, 'patterns')).filter((file) => file.endsWith('.md')).sort();
-  const patternLines = patterns.map((file) => {
-    const text = readFileSync(join(root, 'patterns', file), 'utf8');
-    const title = /^# (.+)$/m.exec(text)?.[1] ?? file;
-    const summary = clean(text.split(/\r?\n\r?\n/)[1] ?? '');
-    return `- [${title}](patterns/${file}): ${summary}`;
-  });
+  const patternLines = (folder) =>
+    readdirSync(join(root, folder))
+      .filter((file) => file.endsWith('.md'))
+      .sort()
+      .map((file) => {
+        const text = readFileSync(join(root, folder, file), 'utf8');
+        const title = /^# (.+)$/m.exec(text)?.[1] ?? file;
+        const summary = clean(text.split(/\r?\n\r?\n/)[1] ?? '');
+        return `- [${title}](${folder}/${file}): ${summary}`;
+      });
 
   out['llms.txt'] = [
     '# Legend UI',
@@ -126,7 +129,11 @@ export function buildManifests() {
     '',
     '## Patterns',
     '',
-    ...patternLines,
+    ...patternLines('patterns'),
+    '',
+    '## Chatbot patterns',
+    '',
+    ...patternLines('patterns/chatbot'),
     '',
   ].join('\n');
   return out;

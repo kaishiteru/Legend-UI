@@ -5,6 +5,7 @@ import {
   Accordion,
   ChatInput,
   ChatMessage,
+  ChatSuggestions,
   ChatThread,
   DatePicker,
   FileUpload,
@@ -71,6 +72,11 @@ import {
   TreeView,
   type TreeNode,
 } from '@legend-ui/react';
+import { ChatArtifacts } from '../../patterns/examples/chatbot/ChatArtifacts';
+import { FollowUpChips } from '../../patterns/examples/chatbot/FollowUpChips';
+import { InterruptResume } from '../../patterns/examples/chatbot/InterruptResume';
+import { ResponseRefinement } from '../../patterns/examples/chatbot/ResponseRefinement';
+import { Streaming } from '../../patterns/examples/chatbot/Streaming';
 import { AiSuggestion } from '../../patterns/examples/AiSuggestion';
 import { ConfirmOrUndo } from '../../patterns/examples/ConfirmOrUndo';
 import { EmptyAndDone } from '../../patterns/examples/EmptyAndDone';
@@ -88,7 +94,9 @@ export interface Example {
   overlay?: boolean;
   /** Renders a whole page, including its own main landmark and h1. */
   page?: boolean;
-  render: (options: { open: boolean }) => ReactNode;
+  /** A scripted simulation: it plays on its pattern page and rests in its settled state in the checks. */
+  simulated?: boolean;
+  render: (options: { open: boolean; play?: boolean }) => ReactNode;
 }
 
 function ButtonExample() {
@@ -793,6 +801,18 @@ export const examples: Example[] = [
   { id: 'image-upload', title: 'ImageUpload', components: ['ImageUpload'], render: () => <ImageUploadExample /> },
   { id: 'chat', title: 'ChatThread, ChatMessage and ChatInput', components: ['ChatThread', 'ChatMessage', 'ChatInput'], render: () => <ChatExample /> },
   {
+    id: 'chat-suggestions',
+    title: 'ChatSuggestions',
+    components: ['ChatSuggestions'],
+    render: () => (
+      <ChatSuggestions
+        label="Ask next"
+        items={['Who most likely owns db-replica-7?', 'Which one should I look at first?', 'List them by how long they have been unowned.']}
+        onPick={() => {}}
+      />
+    ),
+  },
+  {
     id: 'divider',
     title: 'Divider',
     components: ['Divider'],
@@ -1259,6 +1279,27 @@ export const examples: Example[] = [
   },
   { id: 'pattern-partial-failure', title: 'Partial failure', render: () => <PartialFailure /> },
   { id: 'pattern-empty-and-done', title: 'Empty and done states', render: () => <EmptyAndDone /> },
+  { id: 'pattern-chatbot-streaming', title: 'Streaming', simulated: true, render: ({ play }) => <Streaming play={play} /> },
+  {
+    id: 'pattern-chatbot-response-refinement',
+    title: 'Response refinement',
+    simulated: true,
+    render: ({ play }) => <ResponseRefinement play={play} />,
+  },
+  {
+    id: 'pattern-chatbot-chat-artifacts',
+    title: 'Chat artifacts',
+    simulated: true,
+    overlay: true,
+    render: ({ open, play }) => <ChatArtifacts play={play} initialOpen={open} />,
+  },
+  { id: 'pattern-chatbot-follow-up-chips', title: 'Follow-up chips', simulated: true, render: ({ play }) => <FollowUpChips play={play} /> },
+  {
+    id: 'pattern-chatbot-interrupt-and-resume',
+    title: 'Interrupt and resume',
+    simulated: true,
+    render: ({ play }) => <InterruptResume play={play} />,
+  },
   {
     id: 'proof-ownership',
     title: 'Ownership flow',

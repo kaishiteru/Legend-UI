@@ -132,6 +132,8 @@
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
   font-size: var(--lgd-font-size-heading);
+  /* 16px text needs the taller line, or the empty box overflows by a pixel and shows a scrollbar. */
+  line-height: var(--lgd-line-height-heading);
   resize: none;
 }
 
@@ -168,4 +170,68 @@
 .lgd-chat-input__send svg {
   width: var(--lgd-size-icon);
   height: var(--lgd-size-icon);
+}
+
+/* A word on where the message stands, set apart like a stamp. */
+.lgd-chat-message__status {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  text-transform: uppercase;
+}
+
+/* Streaming: a block caret follows the last word while the answer is written. */
+.lgd-chat-message[aria-busy='true'] .lgd-chat-message__body > p:last-of-type::after {
+  display: inline-block;
+  width: var(--lgd-space-8);
+  height: 1em;
+  background: var(--lgd-color-fg-strong);
+  vertical-align: text-bottom;
+  animation: lgd-chat-caret 1s steps(2, start) infinite;
+  content: '';
+}
+
+@keyframes lgd-chat-caret {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ChatSuggestions: outlined chips, each a whole message. */
+.lgd-chat-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+.lgd-chat-suggestions__label {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  text-transform: uppercase;
+}
+
+.lgd-chat-suggestions__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+}
+
+.lgd-chat-suggestions__list > li {
+  display: flex;
+  max-width: 100%;
+}
+
+.lgd-chat-suggestions__chip {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.lgd-chat-suggestions__chip svg {
+  flex: none;
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  color: var(--lgd-color-fg-faint);
 }

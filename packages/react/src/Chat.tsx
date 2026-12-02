@@ -1,4 +1,4 @@
-import { ArrowUp, Sparkle, Stop } from '@phosphor-icons/react';
+import { ArrowBendDownRight, ArrowUp, Sparkle, Stop } from '@phosphor-icons/react';
 import { useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { AiLabel } from './AiLabel';
 import { Avatar } from './Avatar';
@@ -46,7 +46,8 @@ export function ChatThread({ label, children, className }: ChatThreadProps) {
  * @avoid Letting an AI message decide: it suggests, and a person confirms with a Button outside it.
  * @a11y Each message is an `article`; its head names the writer and the time.
  * @a11y An AI message is marked `data-ai` and shows the AiLabel, so it never reads as a person's words.
- * @a11y While `pending`, the message is `aria-busy` and says it is still being written.
+ * @a11y While `pending`, the message is `aria-busy` and says it is still being written, so a screen reader waits for the whole answer instead of reading every word as it lands.
+ * @use `status` for a word on where it stands when stopped or rewritten: "Paused", "Stopped", "Shorter".
  * @example
  * <ChatMessage kind="ai" name="Assistant" time="09:15" sources={[{ label: 'CloudTrail, 3 March', href: '/evidence/cloudtrail' }]}>
  *   Dana Okafor created vol-0a31f2 on 3 March. Confirm her as owner from the resource page.
@@ -70,17 +71,20 @@ export interface ChatMessageProps {
   /** Where an AI message's facts come from. Shown under it. */
   sources?: ReadonlyArray<{ label: string; href?: string }>;
   /**
-   * An AI answer that is still being written.
+   * An AI answer that is still being written. With text so far, a caret follows the last word.
    * @default false
    */
   pending?: boolean;
+  /** One or two words on where the message stands, when that is not obvious: "Paused", "Stopped", "Shorter". */
+  status?: string;
   /** Small Buttons under the message, such as Copy. */
   actions?: ReactNode;
   className?: string;
 }
 
-export function ChatMessage({ kind = 'person', name, time, children, sources, pending = false, actions, className }: ChatMessageProps) {
+export function ChatMessage({ kind = 'person', name, time, children, sources, pending = false, status, actions, className }: ChatMessageProps) {
   const ai = kind === 'ai';
+  const empty = children === undefined || children === null || children === '';
   return (
     <article
       className={cx('lgd-chat-message', `lgd-chat-message--${kind}`, className)}
@@ -98,10 +102,14 @@ export function ChatMessage({ kind = 'person', name, time, children, sources, pe
         <span className="lgd-chat-message__name">{name}</span>
         {ai ? <AiLabel /> : null}
         {time ? <span className="lgd-chat-message__time lgd-tabular">{time}</span> : null}
+        {status ? <span className="lgd-chat-message__status">{status}</span> : null}
       </div>
       <div className="lgd-chat-message__body">
-        {children}
-        {pending ? <span className="lgd-chat-message__pending">{children ? 'Still writing…' : 'Writing an answer…'}</span> : null}
+        {/* Plain text gets a paragraph, so the caret has a last line to follow. */}
+        {typeof children === 'string' && !empty ? <p>{children}</p> : children}
+        {pending ? (
+          <span className={empty ? 'lgd-chat-message__pending' : 'lgd-visually-hidden'}>{empty ? 'Writing an answer…' : 'Still writing…'}</span>
+        ) : null}
       </div>
       {sources && sources.length > 0 ? (
         <div className="lgd-chat-message__sources">
@@ -115,6 +123,58 @@ export function ChatMessage({ kind = 'person', name, time, children, sources, pe
       ) : null}
       {actions ? <div className="lgd-chat-message__actions">{actions}</div> : null}
     </article>
+  );
+}
+
+/**
+ * @purpose Suggested next messages, as a short row of chips under an answer or in an empty chat.
+ * @category AI
+ * @use Two to four follow-up questions after an answer, so the next turn is one press away.
+ * @use Starters in an empty chat, to show what the assistant can be asked.
+ * @avoid Actions that change something. A chip only sends a message; a change needs a Button and a person's confirmation.
+ * @avoid More than four. Past that, people stop reading them.
+ * @a11y A group named by `label`, which is also shown above the chips.
+ * @a11y Each chip is a button whose name is the full message it sends, so nothing is hidden behind a short label.
+ * @example
+ * <ChatSuggestions label="Ask next" items={['Who most likely owns db-replica-7?', 'List them by cost']} onPick={ask} />
+ * @mistake
+ * // Vague chips: nobody can tell what will be sent.
+ * <ChatSuggestions label="Ask next" items={['More', 'Why?']} onPick={ask} />
+ */
+export interface ChatSuggestionsProps {
+  /** Names the group. Shown above the chips: "Ask next". */
+  label: string;
+  /** The messages, each written out in full as it will be sent. */
+  items: ReadonlyArray<string>;
+  /** Called with the chosen message. */
+  onPick: (item: string) => void;
+  /**
+   * Disables every chip, for example while an answer is being written.
+   * @default false
+   */
+  disabled?: boolean;
+  className?: string;
+}
+
+export function ChatSuggestions({ label, items, onPick, disabled = false, className }: ChatSuggestionsProps) {
+  const labelId = useId();
+  if (items.length === 0) return null;
+  return (
+    <div role="group" aria-labelledby={labelId} className={cx('lgd-chat-suggestions', className)}>
+      <span id={labelId} className="lgd-chat-suggestions__label">
+        {label}
+      </span>
+      <ul className="lgd-chat-suggestions__list">
+        {items.map((item) => (
+          <li key={item}>
+            <Button size="sm" className="lgd-chat-suggestions__chip" disabled={disabled} onClick={() => onPick(item)}>
+              <ArrowBendDownRight aria-hidden="true" />
+              {item}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -173,7 +233,8 @@ export function ChatInput({ label, value, onChange, onSend, busy = false, onStop
     const element = box.current;
     if (!element) return;
     element.style.height = 'auto';
-    element.style.height = `${element.scrollHeight}px`;
+    // Empty, it stays one row high by itself, whichever font has loaded.
+    if (value) element.style.height = `${element.scrollHeight}px`;
   }, [value]);
 
   function send() {

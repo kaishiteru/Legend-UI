@@ -418,11 +418,11 @@ function PatternPage({ id }: { id: string }) {
   const example = exampleById(`pattern-${id}`);
   return (
     <>
-      <PageHead eyebrow="Patterns" title={pattern.title} lede={pattern.summary} />
+      <PageHead eyebrow={pattern.group} title={pattern.title} lede={pattern.summary} />
       {example ? (
-        <Section heading="Working example">
+        <Section heading={example.simulated ? 'Simulation' : 'Working example'}>
           <div key={id} className="docs-stage docs-stage--padded">
-            {example.render({ open: false })}
+            {example.render({ open: false, play: true })}
           </div>
         </Section>
       ) : null}

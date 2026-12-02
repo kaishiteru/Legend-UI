@@ -27,6 +27,9 @@ First release.
   written out, and every refused value says why.
 - **Chat:** ChatThread, ChatMessage and ChatInput. AI messages carry the AiLabel and their sources; every message
   shares one left edge, and the send button turns into Stop while an answer is written.
+- **Chatbot patterns:** a new "AI · Chatbot" group in the docs with five patterns, each a recipe, rules and a
+  scripted simulation that plays without a model: Streaming, Response refinement, Chat artifacts, Follow-up
+  chips, and Interrupt and resume. ChatMessage gains `status` and a caret while `pending`; ChatSuggestions is new.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

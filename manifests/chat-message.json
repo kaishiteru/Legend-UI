@@ -42,7 +42,13 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "An AI answer that is still being written."
+      "description": "An AI answer that is still being written. With text so far, a caret follows the last word."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "description": "One or two words on where the message stands, when that is not obvious: \"Paused\", \"Stopped\", \"Shorter\"."
     },
     {
       "name": "actions",
@@ -64,7 +70,8 @@
   },
   "whenToUse": [
     "Inside a ChatThread. `kind=\"ai\"` for anything a model wrote: it carries the AiLabel and its sources.",
-    "`pending` while an AI answer is still being written."
+    "`pending` while an AI answer is still being written.",
+    "`status` for a word on where it stands when stopped or rewritten: \"Paused\", \"Stopped\", \"Shorter\"."
   ],
   "whenNotToUse": [
     "An AI message with no sources when it states facts. Pass `sources`, so people can check it.",
@@ -73,7 +80,7 @@
   "accessibility": [
     "Each message is an `article`; its head names the writer and the time.",
     "An AI message is marked `data-ai` and shows the AiLabel, so it never reads as a person's words.",
-    "While `pending`, the message is `aria-busy` and says it is still being written."
+    "While `pending`, the message is `aria-busy` and says it is still being written, so a screen reader waits for the whole answer instead of reading every word as it lands."
   ],
   "example": "<ChatMessage kind=\"ai\" name=\"Assistant\" time=\"09:15\" sources={[{ label: 'CloudTrail, 3 March', href: '/evidence/cloudtrail' }]}>\n  Dana Okafor created vol-0a31f2 on 3 March. Confirm her as owner from the resource page.\n</ChatMessage>",
   "mistake": "// An AI answer dressed as a person's message: no label, no sources.\n<ChatMessage name=\"Assistant\">Dana owns it.</ChatMessage>"
