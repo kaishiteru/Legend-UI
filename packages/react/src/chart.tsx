@@ -139,33 +139,36 @@ export function ChartTable({
   head: ReadonlyArray<string>;
   rows: ReadonlyArray<ReadonlyArray<string>>;
 }) {
+  // The table sits inside the hidden box, not on it: a table ignores a 1px width and would push the page wider.
   return (
-    <table className="lgd-visually-hidden">
-      <caption>{label}</caption>
-      <thead>
-        <tr>
-          {head.map((cell, index) => (
-            <th key={`${cell}-${index}`} scope="col">
-              {cell}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, r) => (
-          <tr key={r}>
-            {row.map((cell, c) =>
-              c === 0 ? (
-                <th key={c} scope="row">
-                  {cell}
-                </th>
-              ) : (
-                <td key={c}>{cell}</td>
-              ),
-            )}
+    <div className="lgd-visually-hidden">
+      <table>
+        <caption>{label}</caption>
+        <thead>
+          <tr>
+            {head.map((cell, index) => (
+              <th key={`${cell}-${index}`} scope="col">
+                {cell}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row, r) => (
+            <tr key={r}>
+              {row.map((cell, c) =>
+                c === 0 ? (
+                  <th key={c} scope="row">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={c}>{cell}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

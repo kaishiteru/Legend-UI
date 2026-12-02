@@ -1,0 +1,44 @@
+{
+  "name": "Flow",
+  "purpose": "A workflow drawn as a chain of boxes joined by lines, top to bottom, splitting where a condition has more than one answer.",
+  "category": "AI",
+  "import": "import { Flow } from '@legend-ui/react';",
+  "source": "packages/react/src/Flow.tsx",
+  "add": "npx legend-ui add flow",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the flow for screen readers."
+    },
+    {
+      "name": "nodes",
+      "type": "ReadonlyArray<FlowNode>",
+      "required": true,
+      "description": "The nodes, first to last."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Showing or editing what an agent or an automation does, in order: what starts it, each step, each condition and its branches.",
+    "`action` on a node for the Buttons that move or remove it. The chain is edited with Buttons and the keyboard, not by dragging.",
+    "`mark` on the nodes of one path, to show which way a given case would go."
+  ],
+  "whenNotToUse": [
+    "The live progress of a run. Use RunLog, which writes each step's state.",
+    "A free canvas with nodes placed anywhere. A flow reads top to bottom, at any width."
+  ],
+  "accessibility": [
+    "Nested ordered lists, so a screen reader hears the order, the number of steps and which branch it is in.",
+    "Each node starts with its kind in words (\"Starts when\", \"Then\", \"If\"), and each branch with its answer; the lines are decoration.",
+    "Branches sit side by side when there is room and stack on a phone, in the same reading order."
+  ],
+  "example": "<Flow\n  label=\"Claim an unowned resource\"\n  nodes={[\n    { id: 'scan', kind: 'trigger', label: 'A scan finds a resource with no owner' },\n    { id: 'cost', kind: 'condition', label: 'Does it cost more than $100 a month?', branches: [\n      { label: 'Yes', nodes: [{ id: 'ask', label: 'Ask the suggested owner', tool: 'Slack' }] },\n      { label: 'No', nodes: [{ id: 'archive', label: 'Archive it' }] },\n    ] },\n  ]}\n/>",
+  "mistake": "// A condition with only a \"Yes\" path: nobody can tell what happens otherwise.\n{ id: 'cost', kind: 'condition', label: 'Costs more than $100?', branches: [{ label: 'Yes', nodes: [ask] }] }"
+}

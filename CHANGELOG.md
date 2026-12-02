@@ -35,6 +35,23 @@ First release.
 - **Organising chats:** five more chatbot patterns: Conversation history search, Message pinning, Conversation
   tags and labels, Export conversation (real Markdown and JSON files) and Conversation templates. ChatMessage
   gains `id`, so a control can jump to a message. All fourteen chatbot patterns are now in.
+- **Agent patterns:** a new "AI · Agents" group in the docs, starting with five patterns: Tool use, Autonomy
+  budgets, Human in the loop, Suggest / ask first / act, and Per-action autonomy. The new `RunLog` lists an
+  agent's steps with each state written out and what each tool was asked and gave back. Rule 8 now reads "AI never
+  decides alone": an agent acts only inside limits a person set.
+- **Before an agent acts:** five more agent patterns: Pre-task cost estimate, Sandbox preview, Blast radius,
+  Reversibility marking and Time-delayed execution. All built from existing components.
+- **While an agent runs:** five more: Autonomous mode display, Ambient presence, Escalation thresholds,
+  Checkpoints and restore, and Agent orchestration. The new `AgentStatus` says what an agent is doing in a word,
+  as a bar on the page or a chip in a header.
+- **When an agent goes wrong or hands over:** five more: Error recovery strategies, Self-correction, Human
+  handoff, Context portability and Memory management. ChatMessage gains `kind="colleague"` for another person
+  in the conversation. The AiLabel now has a hairline border.
+- **Building and running agents:** the last seven agent patterns: Workflow builder, Conditional logic and
+  branching, Scheduled tasks, Multi-step forms with AI, Agent performance metrics, Agent versioning and Agent
+  marketplace. The new `Flow` draws a workflow as a chain of boxes that splits at each condition. All 27 agent
+  patterns are now in.
+- **Checks:** the browser checks run against a built copy of the docs, which halves their time.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

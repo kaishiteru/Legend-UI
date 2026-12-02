@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "docs", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "docs", "--port", "4317", "--strictPort"], "port": 4317 }
+    { "name": "docs", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "docs", "--port", "4317", "--strictPort"], "port": 4317 },
+    { "name": "docs-dev", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "docs", "--port", "5173", "--strictPort"], "port": 5173 }
   ]
 }

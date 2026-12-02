@@ -3,6 +3,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--lgd-space-4);
+  /* A hairline box, square like a Tag, so it reads as a label and not as part of the heading. */
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
   font-weight: var(--lgd-font-weight-name);

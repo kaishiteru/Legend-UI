@@ -1,0 +1,145 @@
+/* A hairline runs down the marks, so the run reads as one path. */
+.lgd-run-log {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lgd-run-log__step {
+  position: relative;
+  display: flex;
+  gap: var(--lgd-space-12);
+  padding: 0 0 var(--lgd-space-16);
+}
+
+.lgd-run-log__step:last-child {
+  padding: 0;
+}
+
+.lgd-run-log__step:not(:last-child)::before {
+  position: absolute;
+  top: var(--lgd-size-avatar-sm);
+  bottom: 0;
+  left: calc(var(--lgd-size-avatar-sm) / 2);
+  border-left: var(--lgd-border-width) solid var(--lgd-color-border);
+  content: '';
+}
+
+/* The mark: an outlined square, like the AI mark on a ChatMessage. Its icon and the written state carry the meaning. */
+.lgd-run-log__mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-avatar-sm);
+  height: var(--lgd-size-avatar-sm);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-run-log__mark svg {
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+.lgd-run-log__step--now .lgd-run-log__mark svg {
+  animation: lgd-spin 1s linear infinite;
+}
+
+.lgd-run-log__step--next .lgd-run-log__mark,
+.lgd-run-log__step--skipped .lgd-run-log__mark {
+  border-color: var(--lgd-color-border);
+  color: var(--lgd-color-fg-faint);
+}
+
+.lgd-run-log__step--approval .lgd-run-log__mark {
+  border-color: var(--lgd-color-caution);
+  color: var(--lgd-color-caution);
+}
+
+.lgd-run-log__step--failed .lgd-run-log__mark {
+  border-color: var(--lgd-color-critical);
+  color: var(--lgd-color-critical);
+}
+
+.lgd-run-log__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.lgd-run-log__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+  min-height: var(--lgd-size-avatar-sm);
+}
+
+.lgd-run-log__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-run-log__step--next .lgd-run-log__label,
+.lgd-run-log__step--skipped .lgd-run-log__label {
+  color: var(--lgd-color-fg);
+  font-weight: var(--lgd-font-weight-body);
+}
+
+.lgd-run-log__state {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lgd-run-log__step--now .lgd-run-log__state {
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-run-log__step--approval .lgd-run-log__state {
+  color: var(--lgd-color-caution);
+}
+
+.lgd-run-log__step--failed .lgd-run-log__state {
+  color: var(--lgd-color-critical);
+}
+
+.lgd-run-log__call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  overflow-wrap: anywhere;
+}
+
+.lgd-run-log__tool {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  text-transform: uppercase;
+}
+
+/* What came back: indented under a short rule, like a quoted reading on an instrument. */
+.lgd-run-log__output {
+  padding: 0 0 0 var(--lgd-space-8);
+  border-left: var(--lgd-border-width-strong) solid var(--lgd-color-border-strong);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  overflow-wrap: anywhere;
+}
+
+.lgd-run-log__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-4) 0 0;
+}

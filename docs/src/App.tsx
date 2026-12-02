@@ -93,7 +93,7 @@ function GettingStarted() {
           <LeadList>
             <LeadRow lead="Calm">Colour and chips appear only when something needs doing.</LeadRow>
             <LeadRow lead="Instrument">Outlines, square-ish corners, tabular numbers, one hidden grid.</LeadRow>
-            <LeadRow lead="Honest AI">AI content is labelled, shows its sources and confidence, and never takes the decision.</LeadRow>
+            <LeadRow lead="Honest AI">AI content is labelled and shows its sources and confidence. An agent acts only inside limits a person set.</LeadRow>
             <LeadRow lead="Safe">Confirm what can't be taken back. Offer Undo for what can.</LeadRow>
             <LeadRow lead="Agent friendly">The rules are machine-readable and enforced by checks.</LeadRow>
           </LeadList>

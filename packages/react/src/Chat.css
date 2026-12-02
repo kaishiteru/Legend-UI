@@ -78,6 +78,14 @@
   color: var(--lgd-color-fg-strong);
 }
 
+/* Another person: on the left like the assistant, but boxed like a person, so it never reads as AI text. */
+.lgd-chat-message--colleague .lgd-chat-message__body {
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-8);
+  color: var(--lgd-color-fg-strong);
+}
+
 .lgd-chat-message__pending {
   color: var(--lgd-color-fg-faint);
 }

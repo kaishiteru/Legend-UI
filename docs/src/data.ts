@@ -44,6 +44,40 @@ const CHATBOT_ORDER = [
 ];
 export const CHATBOT_GROUP = 'AI · Chatbot';
 
+const agentFiles = import.meta.glob<string>('../../patterns/agents/*.md', { eager: true, query: '?raw', import: 'default' });
+
+/** The agent patterns start with what an agent may do, before the patterns for watching and correcting it. */
+const AGENTS_ORDER = [
+  'tool-use',
+  'autonomy-budgets',
+  'human-in-the-loop',
+  'autonomy-modes',
+  'per-action-autonomy',
+  'pre-task-cost-estimate',
+  'sandbox-preview',
+  'blast-radius',
+  'reversibility-marking',
+  'time-delayed-execution',
+  'autonomous-mode-display',
+  'ambient-presence',
+  'escalation-thresholds',
+  'checkpoints-and-restore',
+  'agent-orchestration',
+  'error-recovery',
+  'self-correction',
+  'human-handoff',
+  'context-portability',
+  'memory-management',
+  'workflow-builder',
+  'conditional-logic',
+  'scheduled-tasks',
+  'multi-step-forms',
+  'performance-metrics',
+  'agent-versioning',
+  'agent-marketplace',
+];
+export const AGENTS_GROUP = 'AI · Agents';
+
 function readPatterns(files: Record<string, string>, group: string, prefix = '') {
   return Object.entries(files).map(([path, text]) => {
     const name = path.split('/').pop()!.replace(/\.md$/, '');
@@ -59,11 +93,15 @@ function readPatterns(files: Record<string, string>, group: string, prefix = '')
   });
 }
 
-const order = (name: string) => (CHATBOT_ORDER.includes(name) ? CHATBOT_ORDER.indexOf(name) : CHATBOT_ORDER.length);
+const byOrder = (list: string[]) => (a: { name: string; title: string }, b: { name: string; title: string }) => {
+  const place = (name: string) => (list.includes(name) ? list.indexOf(name) : list.length);
+  return place(a.name) - place(b.name) || a.title.localeCompare(b.title);
+};
 
 export const patterns = [
   ...readPatterns(patternFiles, 'Patterns').sort((a, b) => a.title.localeCompare(b.title)),
-  ...readPatterns(chatbotFiles, CHATBOT_GROUP, 'chatbot-').sort((a, b) => order(a.name) - order(b.name) || a.title.localeCompare(b.title)),
+  ...readPatterns(chatbotFiles, CHATBOT_GROUP, 'chatbot-').sort(byOrder(CHATBOT_ORDER)),
+  ...readPatterns(agentFiles, AGENTS_GROUP, 'agents-').sort(byOrder(AGENTS_ORDER)),
 ];
 
 /** Category order in the navigation, with the heading shown for each. */
@@ -105,7 +143,7 @@ export const navSections: NavSection[] = [
       .filter((manifest) => manifest.category === category.id)
       .map((manifest) => ({ label: manifest.name, href: `#/components/${kebab(manifest.name)}` })),
   })),
-  ...[CHATBOT_GROUP, 'Patterns'].map((group) => ({
+  ...[CHATBOT_GROUP, AGENTS_GROUP, 'Patterns'].map((group) => ({
     heading: group,
     items: patterns.filter((pattern) => pattern.group === group).map((pattern) => ({ label: pattern.title, href: `#/patterns/${pattern.id}` })),
   })),

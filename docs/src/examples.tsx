@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Accordion,
+  AgentStatus,
   ChatInput,
   ChatMessage,
   ChatSuggestions,
@@ -12,6 +13,7 @@ import {
   ImageUpload,
   OtpInput,
   Pager,
+  RunLog,
   Slider,
   TagInput,
   formatBytes,
@@ -37,6 +39,7 @@ import {
   DitherBackdrop,
   Divider,
   Field,
+  Flow,
   Hero,
   LinkButton,
   Notification,
@@ -73,6 +76,33 @@ import {
   TreeView,
   type TreeNode,
 } from '@legend-ui/react';
+import { AmbientPresence } from '../../patterns/examples/agents/AmbientPresence';
+import { AutonomousMode } from '../../patterns/examples/agents/AutonomousMode';
+import { AutonomyBudget } from '../../patterns/examples/agents/AutonomyBudget';
+import { AutonomyModes } from '../../patterns/examples/agents/AutonomyModes';
+import { BlastRadius } from '../../patterns/examples/agents/BlastRadius';
+import { Checkpoints } from '../../patterns/examples/agents/Checkpoints';
+import { ConditionalLogic } from '../../patterns/examples/agents/ConditionalLogic';
+import { ContextPortability } from '../../patterns/examples/agents/ContextPortability';
+import { CostEstimate } from '../../patterns/examples/agents/CostEstimate';
+import { ErrorRecovery } from '../../patterns/examples/agents/ErrorRecovery';
+import { EscalationThresholds } from '../../patterns/examples/agents/EscalationThresholds';
+import { HumanHandoff } from '../../patterns/examples/agents/HumanHandoff';
+import { HumanInTheLoop } from '../../patterns/examples/agents/HumanInTheLoop';
+import { Marketplace } from '../../patterns/examples/agents/Marketplace';
+import { MemoryManagement } from '../../patterns/examples/agents/MemoryManagement';
+import { MultiStepForm } from '../../patterns/examples/agents/MultiStepForm';
+import { Orchestration } from '../../patterns/examples/agents/Orchestration';
+import { PerActionAutonomy } from '../../patterns/examples/agents/PerActionAutonomy';
+import { PerformanceMetrics } from '../../patterns/examples/agents/PerformanceMetrics';
+import { ReversibilityMarking } from '../../patterns/examples/agents/ReversibilityMarking';
+import { SandboxPreview } from '../../patterns/examples/agents/SandboxPreview';
+import { ScheduledTasks } from '../../patterns/examples/agents/ScheduledTasks';
+import { SelfCorrection } from '../../patterns/examples/agents/SelfCorrection';
+import { TimeDelayed } from '../../patterns/examples/agents/TimeDelayed';
+import { ToolUse } from '../../patterns/examples/agents/ToolUse';
+import { Versioning } from '../../patterns/examples/agents/Versioning';
+import { WorkflowBuilder } from '../../patterns/examples/agents/WorkflowBuilder';
 import { ChatArtifacts } from '../../patterns/examples/chatbot/ChatArtifacts';
 import { ConversationTags } from '../../patterns/examples/chatbot/ConversationTags';
 import { ConversationTemplates } from '../../patterns/examples/chatbot/ConversationTemplates';
@@ -815,6 +845,66 @@ export const examples: Example[] = [
   { id: 'select', title: 'Select', components: ['Select'], render: () => <SelectExample /> },
   { id: 'search-bar', title: 'SearchBar', components: ['SearchBar'], render: () => <SearchBarExample /> },
   { id: 'tag', title: 'Tag', components: ['Tag'], render: () => <TagExample /> },
+  {
+    id: 'agent-status',
+    title: 'AgentStatus',
+    components: ['AgentStatus'],
+    render: () => (
+      <div className="docs-stack">
+        <AgentStatus label="Ops agent" state="working" stateLabel="Working without asking" action={<Button size="sm">Stop</Button>}>
+          Asking the owners of unowned resources. 12 of 42 done. It will not ask before each one.
+        </AgentStatus>
+        <AgentStatus label="Ops agent" state="waiting" action={<Button size="sm">Review</Button>}>
+          Waiting for you to approve a message to Dana Okafor.
+        </AgentStatus>
+        <div>
+          <AgentStatus size="sm" label="Ops agent" state="idle">
+            Not running. Its last run finished at 09:40.
+          </AgentStatus>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'flow',
+    title: 'Flow',
+    components: ['Flow'],
+    render: () => (
+      <Flow
+        label="Deal with a long-unowned resource"
+        nodes={[
+          { id: 'trigger', kind: 'trigger', label: 'A resource has had no owner for 30 days' },
+          {
+            id: 'cost',
+            kind: 'condition',
+            label: 'Does it cost more than $100 a month?',
+            branches: [
+              { label: 'Yes', nodes: [{ id: 'ask', label: 'Ask the suggested owner', tool: 'Slack' }] },
+              { label: 'No', nodes: [{ id: 'archive', label: 'Archive it', detail: 'Can be restored for 30 days.' }] },
+            ],
+          },
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'run-log',
+    title: 'RunLog',
+    components: ['RunLog'],
+    render: () => (
+      <Card>
+        <RunLog
+          label="Claim vol-0a31f2"
+          steps={[
+            { id: 'find', label: 'Find who created it', state: 'done', tool: 'CloudTrail', input: 'resource = vol-0a31f2', output: 'd.okafor, 3 March' },
+            { id: 'draft', label: 'Draft a note asking her to confirm', state: 'now' },
+            { id: 'send', label: 'Send the note to Dana Okafor', state: 'approval', action: <Button size="sm">Approve</Button> },
+            { id: 'record', label: 'Record that she was asked', state: 'next' },
+          ]}
+        />
+      </Card>
+    ),
+  },
   { id: 'pager', title: 'Pager', components: ['Pager'], render: () => <PagerExample /> },
   { id: 'slider', title: 'Slider', components: ['Slider'], render: () => <SliderExample /> },
   { id: 'tag-input', title: 'TagInput', components: ['TagInput'], render: () => <TagInputExample /> },
@@ -1351,6 +1441,50 @@ export const examples: Example[] = [
     title: 'Conversation templates',
     simulated: true,
     render: ({ play }) => <ConversationTemplates play={play} />,
+  },
+  { id: 'pattern-agents-tool-use', title: 'Tool use', simulated: true, render: ({ play }) => <ToolUse play={play} /> },
+  { id: 'pattern-agents-autonomy-budgets', title: 'Autonomy budgets', simulated: true, render: ({ play }) => <AutonomyBudget play={play} /> },
+  { id: 'pattern-agents-human-in-the-loop', title: 'Human in the loop', simulated: true, render: ({ play }) => <HumanInTheLoop play={play} /> },
+  { id: 'pattern-agents-autonomy-modes', title: 'Suggest, ask first, act', simulated: true, render: ({ play }) => <AutonomyModes play={play} /> },
+  { id: 'pattern-agents-per-action-autonomy', title: 'Per-action autonomy', simulated: true, render: () => <PerActionAutonomy /> },
+  { id: 'pattern-agents-pre-task-cost-estimate', title: 'Pre-task cost estimate', simulated: true, render: () => <CostEstimate /> },
+  { id: 'pattern-agents-sandbox-preview', title: 'Sandbox preview', simulated: true, render: () => <SandboxPreview /> },
+  { id: 'pattern-agents-blast-radius', title: 'Blast radius', simulated: true, render: () => <BlastRadius /> },
+  {
+    id: 'pattern-agents-reversibility-marking',
+    title: 'Reversibility marking',
+    simulated: true,
+    overlay: true,
+    render: ({ open }) => <ReversibilityMarking initialOpen={open} />,
+  },
+  { id: 'pattern-agents-time-delayed-execution', title: 'Time-delayed execution', simulated: true, render: ({ play }) => <TimeDelayed play={play} /> },
+  { id: 'pattern-agents-autonomous-mode-display', title: 'Autonomous mode display', simulated: true, render: ({ play }) => <AutonomousMode play={play} /> },
+  { id: 'pattern-agents-ambient-presence', title: 'Ambient presence', simulated: true, render: () => <AmbientPresence /> },
+  {
+    id: 'pattern-agents-escalation-thresholds',
+    title: 'Escalation thresholds',
+    simulated: true,
+    render: ({ play }) => <EscalationThresholds play={play} />,
+  },
+  { id: 'pattern-agents-checkpoints-and-restore', title: 'Checkpoints and restore', simulated: true, render: () => <Checkpoints /> },
+  { id: 'pattern-agents-agent-orchestration', title: 'Agent orchestration', simulated: true, render: ({ play }) => <Orchestration play={play} /> },
+  { id: 'pattern-agents-error-recovery', title: 'Error recovery strategies', simulated: true, render: ({ play }) => <ErrorRecovery play={play} /> },
+  { id: 'pattern-agents-self-correction', title: 'Self-correction', simulated: true, render: ({ play }) => <SelfCorrection play={play} /> },
+  { id: 'pattern-agents-human-handoff', title: 'Human handoff', simulated: true, render: ({ play }) => <HumanHandoff play={play} /> },
+  { id: 'pattern-agents-context-portability', title: 'Context portability', simulated: true, render: () => <ContextPortability /> },
+  { id: 'pattern-agents-memory-management', title: 'Memory management', simulated: true, render: () => <MemoryManagement /> },
+  { id: 'pattern-agents-workflow-builder', title: 'Workflow builder', simulated: true, render: () => <WorkflowBuilder /> },
+  { id: 'pattern-agents-conditional-logic', title: 'Conditional logic and branching', simulated: true, render: () => <ConditionalLogic /> },
+  { id: 'pattern-agents-scheduled-tasks', title: 'Scheduled tasks', simulated: true, render: () => <ScheduledTasks /> },
+  { id: 'pattern-agents-multi-step-forms', title: 'Multi-step forms with AI', simulated: true, render: ({ play }) => <MultiStepForm initialStep={play ? 0 : 1} /> },
+  { id: 'pattern-agents-performance-metrics', title: 'Agent performance metrics', simulated: true, render: () => <PerformanceMetrics /> },
+  { id: 'pattern-agents-agent-versioning', title: 'Agent versioning', simulated: true, render: () => <Versioning /> },
+  {
+    id: 'pattern-agents-agent-marketplace',
+    title: 'Agent marketplace',
+    simulated: true,
+    overlay: true,
+    render: ({ open }) => <Marketplace initialOpen={open} />,
   },
   {
     id: 'proof-ownership',

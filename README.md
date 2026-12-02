@@ -4,7 +4,7 @@ A UI kit for tech-focused apps: infrastructure, developer tools, data and AI pro
 
 - **Calm by default.** Colour and chips appear only when something needs doing.
 - **Instrument, not consumer app.** Outlines, square-ish corners, tabular numbers, one hidden grid.
-- **Honest about AI.** AI content is labelled, shows its sources and confidence, and never takes the decision.
+- **Honest about AI.** AI content is labelled and shows its sources and confidence. An agent acts only inside limits a person set.
 - **Safe actions.** Confirm what can't be taken back. Offer Undo for what can.
 - **Agent friendly.** The rules are machine-readable and enforced by checks.
 
@@ -41,11 +41,11 @@ on the `html` element, or on any element, for light.
 |---|---|
 | `tokens/` | `legend.tokens.json`, the one source of truth (W3C Design Tokens format), and its build script |
 | `packages/core` | The tokens as CSS variables (`--lgd-*`), a TypeScript object and flat JSON, plus base styles |
-| `packages/react` | 67 components in 51 files, each with its CSS |
+| `packages/react` | 70 components in 54 files, each with its CSS |
 | `packages/lint` | `eslint-plugin-legend`: six ESLint rules and three Stylelint rules |
 | `packages/cli` | `legend-ui add`, the copy-in installer |
 | `manifests/` | One generated JSON file per component, for agents |
-| `patterns/` | Six recipes with working examples, and in `patterns/chatbot/` fourteen chatbot patterns with scripted simulations |
+| `patterns/` | Six recipes with working examples, and in `patterns/chatbot/` fourteen chatbot patterns and, in `patterns/agents/`, twenty-seven agent patterns, all with scripted simulations |
 | `docs/` | The docs site: left navigation, a page and playground per component, built from the manifests and patterns |
 | `checks/` | Contrast, accessibility, spacing, focus and generated-file checks |
 

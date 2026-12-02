@@ -1,0 +1,131 @@
+/* A chain of outlined boxes. The gap between two boxes holds the line that joins them. */
+.lgd-flow__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-16);
+  min-width: 0;
+}
+
+.lgd-flow__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-16);
+  min-width: 0;
+}
+
+/* The joining line: a hairline dropping from the box above, a fixed distance in from the left edge. */
+.lgd-flow__item + .lgd-flow__item::before {
+  position: absolute;
+  top: calc(var(--lgd-space-16) * -1);
+  left: var(--lgd-space-24);
+  height: var(--lgd-space-16);
+  border-left: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  content: '';
+}
+
+.lgd-flow__node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lgd-space-8) var(--lgd-space-12);
+  padding: var(--lgd-space-12) var(--lgd-space-16);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+}
+
+/* What starts a flow and where it ends are round-cornered, so the two ends read differently from the steps. */
+.lgd-flow__node--trigger,
+.lgd-flow__node--end {
+  border-radius: var(--lgd-radius-12);
+}
+
+/* A condition is drawn with a doubled edge: it is where the flow splits. */
+.lgd-flow__node--condition {
+  border-style: double;
+  border-width: var(--lgd-border-width-heavy);
+}
+
+/* The path being shown: a heavier edge and a written mark, never a colour alone. */
+.lgd-flow__node--marked {
+  border-color: var(--lgd-color-fg-strong);
+  box-shadow: inset 0 0 0 var(--lgd-border-width) var(--lgd-color-fg-strong);
+}
+
+.lgd-flow__text {
+  display: flex;
+  flex: 1 1 calc(var(--lgd-size-lead) * 2);
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.lgd-flow__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-flow__kind {
+  color: var(--lgd-color-fg-faint);
+  text-transform: uppercase;
+}
+
+.lgd-flow__tool {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+  text-transform: uppercase;
+}
+
+.lgd-flow__mark {
+  color: var(--lgd-color-fg-strong);
+  font-weight: var(--lgd-font-weight-name);
+  text-transform: uppercase;
+}
+
+.lgd-flow__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+  overflow-wrap: anywhere;
+}
+
+.lgd-flow__detail {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+.lgd-flow__action {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+}
+
+/* Branches: side by side when there is room, stacked on a phone. Each hangs from a hairline under its answer. */
+.lgd-flow__branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--lgd-size-lead) * 2), 1fr));
+  gap: var(--lgd-space-16);
+}
+
+.lgd-flow__branch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+  padding: var(--lgd-space-8) 0 0;
+  border-top: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+}
+
+.lgd-flow__answer {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-weight: var(--lgd-font-weight-name);
+  text-transform: uppercase;
+}

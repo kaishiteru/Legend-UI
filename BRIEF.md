@@ -15,7 +15,7 @@ tidiness. And the AI agents those teams now build with.
 
 1. **Calm by default.** Colour and chips appear only when something needs doing.
 2. **Instrument, not consumer app.** Outlines, square-ish corners, tabular numbers, one hidden grid.
-3. **Honest about AI.** AI content is labelled, shows its sources and confidence, and never takes the decision.
+3. **Honest about AI.** AI content is labelled and shows its sources and confidence. An agent acts only inside limits a person set.
 4. **Safe actions.** Confirm what can't be taken back. Offer Undo for what can.
 5. **Agent friendly.** The rules are machine-readable and enforced by checks, so an agent can't quietly break them.
 
@@ -180,7 +180,8 @@ Written recipes with working examples, in `patterns/`:
 5. One primary Button per view.
 6. Irreversible action: ConfirmSheet. Reversible action: Toast with Undo.
 7. Label AI-written content with AiLabel, and show its sources.
-8. AI never decides. A person confirms owners, severity and approvals.
+8. AI never decides alone. An agent acts only inside limits a person set. A person approves anything that can't be undone
+   or goes over a limit, and confirms owners and severity.
 9. Build for 320px wide first. Touch targets are at least 44px.
 10. Every interactive element has a visible focus state and an accessible name.
 11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
@@ -266,6 +267,18 @@ rests in its settled state, and people who ask for less motion get every answer 
 | 1 | Essentials | Streaming, Response refinement, Chat artifacts, Follow-up chips, Interrupt and resume | `ChatSuggestions`; `ChatMessage` `status` and streaming caret; `useStream` simulation helper | Done |
 | 2 | Steering the conversation | Thread branching, Regeneration carousel, Repair contract, Memory scope toggle | `Pager` | Done |
 | 3 | Organising conversations | History search, Message pinning, Tags and labels, Export, Templates | `ChatMessage` `id`, for jumping to a message | Done |
+
+The second group is agents, after aiuxplayground.com/patterns/agents, in `patterns/agents/` and
+`patterns/examples/agents/`. An agent acts only inside limits a person set (rule 8), so every pattern shows
+where those limits are and who moves them.
+
+| Step | Theme | Patterns | New kit pieces | State |
+|---|---|---|---|---|
+| 1 | Essentials | Tool use, Autonomy budgets, Human in the loop, Suggest / ask first / act, Per-action autonomy | `RunLog`; `useRun` simulation helper | Done |
+| 2 | Before it acts | Pre-task cost estimate, Sandbox preview, Blast radius, Reversibility marking, Time-delayed execution | None | Done |
+| 3 | While it runs | Autonomous mode display, Ambient presence, Escalation thresholds, Checkpoints and restore, Agent orchestration | `AgentStatus` | Done |
+| 4 | When it goes wrong or hands over | Error recovery, Self-correction, Human handoff, Context portability, Memory management | `ChatMessage` `kind="colleague"`; `useFrames` simulation helper | Done |
+| 5 | Building and running agents | Workflow builder, Conditional logic, Scheduled tasks, Multi-step forms, Performance metrics, Versioning, Marketplace | `Flow`: a chain of steps edited with buttons and the keyboard, not a free canvas | Done |
 
 ## Out of scope for now
 

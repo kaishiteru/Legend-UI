@@ -17,7 +17,8 @@ component you use; `llms.txt` lists them all.
    Check: `legend/destructive-needs-safety`.
 7. Label AI-written content with AiLabel, and show its sources.
    Check: `legend/ai-needs-label`, and the accessibility check looks for a label in every `data-ai` region.
-8. AI never decides. A person confirms owners, severity and approvals.
+8. AI never decides alone. An agent acts only inside limits a person set. A person approves anything that can't be undone
+   or goes over a limit, and confirms owners and severity.
    Check: review. No tool can prove this; the patterns in `patterns/` show how.
 9. Build for 320px wide first. Touch targets are at least 44px.
    Check: the spacing check runs at 320px and measures every control.

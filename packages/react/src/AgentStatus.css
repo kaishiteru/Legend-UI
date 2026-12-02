@@ -1,0 +1,123 @@
+/* A bar with a strong outline: it is the one thing on the screen that says something is acting on its own. */
+.lgd-agent-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lgd-space-8) var(--lgd-space-12);
+  min-width: 0;
+  padding: var(--lgd-space-12) var(--lgd-space-16);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-8);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-agent-status--waiting {
+  border-color: var(--lgd-color-caution);
+}
+
+.lgd-agent-status--failed {
+  border-color: var(--lgd-color-critical);
+}
+
+.lgd-agent-status__mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-avatar-sm);
+  height: var(--lgd-size-avatar-sm);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-agent-status__mark svg {
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+.lgd-agent-status--working .lgd-agent-status__mark svg {
+  animation: lgd-spin 1s linear infinite;
+}
+
+.lgd-agent-status--idle .lgd-agent-status__mark {
+  border-color: var(--lgd-color-border);
+  color: var(--lgd-color-fg-faint);
+}
+
+.lgd-agent-status--waiting .lgd-agent-status__mark {
+  border-color: var(--lgd-color-caution);
+  color: var(--lgd-color-caution);
+}
+
+.lgd-agent-status--failed .lgd-agent-status__mark {
+  border-color: var(--lgd-color-critical);
+  color: var(--lgd-color-critical);
+}
+
+.lgd-agent-status__text {
+  display: flex;
+  flex: 1 1 calc(var(--lgd-size-lead) * 2);
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.lgd-agent-status__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+}
+
+.lgd-agent-status__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-agent-status__state {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lgd-agent-status--waiting .lgd-agent-status__state {
+  color: var(--lgd-color-caution);
+}
+
+.lgd-agent-status--failed .lgd-agent-status__state {
+  color: var(--lgd-color-critical);
+}
+
+.lgd-agent-status__detail {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+.lgd-agent-status__action {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+}
+
+/* The chip: one line, sized to its words, for a header or a side column. */
+.lgd-agent-status--sm {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-4) var(--lgd-space-8);
+  border-radius: var(--lgd-radius-6);
+}
+
+.lgd-agent-status--sm .lgd-agent-status__text {
+  flex: 0 1 auto;
+}
+
+.lgd-agent-status--sm .lgd-agent-status__mark {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  border: 0;
+}

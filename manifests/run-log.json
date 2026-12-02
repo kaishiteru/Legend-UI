@@ -1,0 +1,44 @@
+{
+  "name": "RunLog",
+  "purpose": "The steps of an agent's run, in order, each with its state written out and what its tool was asked and gave back.",
+  "category": "AI",
+  "import": "import { RunLog } from '@legend-ui/react';",
+  "source": "packages/react/src/RunLog.tsx",
+  "add": "npx legend-ui add run-log",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the run for screen readers."
+    },
+    {
+      "name": "steps",
+      "type": "ReadonlyArray<RunStep>",
+      "required": true,
+      "description": "The steps, first to last."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "Showing what an agent did, is doing and will do: tool calls in an answer, a task waiting for approval, a plan before it runs.",
+    "`tool`, `input` and `output` on a step to show a tool call, so the answer built on it can be checked.",
+    "`action` on a step that needs a person: an Approve Button beside the step it approves."
+  ],
+  "whenNotToUse": [
+    "Progress through a form or a wizard. Use Steps.",
+    "A feed of things that happened elsewhere. Use a NotificationList."
+  ],
+  "accessibility": [
+    "An ordered list named by `label`. Every step's state is a written word, never only an icon or a colour.",
+    "The step in progress is marked `aria-current=\"step\"`.",
+    "Yellow marks only a step waiting for a person, and red only a failed one; everything else is neutral."
+  ],
+  "example": "<RunLog\n  label=\"Claim vol-0a31f2\"\n  steps={[\n    { id: 'find', label: 'Find who created it', state: 'done', tool: 'CloudTrail', input: 'resource = vol-0a31f2', output: 'd.okafor, 3 March' },\n    { id: 'send', label: 'Send the note to Dana Okafor', state: 'approval', action: <Button size=\"sm\">Approve</Button> },\n  ]}\n/>",
+  "mistake": "// A spinner and \"Working…\": nobody can tell what the agent is doing or what it has already changed.\n<p>Working…</p>"
+}

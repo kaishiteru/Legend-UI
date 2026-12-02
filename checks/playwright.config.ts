@@ -10,8 +10,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: [['list']],
-  // Each check visits every example, so its time grows with the kit. Six minutes leaves room at about 90 examples.
-  timeout: 360_000,
+  timeout: 180_000,
   use: {
     baseURL: `http://localhost:${PORT}`,
     browserName: 'chromium',
@@ -21,8 +20,9 @@ export default defineConfig({
     reducedMotion: 'reduce',
   },
   webServer: {
-    // --bypass-lock lets the checks run while `npm run docs:dev` is open in another terminal.
-    command: `npx vite docs --port ${PORT} --strictPort --bypass-lock`,
+    // The checks run against a built copy of the docs, not the dev server: each check loads every example, and a
+    // built page loads several times faster. Building first also means the checks never clash with `npm run docs:dev`.
+    command: `npx vite build docs && npx vite preview docs --port ${PORT} --strictPort`,
     cwd: '..',
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,

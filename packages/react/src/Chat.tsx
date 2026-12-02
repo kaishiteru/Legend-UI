@@ -43,6 +43,7 @@ export function ChatThread({ label, children, className }: ChatThreadProps) {
  * @category AI
  * @use Inside a ChatThread. `kind="ai"` for anything a model wrote: it carries the AiLabel and its sources.
  * @use `kind="person"` for what the person using the app wrote: it sits on the right, in a quiet box.
+ * @use `kind="colleague"` for another person in the conversation, such as a support engineer: on the left, in an outlined box, with no AiLabel.
  * @use `pending` while an AI answer is still being written.
  * @avoid An AI message with no sources when it states facts. Pass `sources`, so people can check it.
  * @avoid Letting an AI message decide: it suggests, and a person confirms with a Button outside it.
@@ -63,7 +64,7 @@ export interface ChatMessageProps {
    * Who wrote it.
    * @default "person"
    */
-  kind?: 'person' | 'ai';
+  kind?: 'person' | 'ai' | 'colleague';
   /** The writer's name: a person's full name, or the assistant's. */
   name: string;
   /** When it was sent, as people read it: "09:14". */

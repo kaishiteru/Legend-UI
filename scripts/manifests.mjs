@@ -135,6 +135,10 @@ export function buildManifests() {
     '',
     ...patternLines('patterns/chatbot'),
     '',
+    '## Agent patterns',
+    '',
+    ...patternLines('patterns/agents'),
+    '',
   ].join('\n');
   return out;
 }

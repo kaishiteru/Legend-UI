@@ -30,20 +30,21 @@ test('every AI-written region carries an AiLabel', async ({ page }) => {
   }
 });
 
-test('axe finds no violations in the docs pages', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-  await page.waitForSelector('[data-route]');
-  const routes = await page.evaluate(() => window.__LG_ROUTES__ ?? []);
-  expect(routes.length).toBeGreaterThan(40);
-  for (const theme of ['dark', 'light']) {
+// One test per theme here too: there is a docs page for every component and pattern.
+for (const theme of ['dark', 'light'] as const) {
+  test(`axe finds no violations in the docs pages (${theme})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page.waitForSelector('[data-route]');
+    const routes = await page.evaluate(() => window.__LG_ROUTES__ ?? []);
+    expect(routes.length).toBeGreaterThan(40);
     for (const route of routes) {
       await page.goto(`/?theme=${theme}#/${route}`);
       await page.waitForSelector(`[data-route="${route}"]`);
       expect.soft(await violations(page), `docs ${route} (${theme})`).toEqual([]);
     }
-  }
-});
+  });
+}
 
 test('the docs navigation works on a phone', async ({ page }) => {
   await page.goto('/#/components/button');

@@ -1,0 +1,80 @@
+{
+  "name": "AgentStatus",
+  "purpose": "Says what an agent is doing right now: its name, its state in a word, one line of detail and one way to step in.",
+  "category": "AI",
+  "import": "import { AgentStatus } from '@legend-ui/react';",
+  "source": "packages/react/src/AgentStatus.tsx",
+  "add": "npx legend-ui add agent-status",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the agent: \"Ops agent\"."
+    },
+    {
+      "name": "state",
+      "type": "AgentState",
+      "required": true,
+      "description": "What it is doing."
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "required": false,
+      "description": "Replaces the state's usual word: \"Working without asking\" in place of \"Working\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One line of detail: the task, how far it is, and what it will and won't do unasked."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "One small Button to step in: Stop, Resume or Review."
+    },
+    {
+      "name": "size",
+      "type": "'md' | 'sm'",
+      "required": false,
+      "default": "md",
+      "description": "`sm` is a chip for a header or a side column."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "state": [
+      "working",
+      "waiting",
+      "paused",
+      "idle",
+      "failed"
+    ],
+    "size": [
+      "md",
+      "sm"
+    ]
+  },
+  "whenToUse": [
+    "A bar that stays in view for as long as an agent runs unattended, with Stop as its `action`.",
+    "`size=\"sm\"` beside a header or in a side column, so the agent's state can be seen from any screen. Keep it out of anything that folds away on a phone."
+  ],
+  "whenNotToUse": [
+    "The steps of a run. Use RunLog, and put an AgentStatus above it.",
+    "Decoration. If no agent can act on this screen, show nothing."
+  ],
+  "accessibility": [
+    "A group named by the agent. The state is a written word and is announced when it changes; the detail is not, so a running count does not interrupt.",
+    "Yellow marks only \"Needs you\" and red only \"Failed\". Working is neutral: orange is kept for things you can press.",
+    "In the small size the detail is still read by screen readers."
+  ],
+  "example": "<AgentStatus label=\"Ops agent\" state=\"working\" action={<Button size=\"sm\" onClick={stop}>Stop</Button>}>\n  Asking the owners of unowned resources. 12 of 42 done. It will not ask before each one.\n</AgentStatus>",
+  "mistake": "// A pulsing dot with no words: nobody can tell whether it is working, waiting or stuck.\n<span className=\"dot dot--pulse\" />"
+}
