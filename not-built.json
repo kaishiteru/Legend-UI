@@ -1,19 +1,11 @@
 [
   {
-    "name": "Menu or dropdown menu",
-    "instead": "Put up to two small Buttons on the row, or open a Sheet with the actions"
-  },
-  {
     "name": "Popover",
     "instead": "Use a Tooltip for one line of explanation, or a Sheet for anything with controls"
   },
   {
     "name": "Combobox or autocomplete",
-    "instead": "Use a Select for a short list, or a SearchBar above a RowList for a long one"
-  },
-  {
-    "name": "Command palette",
-    "instead": "Use a SearchBar"
+    "instead": "Use a Select for a short list, a SearchBar above a RowList for a long one, or ChatInput suggestions inside a message box"
   },
   {
     "name": "Modal",

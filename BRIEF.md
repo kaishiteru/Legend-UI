@@ -268,6 +268,16 @@ rests in its settled state, and people who ask for less motion get every answer 
 | 2 | Steering the conversation | Thread branching, Regeneration carousel, Repair contract, Memory scope toggle | `Pager` | Done |
 | 3 | Organising conversations | History search, Message pinning, Tags and labels, Export, Templates | `ChatMessage` `id`, for jumping to a message | Done |
 
+The third group is inputs, after aiuxplayground.com/patterns/input, in `patterns/inputs/` and
+`patterns/examples/inputs/`. Follow-up chips is on that list too; it is already a chatbot pattern and is not built twice.
+
+| Step | Theme | Patterns | New kit pieces | State |
+|---|---|---|---|---|
+| 1 | The composer | Tool switching, Multimodal input, Context chips, Prompt starters, Smart autocomplete | `Menu`, `Kbd`; `ChatInput` `attachments` and `completion` | Done |
+| 2 | Typing shortcuts | Slash commands, Context mentions, Command bar, Predictive type | `CommandBar`; `ChatInput` `suggestions` | Done |
+| 3 | Shaping the text | Magic edit, AI context menu, Tone sliders, Persona selector | None | Done |
+| 4 | Other ways in | Input mode toggle, Voice input (simulated), Gesture input, File upload with AI preview, Batch input processing | `SketchPad`; `useDictation` simulation helper | Done |
+
 The second group is agents, after aiuxplayground.com/patterns/agents, in `patterns/agents/` and
 `patterns/examples/agents/`. An agent acts only inside limits a person set (rule 8), so every pattern shows
 where those limits are and who moves them.

@@ -1,8 +1,9 @@
 import { ArrowBendDownRight, ArrowUp, Sparkle, Stop } from '@phosphor-icons/react';
-import { useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { AiLabel } from './AiLabel';
 import { Avatar } from './Avatar';
 import { Button } from './Button';
+import { Kbd } from './Kbd';
 import { cx } from './cx';
 
 /**
@@ -191,10 +192,14 @@ export function ChatSuggestions({ label, items, onPick, disabled = false, classN
  * @use Under a ChatThread, to ask an assistant or reply in a thread.
  * @use `hint` to say what the assistant can see and that it can be wrong.
  * @use `busy` with `onStop` while an answer is being written.
+ * @use `attachments` for what goes with the message, and `completion` to offer the rest of a word or sentence.
+ * @use `suggestions` for a list to choose from while typing: commands after "/", or things to mention after "@".
  * @avoid A form field that is not a conversation. Use TextArea.
  * @a11y The label is the textarea's name and its placeholder; it is never only a placeholder.
  * @a11y Enter sends and Shift+Enter starts a new line. The send button is named "Send" and is disabled while the box is empty.
  * @a11y While `busy`, the button is named "Stop" so the answer can be cut short from the keyboard.
+ * @a11y A list of suggestions is announced with its count. The arrow keys move through it while focus stays in the text, Enter or Tab chooses, and Escape closes it; while it is open, Enter does not send.
+ * @a11y A completion is announced when it appears. Tab accepts it only while one is shown; otherwise Tab moves on as usual, so the box is never a keyboard trap. Escape dismisses it.
  * @example
  * <ChatInput label="Ask about vol-0a31f2" value={draft} onChange={setDraft} onSend={ask} hint="The assistant sees this resource's evidence. It can be wrong." />
  * @mistake
@@ -221,6 +226,23 @@ export interface ChatInputProps {
   hint?: ReactNode;
   /** Small quiet Buttons at the start of the toolbar, such as Attach. */
   actions?: ReactNode;
+  /** What is going with the message, shown above the text: Tags for sources, FileCards for files. Each one removable. */
+  attachments?: ReactNode;
+  /** Text offered after what is typed, shown faint at the caret. Tab adds it; typing on ignores it. */
+  completion?: string;
+  /** Called when Escape is pressed while a completion is shown. Stop offering it. */
+  onCompletionDismiss?: () => void;
+  /** Things to choose from while typing, such as commands after "/" or sources after "@". Shown as a list above the text. */
+  suggestions?: ReadonlyArray<{ id: string; label: string; detail?: string }>;
+  /**
+   * Names the list of suggestions: "Commands", "Mention".
+   * @default "Suggestions"
+   */
+  suggestionsLabel?: string;
+  /** Called with the chosen suggestion's id. Change `value` yourself, and clear `suggestions`. */
+  onSuggestionPick?: (id: string) => void;
+  /** Called when Escape is pressed while the list is shown. Clear `suggestions`. */
+  onSuggestionsDismiss?: () => void;
   /**
    * Disables the box and the button.
    * @default false
@@ -229,26 +251,84 @@ export interface ChatInputProps {
   className?: string;
 }
 
-export function ChatInput({ label, value, onChange, onSend, busy = false, onStop, hint, actions, disabled = false, className }: ChatInputProps) {
+export function ChatInput({
+  label,
+  value,
+  onChange,
+  onSend,
+  busy = false,
+  onStop,
+  hint,
+  actions,
+  attachments,
+  completion,
+  onCompletionDismiss,
+  suggestions,
+  suggestionsLabel = 'Suggestions',
+  onSuggestionPick,
+  onSuggestionsDismiss,
+  disabled = false,
+  className,
+}: ChatInputProps) {
   const inputId = useId();
   const hintId = useId();
+  const completionId = useId();
+  const listId = useId();
+  const options = suggestions && !busy && !disabled ? suggestions : [];
+  const [active, setActive] = useState(0);
+  // A new list starts on its first option.
+  const listKey = options.map((option) => option.id).join('|');
+  useEffect(() => setActive(0), [listKey]);
+  const at = Math.min(active, options.length - 1);
   const box = useRef<HTMLTextAreaElement>(null);
+  const ghost = useRef<HTMLDivElement>(null);
   const ready = value.trim().length > 0 && !busy && !disabled;
+  // A list of suggestions and a completion would both want Tab, so the list wins while it is open.
+  const offered = completion && !busy && !disabled && options.length === 0 ? completion : '';
 
-  // Grows with the text, up to the cap set in CSS; after that it scrolls.
+  // Grows with the text, up to the cap set in CSS; after that it scrolls. A completion can add a line of its own.
   useLayoutEffect(() => {
     const element = box.current;
     if (!element) return;
     element.style.height = 'auto';
     // Empty, it stays one row high by itself, whichever font has loaded.
-    if (value) element.style.height = `${element.scrollHeight}px`;
-  }, [value]);
+    if (value) element.style.height = `${Math.max(element.scrollHeight, ghost.current?.scrollHeight ?? 0)}px`;
+  }, [value, offered]);
 
   function send() {
     if (ready) onSend(value.trim());
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    // While the list is open, the arrow keys move through it, Enter or Tab picks, and Escape closes it.
+    if (options.length > 0) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        setActive((at + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length);
+        return;
+      }
+      if ((event.key === 'Enter' || event.key === 'Tab') && !event.shiftKey && !event.nativeEvent.isComposing) {
+        event.preventDefault();
+        onSuggestionPick?.(options[at].id);
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onSuggestionsDismiss?.();
+        return;
+      }
+    }
+    // Tab takes the completion only while one is shown and the caret is at the end. Otherwise Tab moves on as usual.
+    if (offered && event.key === 'Tab' && !event.shiftKey && event.currentTarget.selectionStart === value.length) {
+      event.preventDefault();
+      onChange(value + offered);
+      return;
+    }
+    if (offered && event.key === 'Escape') {
+      event.preventDefault();
+      onCompletionDismiss?.();
+      return;
+    }
     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       event.preventDefault();
       send();
@@ -258,24 +338,65 @@ export function ChatInput({ label, value, onChange, onSend, busy = false, onStop
   return (
     <div className={cx('lgd-field lgd-chat-input', className)}>
       <div className={cx('lgd-chat-input__box', disabled && 'lgd-chat-input__box--disabled')}>
+        {attachments ? <div className="lgd-chat-input__attachments">{attachments}</div> : null}
         <label htmlFor={inputId} className="lgd-visually-hidden">
           {label}
         </label>
-        <textarea
-          ref={box}
-          id={inputId}
-          rows={1}
-          className="lgd-chat-input__input"
-          value={value}
-          placeholder={label}
-          disabled={disabled}
-          enterKeyHint="send"
-          aria-describedby={hint ? hintId : undefined}
-          onChange={(event) => onChange(event.target.value)}
-          onKeyDown={handleKeyDown}
-        />
+        {options.length > 0 ? (
+          <ul id={listId} role="listbox" aria-label={suggestionsLabel} className="lgd-chat-input__options">
+            {options.map((option, index) => (
+              <li
+                key={option.id}
+                id={`${listId}-${index}`}
+                role="option"
+                aria-selected={index === at}
+                className={cx('lgd-chat-input__option', index === at && 'lgd-chat-input__option--active')}
+                // The pointer picks without taking focus from the text.
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => onSuggestionPick?.(option.id)}
+              >
+                <span className="lgd-chat-input__option-label">{option.label}</span>
+                {option.detail ? <span className="lgd-chat-input__option-detail">{option.detail}</span> : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="lgd-chat-input__text">
+          {/* The completion is drawn behind the textarea, after an unseen copy of what is typed, so it sits at the caret. */}
+          {offered ? (
+            <div ref={ghost} className="lgd-chat-input__ghost" aria-hidden="true">
+              <span className="lgd-chat-input__typed">{value}</span>
+              {offered}
+            </div>
+          ) : null}
+          <textarea
+            ref={box}
+            id={inputId}
+            rows={1}
+            className="lgd-chat-input__input"
+            value={value}
+            placeholder={label}
+            disabled={disabled}
+            enterKeyHint="send"
+            aria-describedby={[offered ? completionId : null, hint ? hintId : null].filter(Boolean).join(' ') || undefined}
+            aria-autocomplete={options.length > 0 ? 'list' : undefined}
+            aria-controls={options.length > 0 ? listId : undefined}
+            aria-activedescendant={options.length > 0 ? `${listId}-${at}` : undefined}
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+        </div>
         <div className="lgd-chat-input__bar">
-          {actions ? <div className="lgd-chat-input__actions">{actions}</div> : null}
+          {actions || offered ? (
+            <div className="lgd-chat-input__actions">
+              {actions}
+              {offered ? (
+                <span className="lgd-chat-input__accept" aria-hidden="true">
+                  <Kbd>Tab</Kbd> to accept
+                </span>
+              ) : null}
+            </div>
+          ) : null}
           {busy ? (
             <Button size="sm" className="lgd-chat-input__send" aria-label="Stop" disabled={!onStop} onClick={onStop}>
               <Stop weight="fill" aria-hidden="true" />
@@ -292,6 +413,15 @@ export function ChatInput({ label, value, onChange, onSend, busy = false, onStop
           {hint}
         </p>
       ) : null}
+      {/* Said once when a completion appears, and tied to the box so it is heard again on focus. */}
+      <span id={completionId} className="lgd-visually-hidden" aria-live="polite">
+        {offered ? `Suggestion: ${(value + offered).trim()}. Press Tab to accept, Escape to dismiss.` : ''}
+      </span>
+      <span className="lgd-visually-hidden" aria-live="polite">
+        {options.length > 0
+          ? `${suggestionsLabel}: ${options.length} ${options.length === 1 ? 'choice' : 'choices'}. Arrow keys to move, Enter to choose, Escape to close.`
+          : ''}
+      </span>
     </div>
   );
 }

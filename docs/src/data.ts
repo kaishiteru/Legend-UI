@@ -44,6 +44,31 @@ const CHATBOT_ORDER = [
 ];
 export const CHATBOT_GROUP = 'AI · Chatbot';
 
+const inputFiles = import.meta.glob<string>('../../patterns/inputs/*.md', { eager: true, query: '?raw', import: 'default' });
+
+/** The input patterns start with the message box itself, before the shortcuts and the other ways in. */
+const INPUTS_ORDER = [
+  'tool-switching',
+  'multimodal-input',
+  'context-chips',
+  'prompt-starters',
+  'smart-autocomplete',
+  'slash-commands',
+  'context-mentions',
+  'predictive-type',
+  'command-bar',
+  'magic-edit',
+  'ai-context-menu',
+  'tone-sliders',
+  'persona-selector',
+  'input-mode-toggle',
+  'voice-input',
+  'gesture-input',
+  'file-upload-with-ai-preview',
+  'batch-input-processing',
+];
+export const INPUTS_GROUP = 'AI · Inputs';
+
 const agentFiles = import.meta.glob<string>('../../patterns/agents/*.md', { eager: true, query: '?raw', import: 'default' });
 
 /** The agent patterns start with what an agent may do, before the patterns for watching and correcting it. */
@@ -101,6 +126,7 @@ const byOrder = (list: string[]) => (a: { name: string; title: string }, b: { na
 export const patterns = [
   ...readPatterns(patternFiles, 'Patterns').sort((a, b) => a.title.localeCompare(b.title)),
   ...readPatterns(chatbotFiles, CHATBOT_GROUP, 'chatbot-').sort(byOrder(CHATBOT_ORDER)),
+  ...readPatterns(inputFiles, INPUTS_GROUP, 'inputs-').sort(byOrder(INPUTS_ORDER)),
   ...readPatterns(agentFiles, AGENTS_GROUP, 'agents-').sort(byOrder(AGENTS_ORDER)),
 ];
 
@@ -143,7 +169,7 @@ export const navSections: NavSection[] = [
       .filter((manifest) => manifest.category === category.id)
       .map((manifest) => ({ label: manifest.name, href: `#/components/${kebab(manifest.name)}` })),
   })),
-  ...[CHATBOT_GROUP, AGENTS_GROUP, 'Patterns'].map((group) => ({
+  ...[CHATBOT_GROUP, INPUTS_GROUP, AGENTS_GROUP, 'Patterns'].map((group) => ({
     heading: group,
     items: patterns.filter((pattern) => pattern.group === group).map((pattern) => ({ label: pattern.title, href: `#/patterns/${pattern.id}` })),
   })),

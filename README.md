@@ -41,12 +41,12 @@ on the `html` element, or on any element, for light.
 |---|---|
 | `tokens/` | `legend.tokens.json`, the one source of truth (W3C Design Tokens format), and its build script |
 | `packages/core` | The tokens as CSS variables (`--lgd-*`), a TypeScript object and flat JSON, plus base styles |
-| `packages/react` | 72 components in 56 files, each with its CSS |
+| `packages/react` | 76 components in 60 files, each with its CSS |
 | `packages/lint` | `eslint-plugin-legend`: nine ESLint rules and four Stylelint rules |
 | `packages/cli` | `legend-ui add`, the copy-in installer |
 | `manifests/` | One generated JSON file per component, for agents |
 | `decision-map.md` | Every component by the job it does, generated from the manifests, plus what the kit does not have (`not-built.json`) |
-| `patterns/` | Six recipes with working examples, and in `patterns/chatbot/` fourteen chatbot patterns and, in `patterns/agents/`, twenty-seven agent patterns, all with scripted simulations |
+| `patterns/` | Six recipes with working examples, and in `patterns/chatbot/` fourteen chatbot patterns, eighteen input patterns in `patterns/inputs/` and, in `patterns/agents/`, twenty-seven agent patterns, all with scripted simulations |
 | `docs/` | The docs site: left navigation, a page and playground per component, built from the manifests and patterns |
 | `checks/` | Contrast, accessibility, spacing, focus and generated-file checks |
 

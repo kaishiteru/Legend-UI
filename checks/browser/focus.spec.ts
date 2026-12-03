@@ -41,8 +41,8 @@ function focused() {
     : el.dataset.lgControl;
   return {
     control: tagged ?? null,
-    // The ring may sit on a wrapper, as it does for TextArea.
-    ring: ringed(el) || ringed(el.parentElement),
+    // The ring may sit on a wrapper, as it does for TextArea, or on the box around that, as it does for ChatInput.
+    ring: ringed(el) || ringed(el.parentElement) || ringed(el.parentElement?.parentElement ?? null),
     name: `<${el.tagName.toLowerCase()} class="${el.className}">`,
   };
 }

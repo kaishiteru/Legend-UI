@@ -1,0 +1,87 @@
+{
+  "name": "SketchPad",
+  "purpose": "An area to draw on with a finger, a pen or a mouse: a signature, a mark on a picture, a gesture.",
+  "category": "Inputs",
+  "import": "import { SketchPad } from '@legend-ui/react';",
+  "source": "packages/react/src/SketchPad.tsx",
+  "add": "npx legend-ui add sketch-pad",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the pad. Always shown."
+    },
+    {
+      "name": "onChange",
+      "type": "(strokes: Stroke[]) => void",
+      "required": false,
+      "description": "Called with every stroke drawn so far, after each one and after Clear."
+    },
+    {
+      "name": "defaultValue",
+      "type": "ReadonlyArray<Stroke>",
+      "required": false,
+      "description": "Strokes to start with, such as a drawing saved earlier."
+    },
+    {
+      "name": "alternative",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Another way to give the same input without drawing. Shown under the pad."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown behind the drawing: a picture or a layout to mark up."
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "required": false,
+      "default": "Clear",
+      "description": "The Clear button's text."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help that stays visible under the pad."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is wrong and how to fix it. Replaces the hint."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Stops drawing and disables Clear."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A drawn signature, with a typed name beside it as the other way to sign.",
+    "Marking up what is shown behind it, passed as `children`: circling part of a screenshot or a chart."
+  ],
+  "whenNotToUse": [
+    "The only way to give an answer. Drawing can't be done from a keyboard, so always pass `alternative`.",
+    "Text. If it can be typed, use a Field."
+  ],
+  "accessibility": [
+    "The pad is named by `label` and says in words whether anything is drawn. Clear is a real button.",
+    "Drawing needs a pointer, so `alternative` is where the keyboard and screen reader route goes: a Field, a Checkbox or a Menu that gives the same input.",
+    "Lines use the text colour, so they hold their contrast in dark and light."
+  ],
+  "example": "<SketchPad label=\"Signature\" onChange={setStrokes} alternative={<Checkbox label=\"Use my typed name as my signature\" />} />",
+  "mistake": "// A signature pad with no other way to sign: nobody on a keyboard can finish the form.\n<SketchPad label=\"Signature\" onChange={setStrokes} />"
+}

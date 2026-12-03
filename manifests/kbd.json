@@ -1,0 +1,35 @@
+{
+  "name": "Kbd",
+  "purpose": "Shows a key on the keyboard, as a small outlined cap.",
+  "category": "Display",
+  "import": "import { Kbd } from '@legend-ui/react';",
+  "source": "packages/react/src/Kbd.tsx",
+  "add": "npx legend-ui add kbd",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The key's name, as printed on the key: \"Tab\", \"Ctrl\", \"K\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A shortcut beside the thing it does: \"Tab\" next to a suggestion, \"Ctrl\" and \"K\" next to search.",
+    "One Kbd per key. Join keys that are pressed together with a plus written between them."
+  ],
+  "whenNotToUse": [
+    "The only way to do something. Every shortcut also has a button or a menu item.",
+    "Text a person types, such as a command. Use a `code` element or a CodeBlock."
+  ],
+  "accessibility": [
+    "A native `kbd` element, so it is read as a key. Write the key's name out: \"Ctrl\", \"Enter\", \"Tab\", not a symbol alone."
+  ],
+  "example": "<p>Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to search.</p>",
+  "mistake": "// A symbol nobody can read aloud, and no other way to run the command.\n<Kbd>⌘</Kbd>"
+}

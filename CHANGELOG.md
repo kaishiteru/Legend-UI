@@ -61,6 +61,19 @@ First release.
   alone; the brief, scorer and results are in `agent-test/`. What it found is fixed: a new `CodeBlock` (every
   build had made its own), RadioGroup now says when to start with nothing chosen, rule 5 says an open sheet is
   its own view, and `legend/no-unlabelled-part` follows helper components.
+- **Input patterns:** a new "AI · Inputs" group in the docs, starting with the composer: Tool switching, Multimodal
+  input, Context chip management, Prompt starters and Smart autocomplete. New `Menu` (a button that opens a list
+  of actions or choices) and `Kbd` (a keyboard key). ChatInput gains `attachments`, and `completion`: faint text
+  at the caret that Tab accepts.
+- **Typing shortcuts:** four more input patterns: Slash commands, Context mentions, Predictive type and Command
+  bar. New `CommandBar`, a search box in a dialog that finds any place or action. ChatInput gains `suggestions`,
+  a list above the text that the arrow keys move through while focus stays in the box.
+- **Shaping the text:** four more input patterns, all from existing components: Magic edit, AI context menu,
+  Tone sliders and Persona selector.
+- **Other ways in:** the last five input patterns: Input mode toggle, Voice input, Gesture input, File upload with
+  AI preview and Batch input processing. The new `SketchPad` is an area to draw on, for signatures and marking
+  up, with a required other way in for the keyboard. Voice is simulated: no microphone is used. All eighteen
+  input patterns are now in.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

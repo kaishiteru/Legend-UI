@@ -254,3 +254,85 @@
   height: var(--lgd-size-icon);
   color: var(--lgd-color-fg-faint);
 }
+
+/* What goes with the message: a wrapping row of chips and cards above the text. */
+.lgd-chat-input__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+/* The completion: faint text drawn behind the textarea, starting where the typed text ends. */
+.lgd-chat-input__text {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.lgd-chat-input__ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-body);
+  font-size: var(--lgd-font-size-heading);
+  line-height: var(--lgd-line-height-heading);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+.lgd-chat-input__typed {
+  visibility: hidden;
+}
+
+.lgd-chat-input__text .lgd-chat-input__input {
+  position: relative;
+}
+
+.lgd-chat-input__accept {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lgd-space-4);
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Suggestions: a list above the text, inside the box, so it never floats over the page or runs off a phone. */
+.lgd-chat-input__options {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--lgd-size-control) * 5);
+  overflow-y: auto;
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+}
+
+.lgd-chat-input__option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--lgd-space-8);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-12) var(--lgd-space-8);
+  border-left: var(--lgd-border-width-strong) solid transparent;
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  cursor: pointer;
+}
+
+/* The one the arrow keys are on: a bar on its edge and a fill, since focus itself stays in the text. */
+.lgd-chat-input__option--active {
+  border-left-color: var(--lgd-color-action-text);
+  background: var(--lgd-color-hover);
+}
+
+.lgd-chat-input__option-label {
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-chat-input__option-detail {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}

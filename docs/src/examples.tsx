@@ -11,6 +11,8 @@ import {
   DatePicker,
   FileUpload,
   ImageUpload,
+  Kbd,
+  Menu,
   OtpInput,
   Pager,
   RunLog,
@@ -65,6 +67,7 @@ import {
   Segments,
   SelectionBar,
   Sheet,
+  SketchPad,
   StatusSheet,
   Steps,
   StatusTile,
@@ -78,6 +81,24 @@ import {
   TreeView,
   type TreeNode,
 } from '@legend-ui/react';
+import { AiContextMenu } from '../../patterns/examples/inputs/AiContextMenu';
+import { BatchInput } from '../../patterns/examples/inputs/BatchInput';
+import { CommandBarPattern } from '../../patterns/examples/inputs/CommandBarPattern';
+import { ContextChips } from '../../patterns/examples/inputs/ContextChips';
+import { ContextMentions } from '../../patterns/examples/inputs/ContextMentions';
+import { FilePreview } from '../../patterns/examples/inputs/FilePreview';
+import { GestureInput } from '../../patterns/examples/inputs/GestureInput';
+import { InputModeToggle } from '../../patterns/examples/inputs/InputModeToggle';
+import { MagicEdit } from '../../patterns/examples/inputs/MagicEdit';
+import { MultimodalInput } from '../../patterns/examples/inputs/MultimodalInput';
+import { PersonaSelector } from '../../patterns/examples/inputs/PersonaSelector';
+import { PredictiveType } from '../../patterns/examples/inputs/PredictiveType';
+import { PromptStarters } from '../../patterns/examples/inputs/PromptStarters';
+import { SlashCommands } from '../../patterns/examples/inputs/SlashCommands';
+import { SmartAutocomplete } from '../../patterns/examples/inputs/SmartAutocomplete';
+import { ToneSliders } from '../../patterns/examples/inputs/ToneSliders';
+import { VoiceInput } from '../../patterns/examples/inputs/VoiceInput';
+import { ToolSwitching } from '../../patterns/examples/inputs/ToolSwitching';
 import { AmbientPresence } from '../../patterns/examples/agents/AmbientPresence';
 import { AutonomousMode } from '../../patterns/examples/agents/AutonomousMode';
 import { AutonomyBudget } from '../../patterns/examples/agents/AutonomyBudget';
@@ -627,6 +648,43 @@ function PagerExample() {
   );
 }
 
+/** For the checks: with `open`, presses the menu's button once, so the open list is tested too. */
+function MenuExample({ open }: { open: boolean }) {
+  const wrapper = useRef<HTMLDivElement>(null);
+  const [tool, setTool] = useState('ask');
+  const [added, setAdded] = useState('Nothing added yet.');
+  useEffect(() => {
+    if (open) wrapper.current?.querySelector<HTMLButtonElement>('.lgd-menu__trigger')?.click();
+  }, [open]);
+  return (
+    <div ref={wrapper} className="docs-stack">
+      <div className="docs-row">
+        <Menu
+          label="Tool"
+          value={tool}
+          onPick={setTool}
+          items={[
+            { id: 'ask', label: 'Ask', detail: 'Answers from what Terra One already knows.' },
+            { id: 'scan', label: 'Scan resources', detail: 'Runs a new scan first. Takes about a minute.' },
+            { id: 'web', label: 'Search the web', detail: 'Your question is sent to a search engine.' },
+          ]}
+        />
+        <Menu
+          label="Add context"
+          kind="quiet"
+          onPick={(id) => setAdded(`Added: ${id}.`)}
+          items={[
+            { id: 'vol-0a31f2', label: 'vol-0a31f2' },
+            { id: 'CloudTrail', label: 'CloudTrail, last 30 days' },
+            { id: 'other chats', label: 'My other chats', detail: 'Not available: chats are never shared.', disabled: true },
+          ]}
+        />
+      </div>
+      <p role="status">{added}</p>
+    </div>
+  );
+}
+
 function SliderExample() {
   const [days, setDays] = useState(30);
   const [rate, setRate] = useState(25);
@@ -919,7 +977,32 @@ export const examples: Example[] = [
       </Card>
     ),
   },
+  { id: 'menu', title: 'Menu', components: ['Menu'], overlay: true, render: ({ open }) => <MenuExample open={open} /> },
+  {
+    id: 'kbd',
+    title: 'Kbd',
+    components: ['Kbd'],
+    render: () => (
+      <div className="docs-stack">
+        <p>
+          Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to search, or <Kbd>Tab</Kbd> to accept a suggestion.
+        </p>
+      </div>
+    ),
+  },
   { id: 'pager', title: 'Pager', components: ['Pager'], render: () => <PagerExample /> },
+  {
+    id: 'sketch-pad',
+    title: 'SketchPad',
+    components: ['SketchPad'],
+    render: () => (
+      <SketchPad
+        label="Signature"
+        hint="Sign with a finger, a pen or the mouse."
+        alternative={<Checkbox label="Use my typed name as my signature" />}
+      />
+    ),
+  },
   { id: 'slider', title: 'Slider', components: ['Slider'], render: () => <SliderExample /> },
   { id: 'tag-input', title: 'TagInput', components: ['TagInput'], render: () => <TagInputExample /> },
   { id: 'otp-input', title: 'OtpInput', components: ['OtpInput'], render: () => <OtpInputExample /> },
@@ -1529,6 +1612,35 @@ export const examples: Example[] = [
     overlay: true,
     render: ({ open }) => <Marketplace initialOpen={open} />,
   },
+  { id: 'pattern-inputs-tool-switching', title: 'Tool switching in the composer', simulated: true, render: ({ play }) => <ToolSwitching play={play} /> },
+  { id: 'pattern-inputs-multimodal-input', title: 'Multimodal input', simulated: true, render: () => <MultimodalInput /> },
+  { id: 'pattern-inputs-context-chips', title: 'Context chip management', simulated: true, render: ({ play }) => <ContextChips play={play} /> },
+  { id: 'pattern-inputs-prompt-starters', title: 'Prompt starters', simulated: true, render: () => <PromptStarters /> },
+  { id: 'pattern-inputs-smart-autocomplete', title: 'Smart autocomplete', simulated: true, render: ({ play }) => <SmartAutocomplete play={play} /> },
+  { id: 'pattern-inputs-slash-commands', title: 'Slash commands', simulated: true, render: ({ play }) => <SlashCommands play={play} /> },
+  { id: 'pattern-inputs-context-mentions', title: 'Context mentions', simulated: true, render: ({ play }) => <ContextMentions play={play} /> },
+  { id: 'pattern-inputs-predictive-type', title: 'Predictive type', simulated: true, render: ({ play }) => <PredictiveType play={play} /> },
+  {
+    id: 'pattern-inputs-command-bar',
+    title: 'Command bar',
+    simulated: true,
+    overlay: true,
+    render: ({ open }) => <CommandBarPattern initialOpen={open} />,
+  },
+  { id: 'pattern-inputs-magic-edit', title: 'Magic edit', simulated: true, render: ({ play }) => <MagicEdit play={play} /> },
+  { id: 'pattern-inputs-ai-context-menu', title: 'AI context menu', simulated: true, render: ({ play }) => <AiContextMenu play={play} /> },
+  { id: 'pattern-inputs-tone-sliders', title: 'Tone sliders', simulated: true, render: () => <ToneSliders /> },
+  { id: 'pattern-inputs-persona-selector', title: 'Persona selector', simulated: true, render: ({ play }) => <PersonaSelector play={play} /> },
+  { id: 'pattern-inputs-input-mode-toggle', title: 'Input mode toggle', simulated: true, render: () => <InputModeToggle /> },
+  { id: 'pattern-inputs-voice-input', title: 'Voice input', simulated: true, render: ({ play }) => <VoiceInput play={play} /> },
+  { id: 'pattern-inputs-gesture-input', title: 'Gesture input', simulated: true, render: ({ play }) => <GestureInput play={play} /> },
+  {
+    id: 'pattern-inputs-file-upload-with-ai-preview',
+    title: 'File upload with AI preview',
+    simulated: true,
+    render: ({ play }) => <FilePreview play={play} />,
+  },
+  { id: 'pattern-inputs-batch-input-processing', title: 'Batch input processing', simulated: true, render: ({ play }) => <BatchInput play={play} /> },
   {
     id: 'proof-ownership',
     title: 'Ownership flow',
@@ -1538,5 +1650,8 @@ export const examples: Example[] = [
   },
 ];
 
-export const exampleFor = (component: string) => examples.find((example) => example.components?.includes(component));
+// A component with no example of its own borrows the pattern that shows it.
+const BORROWED: Record<string, string> = { CommandBar: 'pattern-inputs-command-bar' };
+export const exampleFor = (component: string) =>
+  examples.find((example) => example.components?.includes(component)) ?? examples.find((example) => example.id === BORROWED[component]);
 export const exampleById = (id: string) => examples.find((example) => example.id === id);

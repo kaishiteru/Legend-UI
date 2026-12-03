@@ -56,7 +56,7 @@ function audit(): string[] {
     '.lgd-button, .lgd-segment, .lgd-tab, .lgd-checkbox, .lgd-radio, .lgd-toggle, .lgd-field__input, .lgd-select__input, .lgd-search-bar, ' +
     '.lgd-search-bar__clear, .lgd-accordion-item__trigger, .lgd-breadcrumbs__link, .lgd-side-nav__link, .lgd-tag__remove, button.lgd-status-tile, .lgd-row__link, ' +
     '.lgd-top-nav__link, .lgd-top-nav__brand, .lgd-tree__item, .lgd-notification__dismiss, .lgd-table__sort, ' +
-    '.lgd-slider__input, .lgd-tag-input__box, .lgd-otp__input, .lgd-date-picker__trigger, .lgd-calendar__day, .lgd-chat-input__input';
+    '.lgd-slider__input, .lgd-tag-input__box, .lgd-otp__input, .lgd-date-picker__trigger, .lgd-calendar__day, .lgd-chat-input__input, .lgd-menu__item, .lgd-chat-input__option, .lgd-command-bar__item';
   const finePointer = matchMedia('(min-width: 48rem) and (pointer: fine)').matches;
   for (const control of scope.querySelectorAll(CONTROLS)) {
     if (!visible(control)) continue;

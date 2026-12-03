@@ -1,0 +1,156 @@
+/* Phone first: it fills the width and hangs from the top edge, so the keyboard never covers the results. */
+.lgd-command-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-top: 0;
+  border-radius: 0 0 var(--lgd-radius-12) var(--lgd-radius-12);
+  background: var(--lgd-color-surface);
+  box-shadow: var(--lgd-shadow-float);
+  color: var(--lgd-color-fg);
+}
+
+.lgd-command-bar::backdrop {
+  background: var(--lgd-color-scrim);
+}
+
+.lgd-command-bar__inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
+}
+
+.lgd-command-bar__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  padding: 0 var(--lgd-space-16);
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+}
+
+.lgd-command-bar__search:has(.lgd-command-bar__input:focus-visible) {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
+}
+
+.lgd-command-bar__search svg {
+  flex: none;
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+  color: var(--lgd-color-fg-faint);
+}
+
+.lgd-command-bar__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--lgd-size-tile);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-size: var(--lgd-font-size-heading);
+}
+
+.lgd-command-bar__input::placeholder {
+  color: var(--lgd-color-fg-faint);
+  opacity: 1;
+}
+
+.lgd-command-bar__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-height: 0;
+  padding: var(--lgd-space-8);
+  overflow-y: auto;
+}
+
+.lgd-command-bar__results:empty {
+  display: none;
+}
+
+.lgd-command-bar__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.lgd-command-bar__heading {
+  padding: var(--lgd-space-4) var(--lgd-space-8);
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  text-transform: uppercase;
+}
+
+.lgd-command-bar__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-12);
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-8);
+  border-left: var(--lgd-border-width-strong) solid transparent;
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  cursor: pointer;
+}
+
+/* The one the arrow keys are on: a bar and a fill, since focus itself stays in the search field. */
+.lgd-command-bar__item--active {
+  border-left-color: var(--lgd-color-action-text);
+  background: var(--lgd-color-hover);
+}
+
+.lgd-command-bar__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lgd-command-bar__label {
+  font-weight: var(--lgd-font-weight-name);
+  overflow-wrap: anywhere;
+}
+
+.lgd-command-bar__detail {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.lgd-command-bar__status {
+  padding: var(--lgd-space-12) var(--lgd-space-16);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+.lgd-command-bar__status:has(> .lgd-visually-hidden) {
+  padding: 0;
+}
+
+.lgd-command-bar__footer {
+  flex: none;
+  padding: var(--lgd-space-8) var(--lgd-space-16);
+  border-top: var(--lgd-border-width) solid var(--lgd-color-border);
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* From tablet up: a centred panel near the top of the screen. */
+@media (min-width: 48rem) {
+  .lgd-command-bar {
+    inset: var(--lgd-size-tile) 0 auto;
+    width: var(--lgd-size-measure);
+    margin: 0 auto;
+    border-top: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+    border-radius: var(--lgd-radius-12);
+  }
+}

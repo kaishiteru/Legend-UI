@@ -1,0 +1,92 @@
+{
+  "name": "Menu",
+  "purpose": "A button that opens a short list of actions, or of options to choose one from.",
+  "category": "Actions",
+  "import": "import { Menu } from '@legend-ui/react';",
+  "source": "packages/react/src/Menu.tsx",
+  "add": "npx legend-ui add menu",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the menu. Shown on the button, before the current choice if there is one."
+    },
+    {
+      "name": "items",
+      "type": "ReadonlyArray<MenuItem>",
+      "required": true,
+      "description": "The items, in order."
+    },
+    {
+      "name": "onPick",
+      "type": "(id: string) => void",
+      "required": true,
+      "description": "Called with the chosen item's id. The menu then closes."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "The chosen item's id, when the menu chooses one of several."
+    },
+    {
+      "name": "size",
+      "type": "'md' | 'sm'",
+      "required": false,
+      "default": "sm",
+      "description": "The button's size."
+    },
+    {
+      "name": "kind",
+      "type": "'secondary' | 'quiet'",
+      "required": false,
+      "default": "secondary",
+      "description": "The button's weight."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replaces what the button shows. The menu is still named by `label`."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "size": [
+      "md",
+      "sm"
+    ],
+    "kind": [
+      "secondary",
+      "quiet"
+    ]
+  },
+  "whenToUse": [
+    "Three or more actions on one thing that would crowd a row: \"Add context\", \"More\".",
+    "Choosing one of several modes, with `value`: the button then shows the current choice, and the list marks it."
+  ],
+  "whenNotToUse": [
+    "One or two actions. Show them as Buttons.",
+    "A choice in a form that is sent later. Use a Select or a RadioGroup.",
+    "Navigation between pages. Use links."
+  ],
+  "accessibility": [
+    "The button says it opens a menu. Arrow keys move through the items, Home and End jump to the ends, Enter or Space picks, Escape closes and returns focus to the button.",
+    "With `value`, items are radio items and the chosen one has a tick as well as being announced as checked.",
+    "On a phone the list rises from the bottom edge, so every item is a full-width 44px target."
+  ],
+  "example": "<Menu label=\"Add context\" items={[{ id: 'resource', label: 'This resource' }, { id: 'costs', label: 'Cost report, March' }]} onPick={add} />",
+  "mistake": "// A menu for one action: an extra press to reach the only thing it holds.\n<Menu label=\"More\" items={[{ id: 'archive', label: 'Archive' }]} onPick={run} />"
+}

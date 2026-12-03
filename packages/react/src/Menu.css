@@ -1,0 +1,117 @@
+.lgd-menu {
+  display: inline-flex;
+}
+
+.lgd-menu__trigger svg {
+  flex: none;
+  width: var(--lgd-space-12);
+  height: var(--lgd-space-12);
+}
+
+/* Phone first: the list rises from the bottom edge, full width. */
+.lgd-menu__dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-bottom: 0;
+  border-radius: var(--lgd-radius-12) var(--lgd-radius-12) 0 0;
+  background: var(--lgd-color-surface);
+  box-shadow: var(--lgd-shadow-float);
+  color: var(--lgd-color-fg);
+}
+
+.lgd-menu__dialog::backdrop {
+  background: var(--lgd-color-scrim);
+}
+
+.lgd-menu__list {
+  display: flex;
+  flex-direction: column;
+  padding: var(--lgd-space-8);
+}
+
+.lgd-menu__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lgd-space-8);
+  width: 100%;
+  min-height: var(--lgd-size-control);
+  padding: var(--lgd-space-12) var(--lgd-space-12) var(--lgd-space-12) var(--lgd-space-8);
+  border: 0;
+  border-radius: var(--lgd-radius-6);
+  background: none;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lgd-menu__item:not([aria-disabled='true']):hover {
+  background: var(--lgd-color-hover);
+}
+
+.lgd-menu__item[aria-disabled='true'] {
+  color: var(--lgd-color-fg-faint);
+  cursor: not-allowed;
+}
+
+/* The tick has its own column, so the labels line up whether or not one is chosen. */
+.lgd-menu__tick {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-check);
+  height: var(--lgd-size-check);
+}
+
+.lgd-menu__tick svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.lgd-menu__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.lgd-menu__item--checked .lgd-menu__label {
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-menu__detail {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* From tablet up: a small panel hanging under the button. Nothing dims the page. */
+@media (min-width: 48rem) {
+  .lgd-menu__dialog {
+    inset: var(--_anchor-top, 0) auto auto var(--_anchor-left, 0);
+    width: max-content;
+    min-width: calc(var(--lgd-size-lead) * 2);
+    max-width: var(--lgd-size-modal);
+    border-bottom: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+    border-radius: var(--lgd-radius-8);
+  }
+
+  .lgd-menu__dialog::backdrop {
+    background: transparent;
+  }
+
+  .lgd-menu__list {
+    padding: var(--lgd-space-4);
+  }
+
+  .lgd-menu__item {
+    padding: var(--lgd-space-8) var(--lgd-space-12) var(--lgd-space-8) var(--lgd-space-8);
+  }
+}

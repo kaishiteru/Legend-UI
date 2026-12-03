@@ -1,0 +1,12 @@
+/* A key cap: outlined, with a heavier bottom edge, like the side of a key. */
+.lgd-kbd {
+  display: inline-block;
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-bottom-width: var(--lgd-border-width-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-family: var(--lgd-font-mono);
+  white-space: nowrap;
+}

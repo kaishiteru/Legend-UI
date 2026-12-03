@@ -1,0 +1,81 @@
+{
+  "name": "CommandBar",
+  "purpose": "A search box in a dialog that finds any place or action by name and runs it from the keyboard.",
+  "category": "Navigation",
+  "import": "import { CommandBar } from '@legend-ui/react';",
+  "source": "packages/react/src/CommandBar.tsx",
+  "add": "npx legend-ui add command-bar",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether it is showing."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when it should close: Escape, a press outside, or after an item is picked."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the dialog and the search field, and is shown as the placeholder."
+    },
+    {
+      "name": "groups",
+      "type": "ReadonlyArray<CommandGroup>",
+      "required": true,
+      "description": "Every place and action, in groups. The bar filters them by what is typed."
+    },
+    {
+      "name": "onPick",
+      "type": "(id: string, query: string) => void",
+      "required": true,
+      "description": "Called with the chosen item's id and what was typed. The bar then closes."
+    },
+    {
+      "name": "fallback",
+      "type": "{ id: string; label: (query: string) => string; detail?: string }",
+      "required": false,
+      "description": "An item offered at the end of every search, for what nothing else matches: \"Ask the assistant\"."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "required": false,
+      "default": "Nothing matches. Try a shorter word.",
+      "description": "Said when nothing matches and there is no fallback."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A line under the results, such as a reminder of the keys."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "One way to reach everything in an app with many places and actions, opened with a shortcut such as Ctrl+K and with a visible button.",
+    "Group the results by what they do: places to go, actions to run, and asking the assistant with what was typed."
+  ],
+  "whenNotToUse": [
+    "The only way to do something. Every item is also reachable through the normal screens.",
+    "Four or five choices. Use a Menu.",
+    "Running something that can't be undone straight from the list. Go to a ConfirmSheet first."
+  ],
+  "accessibility": [
+    "A dialog with a search field. The arrow keys move through the results while focus stays in the field, Enter runs the one marked, and Escape closes and returns focus to where it was.",
+    "The number of results is announced as it changes, and no results is said in words.",
+    "Every item is a 44px target, and can be pressed as well as chosen from the keyboard."
+  ],
+  "example": "<CommandBar open={open} onClose={() => setOpen(false)} label=\"Search or run a command\" groups={groups} onPick={run} />",
+  "mistake": "// Opened only by a shortcut, with no button: people who don't know the keys never find it.\nuseHotkey('ctrl+k', () => setOpen(true));"
+}

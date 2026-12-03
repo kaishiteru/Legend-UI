@@ -56,6 +56,49 @@
       "description": "Small quiet Buttons at the start of the toolbar, such as Attach."
     },
     {
+      "name": "attachments",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What is going with the message, shown above the text: Tags for sources, FileCards for files. Each one removable."
+    },
+    {
+      "name": "completion",
+      "type": "string",
+      "required": false,
+      "description": "Text offered after what is typed, shown faint at the caret. Tab adds it; typing on ignores it."
+    },
+    {
+      "name": "onCompletionDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Escape is pressed while a completion is shown. Stop offering it."
+    },
+    {
+      "name": "suggestions",
+      "type": "ReadonlyArray<{ id: string; label: string; detail?: string }>",
+      "required": false,
+      "description": "Things to choose from while typing, such as commands after \"/\" or sources after \"@\". Shown as a list above the text."
+    },
+    {
+      "name": "suggestionsLabel",
+      "type": "string",
+      "required": false,
+      "default": "Suggestions",
+      "description": "Names the list of suggestions: \"Commands\", \"Mention\"."
+    },
+    {
+      "name": "onSuggestionPick",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with the chosen suggestion's id. Change `value` yourself, and clear `suggestions`."
+    },
+    {
+      "name": "onSuggestionsDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Escape is pressed while the list is shown. Clear `suggestions`."
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "required": false,
@@ -72,7 +115,9 @@
   "whenToUse": [
     "Under a ChatThread, to ask an assistant or reply in a thread.",
     "`hint` to say what the assistant can see and that it can be wrong.",
-    "`busy` with `onStop` while an answer is being written."
+    "`busy` with `onStop` while an answer is being written.",
+    "`attachments` for what goes with the message, and `completion` to offer the rest of a word or sentence.",
+    "`suggestions` for a list to choose from while typing: commands after \"/\", or things to mention after \"@\"."
   ],
   "whenNotToUse": [
     "A form field that is not a conversation. Use TextArea."
@@ -80,7 +125,9 @@
   "accessibility": [
     "The label is the textarea's name and its placeholder; it is never only a placeholder.",
     "Enter sends and Shift+Enter starts a new line. The send button is named \"Send\" and is disabled while the box is empty.",
-    "While `busy`, the button is named \"Stop\" so the answer can be cut short from the keyboard."
+    "While `busy`, the button is named \"Stop\" so the answer can be cut short from the keyboard.",
+    "A list of suggestions is announced with its count. The arrow keys move through it while focus stays in the text, Enter or Tab chooses, and Escape closes it; while it is open, Enter does not send.",
+    "A completion is announced when it appears. Tab accepts it only while one is shown; otherwise Tab moves on as usual, so the box is never a keyboard trap. Escape dismisses it."
   ],
   "example": "<ChatInput label=\"Ask about vol-0a31f2\" value={draft} onChange={setDraft} onSend={ask} hint=\"The assistant sees this resource's evidence. It can be wrong.\" />",
   "mistake": "// No way to stop a long answer, and no hint that the assistant can be wrong.\n<ChatInput label=\"Ask\" value={draft} onChange={setDraft} onSend={ask} busy />"

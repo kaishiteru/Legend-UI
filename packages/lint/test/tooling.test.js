@@ -22,7 +22,10 @@ describe('decision map', () => {
   it('leaves prop tips out, and lists what the kit does not have', () => {
     expect(map).not.toContain('| Pass `open`');
     expect(map).toContain('## Not built');
-    expect(map).toContain('| Command palette | Use a SearchBar |');
+    expect(map).toContain('| Pagination with page numbers | Use a Pager |');
+    // What has since been built is found by its job, not listed as missing.
+    expect(map).not.toContain('| Command palette |');
+    expect(map).toContain('| CommandBar |');
   });
 });
 
