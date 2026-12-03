@@ -31,7 +31,7 @@ describe('Slider', () => {
     const { container } = render(<Slider kind="contained" label="Sample rate" unit="%" value={25} onChange={() => {}} />);
     const box = container.querySelector('.lgd-slider__box')!;
     expect(box.textContent).toBe('Sample rate25%');
-    expect((container.firstChild as HTMLElement).style.getPropertyValue('--lgd-slider-fill')).toBe('25%');
+    expect((container.firstChild as HTMLElement).style.getPropertyValue('--_slider-fill')).toBe('25%');
   });
 });
 

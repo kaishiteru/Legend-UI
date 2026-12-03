@@ -149,7 +149,7 @@ Written recipes with working examples, in `patterns/`:
 
 ## Making it agent friendly
 
-1. **`AGENTS.md` at the root.** Twelve or fewer imperative rules, each with the check that enforces it.
+1. **`AGENTS.md` at the root.** A short list of imperative rules, thirteen today, each with the check that enforces it.
 2. **`llms.txt` at the root.** A short index that links to every manifest and pattern.
 3. **A manifest per component,** generated from the source into `manifests/<name>.json`:
    name, purpose, props with types and defaults, variants, when to use, when not to use, accessibility notes, one
@@ -173,19 +173,19 @@ Written recipes with working examples, in `patterns/`:
 ```md
 # Rules for agents working with Legend UI
 
-1. Use tokens. Never write a raw colour, spacing or font-size value.
+1. Use tokens. Never write a raw colour, spacing or font-size value, or a token name that does not exist.
 2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
 3. Add a Badge only when the person must act on it.
 4. Keep one left edge per screen. Use LeadRow for label-and-text lists. In a ChatThread, the person's own messages sit on the right.
-5. One primary Button per view.
+5. One primary Button per view. An open sheet is its own view, so its confirm button may be primary too.
 6. Irreversible action: ConfirmSheet. Reversible action: Toast with Undo.
 7. Label AI-written content with AiLabel, and show its sources.
-8. AI never decides alone. An agent acts only inside limits a person set. A person approves anything that can't be undone
-   or goes over a limit, and confirms owners and severity.
+8. AI never decides alone. An agent acts only inside limits a person set. A person approves anything that can't be undone or goes over a limit, and confirms owners and severity.
 9. Build for 320px wide first. Touch targets are at least 44px.
 10. Every interactive element has a visible focus state and an accessible name.
 11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
 12. Run `npm run check` before finishing. Do not disable a check to make it pass.
+13. Build with the components that exist: find them by job in `decision-map.md`. If none fits, build a NewPart and say its job and why. Never restyle a component.
 ```
 
 ## Repo layout

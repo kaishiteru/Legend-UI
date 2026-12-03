@@ -1,0 +1,75 @@
+{
+  "name": "NewPart",
+  "purpose": "Wraps a part you had to build because no Legend component does the job, and labels it so it can be found and reviewed.",
+  "category": "Layout",
+  "import": "import { NewPart } from '@legend-ui/react';",
+  "source": "packages/react/src/NewPart.tsx",
+  "add": "npx legend-ui add new-part",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "A short name for the part, in lower case with hyphens: \"signature-pad\". The same name wherever it is used."
+    },
+    {
+      "name": "job",
+      "type": "string",
+      "required": true,
+      "description": "What a person does with it, as one sentence."
+    },
+    {
+      "name": "why",
+      "type": "string",
+      "required": true,
+      "description": "Why no component fits: what is missing, or what had to change."
+    },
+    {
+      "name": "base",
+      "type": "string",
+      "required": false,
+      "description": "The component it started from, if any: \"Field\"."
+    },
+    {
+      "name": "as",
+      "type": "'div' | 'section' | 'span' | 'li' | 'figure'",
+      "required": false,
+      "default": "div",
+      "description": "The element to render."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The part."
+    }
+  ],
+  "variants": {
+    "as": [
+      "div",
+      "section",
+      "span",
+      "li",
+      "figure"
+    ]
+  },
+  "whenToUse": [
+    "Only after checking `decision-map.md`, including its \"Not built\" list, and finding no component for the job.",
+    "`base` when the part starts from a component that needed to change: name that component.",
+    "Give every class inside it the `x-` prefix, and build its styles from tokens like any other."
+  ],
+  "whenNotToUse": [
+    "Restyling a component with `className` or `style`. Build the new look here, with `base`.",
+    "A job a component already does. Use the component, even if it is not exactly what you pictured.",
+    "Leaving `job` or `why` vague. \"Custom UI\" tells the reviewer nothing; say what a person does with it and what was missing."
+  ],
+  "accessibility": [
+    "Adds no role and no name of its own. The part inside still needs its own labels, focus states and 44px targets.",
+    "The label is in `data-new`, `data-job`, `data-why` and `data-base`, where tools can read it and people never see it."
+  ],
+  "example": "<NewPart name=\"signature-pad\" job=\"Let the driver sign for a delivery with a finger\" why=\"No component takes freehand drawing\" className=\"x-signature\">\n  <canvas className=\"x-signature__canvas\" aria-label=\"Signature\" />\n</NewPart>",
+  "mistake": "// A part built outside the kit with no label: nobody knows the kit is missing something.\n<div className=\"signature-pad\">...</div>",
+  "extends": [
+    "Omit<HTMLAttributes<HTMLElement>, 'children'>"
+  ]
+}

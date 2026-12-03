@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Menu or dropdown menu",
+    "instead": "Put up to two small Buttons on the row, or open a Sheet with the actions"
+  },
+  {
+    "name": "Popover",
+    "instead": "Use a Tooltip for one line of explanation, or a Sheet for anything with controls"
+  },
+  {
+    "name": "Combobox or autocomplete",
+    "instead": "Use a Select for a short list, or a SearchBar above a RowList for a long one"
+  },
+  {
+    "name": "Command palette",
+    "instead": "Use a SearchBar"
+  },
+  {
+    "name": "Modal",
+    "instead": "Use a Sheet with placement=\"center\""
+  },
+  {
+    "name": "Pagination with page numbers",
+    "instead": "Use a Pager"
+  },
+  {
+    "name": "Skeleton loader",
+    "instead": "Say what is loading in one line of text with role=\"status\""
+  },
+  {
+    "name": "Colour picker",
+    "instead": "Deferred. Colours come from tokens, so most products do not need one"
+  },
+  {
+    "name": "Social sign-in button",
+    "instead": "Not planned. Brand colours break the colour rule; use a secondary Button with the provider's name"
+  },
+  {
+    "name": "Syntax highlighting",
+    "instead": "Not planned. Use a CodeBlock; colour is kept for meaning, and `marked` points at the lines that matter"
+  }
+]

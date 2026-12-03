@@ -35,6 +35,7 @@ import {
   ButtonGroup,
   Card,
   Checkbox,
+  CodeBlock,
   ConfirmSheet,
   DitherBackdrop,
   Divider,
@@ -54,6 +55,7 @@ import {
   LeadList,
   LeadRow,
   Meter,
+  NewPart,
   Note,
   Page,
   PageHead,
@@ -780,6 +782,18 @@ function ChatExample() {
   );
 }
 
+// A bucket policy before and after the fix. Line 3 is the one that changed.
+const POLICY_BEFORE = `{
+  "Effect": "Allow",
+  "Principal": "*",
+  "Action": "s3:GetObject"
+}`;
+const POLICY_AFTER = `{
+  "Effect": "Allow",
+  "Principal": { "AWS": "arn:aws:iam::123456789012:role/logs-reader" },
+  "Action": "s3:GetObject"
+}`;
+
 export const examples: Example[] = [
   { id: 'button', title: 'Button', components: ['Button'], render: () => <ButtonExample /> },
   {
@@ -1330,6 +1344,35 @@ export const examples: Example[] = [
           <Row leading={<Avatar name="Dana Okafor" />} name="Dana Okafor" detail="Payments" />
           <Row leading={<Avatar name="Platform" size="sm" />} name="Platform" detail="Team" />
         </RowList>
+      </Card>
+    ),
+  },
+  {
+    id: 'code-block',
+    title: 'CodeBlock',
+    components: ['CodeBlock'],
+    render: () => (
+      <div className="docs-stack">
+        <CodeBlock label="Before" language="JSON" marked={[3]} code={POLICY_BEFORE} />
+        <CodeBlock label="After" language="JSON" marked={[3]} code={POLICY_AFTER} />
+        <CodeBlock label="Check who can read it" language="Shell" wrap={false} code="aws s3api get-bucket-policy --bucket logs-export-2023 --query Policy --output text" />
+      </div>
+    ),
+  },
+  {
+    id: 'new-part',
+    title: 'NewPart',
+    components: ['NewPart'],
+    render: () => (
+      <Card>
+        <p>
+          Open the search with{' '}
+          <NewPart as="span" name="shortcut-hint" job="Show which keys run a command" why="No component shows keyboard keys">
+            <kbd>Ctrl</kbd> + <kbd>K</kbd>
+          </NewPart>
+          .
+        </p>
+        <p>The keys above are a new part. It looks ordinary, but it carries a label that says what it is for and why no component fit.</p>
       </Card>
     ),
   },

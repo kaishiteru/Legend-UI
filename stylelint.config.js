@@ -4,5 +4,5 @@ export default {
   plugins,
   rules: recommended,
   // Generated token output holds the raw values by design.
-  ignoreFiles: ['**/dist/**', '**/node_modules/**', 'packages/core/tokens.css', 'packages/cli/registry/**'],
+  ignoreFiles: ['**/dist/**', '**/node_modules/**', 'packages/core/tokens.css', 'packages/cli/registry/**', 'agent-test/runs/**'],
 };

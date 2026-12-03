@@ -1,0 +1,72 @@
+/* Styles for the two new parts on the incident review. Tokens only; every class starts with x-. */
+
+/* code-block: a few lines of code with a caption and a copy button. */
+.x-code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+.x-code__caption {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Lines wrap, so the block never runs off a 320px screen and needs no sideways scrolling. */
+.x-code__pre {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-caption);
+  font-family: var(--lgd-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.x-code__actions {
+  display: flex;
+}
+
+/* signature-pad: a box to draw a signature in. */
+.x-signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+.x-signature__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+}
+
+/* The ink is drawn in this element's text colour, so it follows the theme. */
+.x-signature__canvas {
+  display: block;
+  width: 100%;
+  height: calc(var(--lgd-size-control) * 3);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+  color: var(--lgd-color-fg-strong);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.x-signature__canvas[data-invalid] {
+  border: var(--lgd-border-width-strong) solid var(--lgd-color-critical);
+}
+
+.x-signature__hint {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-signature__error {
+  color: var(--lgd-color-critical);
+  font: var(--lgd-type-caption);
+}
+
+.x-signature__actions {
+  display: flex;
+}

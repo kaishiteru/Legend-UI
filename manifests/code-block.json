@@ -1,0 +1,70 @@
+{
+  "name": "CodeBlock",
+  "purpose": "Shows code or a command in a box, with a name, a way to copy it and marks on the lines that matter.",
+  "category": "Display",
+  "import": "import { CodeBlock } from '@legend-ui/react';",
+  "source": "packages/react/src/CodeBlock.tsx",
+  "add": "npx legend-ui add code-block",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the code: a file name, \"Before\", \"The command to run\". Shown above it."
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "required": true,
+      "description": "The code, with its own line breaks and indentation."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "description": "What kind of code it is, written out: \"JSON\", \"Terraform\", \"Shell\"."
+    },
+    {
+      "name": "marked",
+      "type": "ReadonlyArray<number>",
+      "required": false,
+      "description": "The lines to mark as the ones that matter, counting from 1."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Wraps long lines. Turn it off for code where a wrapped line would mislead, such as a table of output."
+    },
+    {
+      "name": "copy",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Shows the Copy button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {},
+  "whenToUse": [
+    "A command to run, a config file, a policy, a log excerpt: anything a person reads character by character or copies.",
+    "Two of them, labelled \"Before\" and \"After\", to show a change. Mark the lines that differ with `marked`."
+  ],
+  "whenNotToUse": [
+    "Code inside a sentence. Use a `code` element.",
+    "A whole file a person will work in. Open it in a Sheet, or link to it with a FileCard.",
+    "Syntax colours. Legend's four colours have fixed meanings; structure is shown by indentation."
+  ],
+  "accessibility": [
+    "A figure named by `label`. Long lines wrap by default, so nothing scrolls sideways on a phone; with `wrap={false}` the code scrolls and the scroll area can be reached and scrolled from the keyboard.",
+    "A marked line is shown by a bar and a pointer in the gutter as well as by weight, and is read as \"changed\".",
+    "Copy says \"Copied\" in its own text and to screen readers, with no toast."
+  ],
+  "example": "<CodeBlock label=\"After\" language=\"JSON\" marked={[3]} code={policy} />",
+  "mistake": "// A bare pre in a Card: long lines push the page sideways on a phone, and there is no way to copy.\n<Card><pre>{policy}</pre></Card>"
+}

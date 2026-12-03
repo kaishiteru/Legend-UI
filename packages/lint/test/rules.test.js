@@ -71,6 +71,56 @@ tester.run('ai-needs-label', plugin.rules['ai-needs-label'], {
   invalid: [{ code: `<div data-ai><h2>Summary</h2><p>{text}</p></div>`, errors: [{ messageId: 'unlabelled' }] }],
 });
 
+tester.run('known-token', plugin.rules['known-token'], {
+  valid: [
+    `const a = { color: 'var(--lgd-color-critical)' };`,
+    `const fill = { '--_slider-fill': '40%' };`,
+    // A prefix being joined to something is not a variable.
+    'const name = `--lgd-space-${step}`;',
+  ],
+  invalid: [
+    { code: `const a = { color: 'var(--lgd-color-primary)' };`, errors: [{ messageId: 'unknown' }] },
+    { code: `const fill = { '--lgd-slider-fill': '40%' };`, errors: [{ messageId: 'unknown' }] },
+  ],
+});
+
+tester.run('new-part-needs-label', plugin.rules['new-part-needs-label'], {
+  valid: [
+    `<NewPart name="signature-pad" job="Let the driver sign for a delivery" why="No component takes freehand drawing"><canvas /></NewPart>`,
+    `<NewPart name={name} job={job} why={why} />`,
+  ],
+  invalid: [
+    { code: `<NewPart name="signature-pad" job="Let the driver sign for a delivery" />`, errors: [{ messageId: 'missing' }] },
+    { code: `<NewPart name="signature-pad" job="Sign" why="No component takes freehand drawing" />`, errors: [{ messageId: 'vague' }] },
+    { code: `<NewPart name="Signature Pad" job="Let the driver sign for a delivery" why="No component takes freehand drawing" />`, errors: [{ messageId: 'name' }] },
+  ],
+});
+
+const labelled = (inner) => `<NewPart name="signature-pad" job="Let the driver sign for a delivery" why="No component takes freehand drawing">${inner}</NewPart>`;
+
+tester.run('no-unlabelled-part', plugin.rules['no-unlabelled-part'], {
+  valid: [
+    `<div className="lgd-actions"><Button>Save</Button></div>`,
+    labelled(`<canvas className="x-signature__canvas" />`),
+    `<NewPart name="signature-pad" job="Let the driver sign for a delivery" why="No component takes freehand drawing" className="x-signature" />`,
+    // A value being compared is not a class.
+    `<button className={cx('lgd-button', size === 'sm' && 'lgd-button--sm')} />`,
+    { code: `<div className="docs-stack" />`, options: [{ allow: ['docs-'] }] },
+    // A helper component of the same file, rendered inside a NewPart, is part of it, however deep.
+    `function Path() { return <path className="x-star__path" />; }
+     function Star() { return <svg className="x-star"><Path /></svg>; }
+     const Rating = () => ${labelled('<Star />')};`,
+  ],
+  invalid: [
+    { code: `<div className="signature-pad" />`, errors: [{ messageId: 'unlabelled' }] },
+    { code: `<canvas className="x-signature__canvas" />`, errors: [{ messageId: 'outside' }] },
+    { code: `<Button className="big-button">Save</Button>`, errors: [{ messageId: 'restyle' }] },
+    { code: labelled(`<div className="signature" />`), errors: [{ messageId: 'unlabelled' }] },
+    // A helper that is never rendered inside a NewPart is still outside one.
+    { code: `function Star() { return <svg className="x-star" />; } const Page = () => <Star />;`, errors: [{ messageId: 'outside' }] },
+  ],
+});
+
 describe('stylelint rules', () => {
   const lint = async (code) => {
     const { results } = await stylelint.lint({ code, config: { plugins, rules: recommended } });
@@ -87,6 +137,14 @@ describe('stylelint rules', () => {
     expect(await lint('.a { color: #ff6467; }')).toEqual(['legend/no-raw-color']);
     expect(await lint('.a { background: rgba(0, 0, 0, 0.5); }')).toEqual(['legend/no-raw-color']);
     expect(await lint('.a { border: 1px solid red; }')).toEqual(['legend/no-raw-color']);
+  });
+
+  it('rejects a token name that does not exist, used or declared, and suggests real ones', async () => {
+    expect(await lint('.a { color: var(--lgd-color-primary); }')).toEqual(['legend/known-token']);
+    expect(await lint('.a { --lgd-fill: 40%; }')).toEqual(['legend/known-token']);
+    expect(await lint('.a { width: var(--_slider-fill); }')).toEqual([]);
+    const { results } = await stylelint.lint({ code: '.a { color: var(--lgd-color-actin); }', config: { plugins, rules: recommended } });
+    expect(results[0].warnings[0].text).toContain('--lgd-color-action');
   });
 
   it('rejects spacing off the scale and says what to use', async () => {

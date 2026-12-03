@@ -279,7 +279,7 @@ describe('Meter', () => {
 
   it('clamps the fill to the range', () => {
     render(<Meter label="Load" value={140} />);
-    expect(screen.getByRole('meter').style.getPropertyValue('--lgd-meter-fraction')).toBe('1');
+    expect(screen.getByRole('meter').style.getPropertyValue('--_meter-fraction')).toBe('1');
   });
 });
 

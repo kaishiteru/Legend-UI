@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, ChatMessage, ChatThread, FileCard, Sheet } from '@legend-ui/react';
+import { AiLabel, Button, Card, ChatMessage, ChatThread, CodeBlock, FileCard, Sheet } from '@legend-ui/react';
 import { Replay, useStream } from './sim';
 
 const ANSWER = 'I drafted the Terraform change that tags Dana Okafor as the owner. Nothing is applied: review it, then run it yourself.';
@@ -63,11 +63,7 @@ export function ChatArtifacts({ play = false, initialOpen = false }: { play?: bo
         <p data-ai="">
           <AiLabel /> Drafted by the assistant. Check it before you run it.
         </p>
-        <Card>
-          <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-            <code>{FILE}</code>
-          </pre>
-        </Card>
+        <CodeBlock label="tag-owner.tf" language="Terraform" code={FILE} copy={false} />
       </Sheet>
     </>
   );

@@ -1,4 +1,6 @@
 // Shared by the ESLint plugin (index.js) and the Stylelint plugin (stylelint.js).
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 
 export const SPACE_SCALE = [4, 8, 12, 16, 24, 32];
 export const TYPE_ROLES = ['display', 'display-wide', 'title', 'heading', 'name', 'body', 'caption'];
@@ -68,7 +70,51 @@ export function nearestSpace(part) {
 
 export const isSpaceValue = (part) => part === '0' || part === 'auto' || part === 'inherit' || SPACE_VAR.test(part);
 
+/** Every `--lgd-` variable the tokens define, read from @legend-ui/core. Null if the tokens can't be found. */
+function readTokens() {
+  const require = createRequire(import.meta.url);
+  const places = [() => require.resolve('@legend-ui/core/tokens.css'), () => new URL('../core/tokens.css', import.meta.url)];
+  for (const place of places) {
+    try {
+      const names = readFileSync(place(), 'utf8').match(/--lgd-[\w-]+(?=\s*:)/g);
+      if (names) return new Set(names);
+    } catch {
+      // Try the next place.
+    }
+  }
+  return null;
+}
+
+export const TOKENS = readTokens();
+
+/** The tokens that share the longest start with a name that does not exist, as suggestions. */
+export function nearestTokens(name) {
+  if (!TOKENS) return [];
+  const shared = (other) => {
+    let length = 0;
+    while (length < name.length && name[length] === other[length]) length += 1;
+    return length;
+  };
+  const ranked = [...TOKENS].map((token) => [shared(token), token]).sort((a, b) => b[0] - a[0] || a[1].localeCompare(b[1]));
+  return ranked.slice(0, 3).map(([, token]) => token);
+}
+
+/**
+ * Returns the first `--lgd-` variable in a value that is not a token, or null. The `--lgd-` prefix belongs to
+ * tokens; a component's own variables start with `--_`.
+ */
+export function findUnknownToken(value) {
+  if (!TOKENS) return null;
+  for (const [name] of String(value).matchAll(/--lgd-[\w-]+/g)) {
+    // A name that ends in a hyphen is a prefix being joined to something, as in the token build, not a variable.
+    if (!name.endsWith('-') && !TOKENS.has(name)) return name;
+  }
+  return null;
+}
+
 export const MESSAGES = {
+  token: (found) =>
+    `"${found}" is not a token, so it has no value. Use one that exists, such as ${nearestTokens(found).join(', ')}. The tokens are listed in packages/core/tokens.flat.json; a component's own variable starts with --_.`,
   color: (found) =>
     `Raw colour "${found}". Use a token instead: var(--lgd-color-…). The tokens are listed in packages/core/tokens.flat.json; only tokens/legend.tokens.json may hold raw colours.`,
   space: (found) =>

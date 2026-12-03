@@ -11,10 +11,12 @@
   },
   "files": ["index.js", "stylelint.js", "shared.js"],
   "peerDependencies": {
+    "@legend-ui/core": "*",
     "eslint": ">=9",
     "stylelint": ">=16"
   },
   "peerDependenciesMeta": {
+    "@legend-ui/core": { "optional": true },
     "eslint": { "optional": true },
     "stylelint": { "optional": true }
   }

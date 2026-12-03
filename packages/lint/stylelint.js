@@ -1,6 +1,6 @@
 // Stylelint rules for Legend UI. Use: { plugins: ['eslint-plugin-legend/stylelint'], rules: recommended }.
 import stylelint from 'stylelint';
-import { FONT_SIZE_VAR, MESSAGES, TYPE_VAR, findRawColor, isSpaceValue, splitValue } from './shared.js';
+import { FONT_SIZE_VAR, MESSAGES, TYPE_VAR, findRawColor, findUnknownToken, isSpaceValue, splitValue } from './shared.js';
 
 const { createPlugin, utils } = stylelint;
 
@@ -24,6 +24,8 @@ function makeRule(name, message, check) {
 
 const plugins = [
   makeRule('no-raw-color', MESSAGES.color, (decl) => findRawColor(decl.value, { named: COLOR_PROPS.test(decl.prop) })),
+  // Both where a variable is used and where one is declared: only the token file may define a --lgd- name.
+  makeRule('known-token', MESSAGES.token, (decl) => findUnknownToken(`${decl.prop} ${decl.value}`)),
   makeRule('spacing-scale', MESSAGES.space, (decl) =>
     SPACE_PROPS.test(decl.prop) ? splitValue(decl.value).find((part) => !isSpaceValue(part)) : null,
   ),
@@ -37,6 +39,7 @@ const plugins = [
 
 export const recommended = {
   'legend/no-raw-color': true,
+  'legend/known-token': true,
   'legend/spacing-scale': true,
   'legend/font-size-roles': true,
 };

@@ -12,6 +12,7 @@
     "tokens": "node tokens/build.mjs",
     "manifests": "node scripts/manifests.mjs",
     "generate": "npm run tokens && npm run manifests",
+    "new-parts": "node scripts/new-parts.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "eslint . && stylelint \"**/*.css\"",

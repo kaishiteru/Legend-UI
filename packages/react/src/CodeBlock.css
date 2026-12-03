@@ -1,0 +1,91 @@
+.lgd-code-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+}
+
+.lgd-code-block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-8) var(--lgd-space-8) var(--lgd-space-8) var(--lgd-space-12);
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+}
+
+.lgd-code-block__label {
+  flex: 1;
+  min-width: 0;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+  overflow-wrap: anywhere;
+}
+
+.lgd-code-block__language {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  text-transform: uppercase;
+}
+
+.lgd-code-block__copy {
+  flex: none;
+}
+
+/* Lines wrap, so a long one never pushes the page sideways. A wrapped line hangs under its own start. */
+.lgd-code-block__pre {
+  padding: var(--lgd-space-12) 0;
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-family: var(--lgd-font-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.lgd-code-block__pre--scroll {
+  overflow-x: auto;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+.lgd-code-block__pre code {
+  display: block;
+}
+
+/* When it scrolls, every line is as wide as the longest, so a marked line's bar and fill run the whole way. */
+.lgd-code-block__pre--scroll code {
+  min-width: max-content;
+}
+
+.lgd-code-block__line {
+  display: block;
+  padding: 0 var(--lgd-space-12) 0 var(--lgd-space-24);
+  border-left: var(--lgd-border-width-heavy) solid transparent;
+}
+
+/* A marked line: a bar on its edge and a pointer in the gutter, so it shows without any colour. */
+.lgd-code-block__line--marked {
+  position: relative;
+  border-left-color: var(--lgd-color-fg-strong);
+  background: var(--lgd-color-hover);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.lgd-code-block__line--marked::before {
+  position: absolute;
+  left: var(--lgd-space-8);
+  content: '>';
+}
+
+.lgd-code-block__failed {
+  padding: var(--lgd-space-8) var(--lgd-space-12);
+  border-top: var(--lgd-border-width) solid var(--lgd-color-border);
+  color: var(--lgd-color-critical);
+  font: var(--lgd-type-caption);
+}

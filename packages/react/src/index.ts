@@ -21,6 +21,7 @@ export {
   type ChatThreadProps,
 } from './Chat';
 export { Checkbox, type CheckboxProps } from './Checkbox';
+export { CodeBlock, type CodeBlockProps } from './CodeBlock';
 export { ConfirmSheet, type ConfirmSheetProps } from './ConfirmSheet';
 export { DatePicker, fromIsoDate, toIsoDate, type DatePickerProps } from './DatePicker';
 export { DitherBackdrop, type DitherBackdropProps } from './DitherBackdrop';
@@ -34,6 +35,7 @@ export { Hero, type HeroProps } from './Hero';
 export { LineChart, type LineChartProps } from './LineChart';
 export { Meter, type MeterProps } from './Meter';
 export { Metric, type MetricProps } from './Metric';
+export { NewPart, type NewPartProps } from './NewPart';
 export { Note, type NoteProps } from './Note';
 export { OtpInput, type OtpInputProps } from './OtpInput';
 export { Notification, NotificationList, type NotificationListProps, type NotificationProps } from './Notification';

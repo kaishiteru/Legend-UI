@@ -1,0 +1,201 @@
+/* Styles for the three parts the library does not have. Every value is a token. */
+
+/* code-compare: two blocks of code, stacked, each with its own copy button. */
+.x-code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-12);
+  min-width: 0;
+}
+
+.x-code__block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-12);
+  background: var(--lgd-color-surface);
+}
+
+.x-code__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-8) var(--lgd-space-16);
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+}
+
+.x-code__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* Long lines scroll inside the block, so the page never scrolls sideways at 320px. */
+.x-code__pre {
+  padding: var(--lgd-space-12) 0;
+  overflow-x: auto;
+  border-radius: 0 0 var(--lgd-radius-12) var(--lgd-radius-12);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  font-family: var(--lgd-font-mono);
+}
+
+.x-code__pre:focus-visible {
+  outline-offset: calc(0px - var(--lgd-border-width-strong));
+}
+
+.x-code__pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.x-code__line {
+  display: block;
+  padding: 0 var(--lgd-space-16);
+  border-left: var(--lgd-border-width-heavy) solid transparent;
+}
+
+/* The changed line: a bar at the edge and stronger, heavier text. No colour. */
+.x-code__line--changed {
+  border-left-color: var(--lgd-color-fg-strong);
+  color: var(--lgd-color-fg-strong);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.x-code__caption,
+.x-code__status {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-code__status:empty {
+  display: none;
+}
+
+/* star-rating: five native radios drawn as stars. Filled or outlined, never coloured. */
+.x-stars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.x-stars__set {
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.x-stars__set:disabled {
+  opacity: 0.5;
+}
+
+.x-stars__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-control);
+  height: var(--lgd-size-control);
+  border-radius: var(--lgd-radius-6);
+  cursor: pointer;
+}
+
+.x-stars__set:disabled .x-stars__option {
+  cursor: not-allowed;
+}
+
+.x-stars__set:not(:disabled) .x-stars__option:hover {
+  background: var(--lgd-color-hover);
+}
+
+.x-stars__star {
+  width: var(--lgd-space-24);
+  height: var(--lgd-space-24);
+  border-radius: var(--lgd-radius-2);
+  fill: none;
+  stroke: var(--lgd-color-border-strong);
+}
+
+.x-stars__star--on {
+  fill: var(--lgd-color-fg-strong);
+  stroke: var(--lgd-color-fg-strong);
+}
+
+/* The radio is hidden, so the ring is drawn around the whole 44px target. */
+.x-stars__option:has(.x-stars__input:focus-visible) {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: calc(0px - var(--lgd-border-width-strong));
+}
+
+.x-stars__value {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+/* signature-pad: a box to draw in, labelled like a Field. */
+.x-signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.x-signature__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* `color` is the ink: the script reads it, so the stroke follows the theme. */
+.x-signature__canvas {
+  display: block;
+  width: 100%;
+  height: var(--lgd-size-gauge);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+  color: var(--lgd-color-fg-strong);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.x-signature__canvas--invalid {
+  border-color: var(--lgd-color-critical);
+}
+
+.x-signature__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-4) var(--lgd-space-8);
+}
+
+.x-signature__hint {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-signature__error {
+  color: var(--lgd-color-critical);
+  font: var(--lgd-type-caption);
+}
+
+/* shortcut-hint: a caption with the keys drawn as keys. */
+.x-shortcut__text {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-shortcut__key {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+}

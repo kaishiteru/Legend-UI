@@ -62,7 +62,7 @@ export function BarList({ label, items, max, unit, format, className }: BarListP
               </span>
               <span className="lgd-bar-list__value lgd-tabular">{formatValue(item.value, unit, format)}</span>
               <span className="lgd-bar-list__track" aria-hidden="true">
-                <span className="lgd-bar-list__fill" style={{ '--lgd-bar-fraction': fraction } as CSSProperties} />
+                <span className="lgd-bar-list__fill" style={{ '--_bar-fraction': fraction } as CSSProperties} />
               </span>
             </li>
           );

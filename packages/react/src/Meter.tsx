@@ -125,7 +125,7 @@ export function Meter({ label, value, min = 0, max = 100, valueText, shape = 'ba
         <div
           {...meter}
           className="lgd-meter__track"
-          style={{ '--lgd-meter-fraction': fraction } as CSSProperties}
+          style={{ '--_meter-fraction': fraction } as CSSProperties}
         >
           <div className="lgd-meter__fill" />
         </div>

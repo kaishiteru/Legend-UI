@@ -31,7 +31,7 @@
   top: var(--lgd-border-width-strong);
   bottom: var(--lgd-border-width-strong);
   left: var(--lgd-border-width-strong);
-  width: calc((100% - var(--lgd-border-width-strong) * 2) * var(--lgd-meter-fraction, 0));
+  width: calc((100% - var(--lgd-border-width-strong) * 2) * var(--_meter-fraction, 0));
   background: var(--lgd-color-chart-fill);
 }
 

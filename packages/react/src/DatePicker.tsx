@@ -132,8 +132,8 @@ export function DatePicker({ label, value, onChange, min, max, placeholder = 'Ch
     const below = anchor.bottom + gap + height <= window.innerHeight;
     const top = below ? anchor.bottom + gap : Math.max(gap, anchor.top - gap - height);
     const left = Math.max(gap, Math.min(anchor.left, window.innerWidth - width - gap * 2));
-    element.style.setProperty('--lgd-anchor-top', `${top}px`);
-    element.style.setProperty('--lgd-anchor-left', `${left}px`);
+    element.style.setProperty('--_anchor-top', `${top}px`);
+    element.style.setProperty('--_anchor-left', `${left}px`);
   }
 
   // Keyboard moves carry focus to the new day; clicks on the month buttons leave it where it is.

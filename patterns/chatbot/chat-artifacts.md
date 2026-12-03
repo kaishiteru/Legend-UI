@@ -10,7 +10,8 @@ When the assistant writes a file, code or a document, show it as a card in the m
 3. Open a `Sheet` titled with the file's name. On desktop it is a side panel beside the chat; on a phone it rises
    from the bottom.
 4. At the top of the sheet, mark the content as AI-written with an `AiLabel` and one line asking for a check.
-5. Put the actions in the sheet's footer: Copy or Download first, then a quiet way back to the chat.
+5. Show code in a `CodeBlock`, so long lines wrap on a phone.
+6. Put the actions in the sheet's footer: Copy or Download first, then a quiet way back to the chat.
 
 ## Rules
 

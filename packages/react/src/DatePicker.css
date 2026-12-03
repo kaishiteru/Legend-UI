@@ -152,7 +152,7 @@
 /* From tablet up: a small panel hanging under the button. Nothing dims the page. */
 @media (min-width: 48rem) {
   .lgd-date-picker__dialog {
-    inset: var(--lgd-anchor-top, 0) auto auto var(--lgd-anchor-left, 0);
+    inset: var(--_anchor-top, 0) auto auto var(--_anchor-left, 0);
     width: calc(var(--lgd-size-control) * 7 + var(--lgd-space-16) * 2);
     border-bottom: var(--lgd-border-width) solid var(--lgd-color-border-strong);
     border-radius: var(--lgd-radius-8);

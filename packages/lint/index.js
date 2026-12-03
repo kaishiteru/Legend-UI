@@ -1,5 +1,5 @@
 // eslint-plugin-legend: the Legend UI rules for JS and TSX. Every message says what to do instead.
-import { BADGE_TONES, FONT_SIZE_VAR, MESSAGES, TYPE_VAR, WHOLE_COLOR, findRawColor, isSpaceValue, splitValue } from './shared.js';
+import { BADGE_TONES, FONT_SIZE_VAR, MESSAGES, TYPE_VAR, WHOLE_COLOR, findRawColor, findUnknownToken, isSpaceValue, splitValue } from './shared.js';
 
 const COLOR_PROPS = /^(color|background|backgroundColor|border\w*|outline\w*|fill|stroke|boxShadow|caretColor|accentColor|textDecorationColor|columnRuleColor)$/;
 const SPACE_PROPS = /^(margin|padding)(Top|Right|Bottom|Left|Inline|Block|InlineStart|InlineEnd|BlockStart|BlockEnd)?$|^(gap|rowGap|columnGap)$/;
@@ -52,6 +52,22 @@ const noRawColor = rule(
         const found = findRawColor(text, { named: true });
         if (found) report(node, found);
       }
+    };
+    return {
+      Literal: (node) => check(node, node.value),
+      TemplateElement: (node) => check(node, node.value.cooked),
+    };
+  },
+);
+
+const knownToken = rule(
+  'Every --lgd- variable must be a token that exists.',
+  { unknown: '{{message}}' },
+  (context) => {
+    const check = (node, text) => {
+      if (typeof text !== 'string') return;
+      const found = findUnknownToken(text);
+      if (found) context.report({ node, messageId: 'unknown', data: { message: MESSAGES.token(found) } });
     };
     return {
       Literal: (node) => check(node, node.value),
@@ -154,15 +170,150 @@ const aiNeedsLabel = rule(
   }),
 );
 
+const stringValue = (attr) => {
+  const value = literalValue(attr);
+  return typeof value === 'string' ? value : undefined;
+};
+
+const newPartNeedsLabel = rule(
+  'A NewPart must say its name, its job and why no component fits.',
+  {
+    missing: 'This NewPart has no `{{prop}}`. Say {{what}}, so the person who reviews new parts can decide what it becomes.',
+    vague: 'This NewPart\'s `{{prop}}` is too short to mean anything. Say {{what}}, as a full sentence.',
+    name: 'Name this NewPart in lower case with hyphens, like "signature-pad", and use the same name wherever the part appears.',
+  },
+  (context) => ({
+    JSXOpeningElement(node) {
+      if (elementName(node) !== 'NewPart') return;
+      const asked = {
+        name: 'what the part is called',
+        job: 'what a person does with it',
+        why: 'why no component fits: what is missing, or what had to change',
+      };
+      for (const [prop, what] of Object.entries(asked)) {
+        const attr = attribute(node, prop);
+        if (!attr) {
+          context.report({ node, messageId: 'missing', data: { prop, what } });
+          continue;
+        }
+        const value = stringValue(attr);
+        if (value === undefined) continue;
+        if (prop === 'name') {
+          if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)) context.report({ node: attr, messageId: 'name' });
+        } else if (value.trim().split(/\s+/).length < 4) {
+          context.report({ node: attr, messageId: 'vague', data: { prop, what } });
+        }
+      }
+    },
+  }),
+);
+
+/** Every class name written as a string anywhere inside a className attribute. */
+function classNamesIn(node, out = []) {
+  if (!node || typeof node !== 'object') return out;
+  // In `size === 'sm' && 'lgd-button--sm'`, the 'sm' is being compared, not used as a class.
+  if (node.type === 'BinaryExpression') return out;
+  if (node.type === 'Literal' && typeof node.value === 'string') out.push(...node.value.split(/\s+/).filter(Boolean));
+  if (node.type === 'TemplateElement') out.push(...node.value.cooked.split(/\s+/).filter((part) => part && !part.endsWith('-')));
+  for (const [key, child] of Object.entries(node)) {
+    if (key === 'parent') continue;
+    if (Array.isArray(child)) child.forEach((item) => classNamesIn(item, out));
+    else if (child && typeof child === 'object' && typeof child.type === 'string') classNamesIn(child, out);
+  }
+  return out;
+}
+
+const noUnlabelledPart = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'A class that is not Legend\'s must belong to a labelled NewPart.' },
+    schema: [{ type: 'object', properties: { allow: { type: 'array', items: { type: 'string' } } }, additionalProperties: false }],
+    messages: {
+      unlabelled:
+        'The class "{{name}}" is not part of Legend UI. If a component does this job, use it (see decision-map.md). If none does, wrap the part in <NewPart name job why>, and start its classes with x-.',
+      restyle:
+        'Do not restyle <{{element}}> with the class "{{name}}". If it needs to look different, build the new look in a <NewPart base="{{element}}"> and say why.',
+      outside: 'The class "{{name}}" starts with x-, so it belongs to a new part. Put it on or inside a <NewPart name job why>.',
+    },
+  },
+  create(context) {
+    const allow = ['lgd-', ...(context.options[0]?.allow ?? [])];
+    const insideNewPart = (node) => {
+      for (let at = node; at; at = at.parent) {
+        if (at.type === 'JSXElement' && elementName(at.openingElement) === 'NewPart') return true;
+      }
+      return false;
+    };
+    // The component a piece of JSX is written in: `function Star() {...}` or `const Star = () => ...`.
+    const componentOf = (node) => {
+      for (let at = node; at; at = at.parent) {
+        if (at.type === 'FunctionDeclaration' && at.id) return at.id.name;
+        if (at.type === 'VariableDeclarator' && at.id.type === 'Identifier' && /Function/.test(at.init?.type ?? '')) return at.id.name;
+      }
+      return null;
+    };
+    // Which components each component renders, and which are rendered inside a NewPart.
+    const renders = new Map();
+    const labelledComponents = new Set();
+    const waiting = [];
+    return {
+      JSXOpeningElement(node) {
+        const name = elementName(node);
+        if (!name || !/^[A-Z]/.test(name) || name === 'NewPart') return;
+        if (insideNewPart(node.parent)) labelledComponents.add(name);
+        const owner = componentOf(node);
+        if (owner) renders.set(owner, (renders.get(owner) ?? new Set()).add(name));
+      },
+      JSXAttribute(node) {
+        if (node.name.name !== 'className') return;
+        const opening = node.parent;
+        const element = elementName(opening) ?? 'element';
+        const labelled = insideNewPart(opening.parent);
+        for (const name of classNamesIn(node.value)) {
+          if (allow.some((prefix) => name.startsWith(prefix))) continue;
+          if (name.startsWith('x-')) {
+            // It may still be labelled: a helper component of this file that is rendered inside a NewPart.
+            if (!labelled) waiting.push({ node, name, owner: componentOf(node) });
+          } else if (/^[A-Z]/.test(element) && element !== 'NewPart') {
+            context.report({ node, messageId: 'restyle', data: { name, element } });
+          } else {
+            context.report({ node, messageId: 'unlabelled', data: { name } });
+          }
+        }
+      },
+      'Program:exit'() {
+        // A component rendered by a labelled component is labelled too, however deep.
+        for (let grew = true; grew; ) {
+          grew = false;
+          for (const name of [...labelledComponents]) {
+            for (const child of renders.get(name) ?? []) {
+              if (!labelledComponents.has(child)) {
+                labelledComponents.add(child);
+                grew = true;
+              }
+            }
+          }
+        }
+        for (const { node, name, owner } of waiting) {
+          if (!owner || !labelledComponents.has(owner)) context.report({ node, messageId: 'outside', data: { name } });
+        }
+      },
+    };
+  },
+};
+
 const plugin = {
   meta: { name: 'eslint-plugin-legend', version: '0.1.0' },
   rules: {
     'no-raw-color': noRawColor,
+    'known-token': knownToken,
     'spacing-scale': spacingScale,
     'font-size-roles': fontSizeRoles,
     'badge-tone': badgeTone,
     'destructive-needs-safety': destructiveNeedsSafety,
     'ai-needs-label': aiNeedsLabel,
+    'new-part-needs-label': newPartNeedsLabel,
+    'no-unlabelled-part': noUnlabelledPart,
   },
   configs: {},
 };

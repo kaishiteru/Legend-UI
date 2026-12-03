@@ -164,7 +164,7 @@ export function TreeView({ label, items, selected, onSelect, defaultExpanded = [
             aria-selected={onSelect ? node.id === selected : undefined}
             tabIndex={node.id === tabStop ? 0 : -1}
             className="lgd-tree__item"
-            style={{ '--lgd-tree-depth': level - 1 } as CSSProperties}
+            style={{ '--_tree-depth': level - 1 } as CSSProperties}
             onFocus={() => setFocused(node.id)}
             onClick={() => {
               focus(node.id);

@@ -66,7 +66,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   const written = format ? format(value) : `${value.toLocaleString()}${unit}`;
   const share = max > min ? ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100 : 0;
   // The filled share is drawn by CSS from this one custom property.
-  const fill = { '--lgd-slider-fill': `${share}%` } as CSSProperties;
+  const fill = { '--_slider-fill': `${share}%` } as CSSProperties;
 
   const input = (
     <input

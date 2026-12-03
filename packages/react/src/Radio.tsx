@@ -15,9 +15,11 @@ const GroupContext = createContext<Group | null>(null);
  * @purpose A labelled set of Radios, of which exactly one is chosen.
  * @category Inputs
  * @use Choosing one of two to six options in a form, where each option needs its full label visible.
+ * @use `value=""` when the choice must be the person's own, such as accepting or overruling an AI suggestion: nothing starts chosen, so say a choice is needed and keep the next step disabled until one is made. Otherwise start on a safe default.
  * @avoid Two to four short options that switch a view. Use Segments.
  * @avoid More than six options. Use Select.
  * @avoid A single on-or-off choice. Use Checkbox or Toggle.
+ * @avoid Preselecting what an AI suggested. Show the suggestion beside the group and let the person choose it.
  * @a11y A `radiogroup` named by its label: Tab reaches it once, arrow keys move the choice.
  * @a11y `error` is tied to the group with `aria-describedby` and says how to fix the problem.
  * @example
@@ -27,8 +29,8 @@ const GroupContext = createContext<Group | null>(null);
  *   <Radio value="90" label="90 days" />
  * </RadioGroup>
  * @mistake
- * // No option chosen to start with, and no way to choose "none": pick a safe default.
- * <RadioGroup label="Snooze for" value="" onChange={setPeriod}>...</RadioGroup>
+ * // The AI's suggestion chosen for the person: it reads as their decision, and one press confirms it unread.
+ * <RadioGroup label="Severity" value={aiSuggestion} onChange={setSeverity}>...</RadioGroup>
  */
 export interface RadioGroupProps {
   /** Names the group. Always shown. */

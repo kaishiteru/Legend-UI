@@ -1,0 +1,167 @@
+/* Styles for the parts of the incident review that Legend UI has no component for.
+   Every class has the x- prefix and every value comes from a token. */
+
+/* Code block: the bucket policy, with its caption and Copy button above it. */
+.x-code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+.x-code__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+}
+
+.x-code__caption {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-name);
+}
+
+/* Lines wrap instead of scrolling sideways, so nothing is cut off at 320px. */
+.x-code__pre {
+  padding: var(--lgd-space-12);
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-8);
+  background: var(--lgd-color-stage);
+  color: var(--lgd-color-fg-strong);
+  font-size: var(--lgd-font-size-caption);
+  line-height: var(--lgd-line-height-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Star rating: five native radios, each a 44px target. */
+.x-rating {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.x-rating__stars {
+  display: flex;
+}
+
+.x-rating__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lgd-size-control);
+  height: var(--lgd-size-control);
+  color: var(--lgd-color-fg-faint);
+  cursor: pointer;
+}
+
+/* The radio covers the whole target and stays in the tab order; only the star is drawn. */
+.x-rating__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.x-rating__input:disabled {
+  cursor: not-allowed;
+}
+
+.x-rating__star {
+  width: var(--lgd-space-24);
+  height: var(--lgd-space-24);
+  border-radius: var(--lgd-radius-2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--lgd-border-width-strong);
+  stroke-linejoin: round;
+}
+
+/* A chosen star is filled as well as brighter, so it never relies on colour alone. */
+.x-rating__option--on {
+  color: var(--lgd-color-fg-strong);
+}
+
+.x-rating__option--on .x-rating__star {
+  fill: currentColor;
+}
+
+.x-rating__input:focus-visible + .x-rating__star {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: var(--lgd-border-width-heavy);
+}
+
+.x-rating__value {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+/* Signature pad. */
+.x-signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.x-signature__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lgd-space-8);
+}
+
+.x-signature__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* `color` is read by the script and used as the ink, so the ink follows the theme. */
+.x-signature__canvas {
+  display: block;
+  width: 100%;
+  height: var(--lgd-size-preview);
+  border: var(--lgd-border-width) dashed var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-stage);
+  color: var(--lgd-color-fg-strong);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.x-signature__canvas--invalid {
+  border-color: var(--lgd-color-critical);
+}
+
+.x-signature__hint {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Shortcut hint. */
+.x-shortcut {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-shortcut__key {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+  font-size: var(--lgd-font-size-caption);
+}
+
+/* The record shown once the incident is closed. */
+.x-closed {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}

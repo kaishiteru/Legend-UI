@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { Flow } from '@legend-ui/react';
+import { describe, expect, it, vi } from 'vitest';
+import { CodeBlock, Flow, NewPart } from '@legend-ui/react';
 import { ConditionalLogic } from '../../../patterns/examples/agents/ConditionalLogic';
 import { Marketplace } from '../../../patterns/examples/agents/Marketplace';
 import { MultiStepForm } from '../../../patterns/examples/agents/MultiStepForm';
@@ -123,5 +123,47 @@ describe('agent simulations, building and running', () => {
     expect(screen.queryByRole('button', { name: 'Remove Snapshot sweeper' })).toBeNull();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Install with these limits' }));
     expect(screen.getByRole('button', { name: 'Remove Snapshot sweeper' })).toBeTruthy();
+  });
+});
+
+describe('NewPart', () => {
+  it('carries its label where tools can read it and adds nothing people see or hear', () => {
+    const { container } = render(
+      <NewPart as="span" name="shortcut-hint" base="Tag" job="Show which keys run a command" why="No component shows keyboard keys" className="x-shortcut">
+        <kbd>K</kbd>
+      </NewPart>,
+    );
+    const part = container.firstElementChild as HTMLElement;
+    expect(part.tagName).toBe('SPAN');
+    expect(part.dataset).toMatchObject({ new: 'shortcut-hint', job: 'Show which keys run a command', why: 'No component shows keyboard keys', base: 'Tag' });
+    expect(part.className).toBe('x-shortcut');
+    expect(part.hasAttribute('role')).toBe(false);
+    expect(part.textContent).toBe('K');
+  });
+});
+
+describe('CodeBlock', () => {
+  const code = '{\n  "Effect": "Allow",\n  "Principal": "*"\n}';
+
+  it('is a named figure whose marked lines are read as changed, and it wraps by default', () => {
+    const { container } = render(<CodeBlock label="Before" language="JSON" marked={[3]} code={code} />);
+    expect(screen.getByRole('figure', { name: 'Before' })).toBeTruthy();
+    const lines = [...container.querySelectorAll('.lgd-code-block__line')];
+    expect(lines).toHaveLength(4);
+    expect(lines[2].textContent).toBe('Changed:   "Principal": "*"\n');
+    expect(lines[2].className).toContain('lgd-code-block__line--marked');
+    expect(container.querySelector('pre')!.hasAttribute('tabindex')).toBe(false);
+    expect(screen.getByText('JSON')).toBeTruthy();
+  });
+
+  it('copies the code and says so in the button, and a scrolling block can be reached from the keyboard', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    render(<CodeBlock label="The command" wrap={false} code="aws s3api get-bucket-policy" />);
+    expect(screen.getByRole('region', { name: 'The command' }).tabIndex).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy The command' }));
+    expect(writeText).toHaveBeenCalledWith('aws s3api get-bucket-policy');
+    expect(await screen.findByRole('button', { name: 'Copied The command' })).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toBe('The command copied');
   });
 });

@@ -32,7 +32,7 @@
 /* Each level steps in by 16px. A width, not padding, so every level stays on the 4px scale. */
 .lgd-tree__indent {
   flex: none;
-  width: calc(var(--lgd-space-16) * var(--lgd-tree-depth, 0));
+  width: calc(var(--lgd-space-16) * var(--_tree-depth, 0));
 }
 
 .lgd-tree__caret {

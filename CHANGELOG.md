@@ -52,6 +52,15 @@ First release.
   marketplace. The new `Flow` draws a workflow as a chain of boxes that splits at each condition. All 27 agent
   patterns are now in.
 - **Checks:** the browser checks run against a built copy of the docs, which halves their time.
+- **Built for agents to build from:** `decision-map.md` lists every component by the job it does, generated from
+  the manifests, with a "Not built" list. `NewPart` labels a part built because no component fit, with its job
+  and why, and `npm run new-parts` lists them for review. New lint rules: `legend/known-token` (a made-up token
+  name fails), `legend/no-unlabelled-part` and `legend/new-part-needs-label`. Rule 13 is new. A component's own
+  CSS variable now starts with `--_`, so the `--lgd-` prefix means a token.
+- **Agent test:** six agents built the same screen, three from `AGENTS.md` and three from the component source
+  alone; the brief, scorer and results are in `agent-test/`. What it found is fixed: a new `CodeBlock` (every
+  build had made its own), RadioGroup now says when to start with nothing chosen, rule 5 says an open sheet is
+  its own view, and `legend/no-unlabelled-part` follows helper components.
 - **Slashed divider:** `Divider` gains `kind="slashed"`, an 8px strip of diagonal slashes for a more technical
   break, horizontal or vertical.
 - **Navigation and feedback:** TopNav, TreeView, Steps, Notification, NotificationList and StatusSheet. Tabs

@@ -1,0 +1,173 @@
+/* Styles for the parts Legend has no component for. Every value is a token. */
+
+/* The AI's reason and its sources, stacked inside the suggestion card. */
+.x-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+}
+
+.x-suggestion__sources {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Code block: the bucket policy, with a copy button under it. */
+.x-code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+  min-width: 0;
+}
+
+.x-code__caption {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* Long lines scroll inside the block, so the page never scrolls sideways at 320px. */
+.x-code__pre {
+  max-width: 100%;
+  padding: var(--lgd-space-12);
+  overflow-x: auto;
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-stage);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  font-family: var(--lgd-font-mono);
+  white-space: pre;
+}
+
+.x-code__line {
+  display: block;
+}
+
+/* The changed line is marked by weight and a bar, not by a hue. */
+.x-code__line--changed {
+  box-shadow: inset var(--lgd-border-width-strong) 0 0 0 var(--lgd-color-fg-strong);
+  color: var(--lgd-color-fg-strong);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+.x-code__note {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+/* Star rating: five native radios, each a 44px target. */
+.x-stars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+}
+
+.x-stars__options {
+  display: flex;
+}
+
+.x-stars__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--lgd-size-control);
+  height: var(--lgd-size-control);
+  cursor: pointer;
+}
+
+.x-stars__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.x-stars__icon {
+  width: var(--lgd-size-avatar);
+  height: var(--lgd-size-avatar);
+  border-radius: var(--lgd-radius-6);
+  fill: none;
+  stroke: var(--lgd-color-border-strong);
+  stroke-width: var(--lgd-border-width-strong);
+  stroke-linejoin: round;
+}
+
+/* Chosen stars are filled as well as brighter: shape carries the value. */
+.x-stars__option[data-filled] .x-stars__icon {
+  fill: var(--lgd-color-fg-strong);
+  stroke: var(--lgd-color-fg-strong);
+}
+
+.x-stars__input:focus-visible + .x-stars__icon {
+  outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  outline-offset: var(--lgd-border-width-strong);
+}
+
+.x-stars__value {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+}
+
+/* Signature pad. */
+.x-signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+  min-width: 0;
+}
+
+.x-signature__label {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-body);
+  font-weight: var(--lgd-font-weight-name);
+}
+
+/* `color` is read by the script and used as the ink, so the ink follows the theme. */
+.x-signature__canvas {
+  display: block;
+  width: 100%;
+  height: calc(var(--lgd-space-32) * 4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-6);
+  background: var(--lgd-color-surface);
+  color: var(--lgd-color-fg-strong);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.x-signature__canvas[data-invalid] {
+  border-color: var(--lgd-color-critical);
+}
+
+.x-signature__hint {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-signature__error {
+  color: var(--lgd-color-critical);
+  font: var(--lgd-type-caption);
+}
+
+.x-signature__actions {
+  display: flex;
+}
+
+/* Shortcut hint. */
+.x-shortcut {
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+}
+
+.x-shortcut__key {
+  padding: 0 var(--lgd-space-4);
+  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-2);
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  font-family: var(--lgd-font-mono);
+}

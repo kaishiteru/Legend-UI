@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "paths": { "@legend-ui/react": ["../packages/react/src/index.ts"], "@legend-ui/core/tokens": ["../packages/core/tokens.ts"] } },
+  "include": ["runs"]
+}
