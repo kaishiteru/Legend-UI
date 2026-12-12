@@ -23,6 +23,8 @@ import {
 import { tokens } from '@legend-ui/core/tokens';
 import agentsMd from '../../AGENTS.md?raw';
 import changelogMd from '../../CHANGELOG.md?raw';
+import motionMd from '../../motion.md?raw';
+import writingMd from '../../writing.md?raw';
 import { Playground } from './Playground';
 import { CATEGORIES, kebab, manifests, navSections, patterns, routes, type Manifest } from './data';
 import { exampleById } from './examples';
@@ -431,6 +433,17 @@ function PatternPage({ id }: { id: string }) {
   );
 }
 
+/** A guide kept as Markdown at the repo root: its title, its first paragraph as the lede, then the rest. */
+function Guide({ markdown }: { markdown: string }) {
+  const [, title = '', lede = '', body = ''] = /^# (.+)\r?\n\r?\n(.+)\r?\n([\s\S]*)$/.exec(markdown) ?? [];
+  return (
+    <>
+      <PageHead eyebrow="Foundations" title={title} lede={lede} />
+      <Prose markdown={body} />
+    </>
+  );
+}
+
 function Proof() {
   return (
     <>
@@ -457,6 +470,8 @@ function pageFor(route: string): { title: string; content: ReactNode } {
   if (area === 'changelog') return { title: 'Changelog', content: <Changelog /> };
   if (area === 'tokens') return { title: 'Tokens', content: <Tokens /> };
   if (area === 'backdrops') return { title: 'Backdrops', content: <Backdrops /> };
+  if (area === 'writing') return { title: 'Writing', content: <Guide markdown={writingMd} /> };
+  if (area === 'motion') return { title: 'Motion', content: <Guide markdown={motionMd} /> };
   if (area === 'proof') return { title: 'Ownership flow', content: <Proof /> };
   return { title: 'Getting started', content: <GettingStarted /> };
 }

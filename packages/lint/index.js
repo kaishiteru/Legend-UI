@@ -128,6 +128,35 @@ const badgeTone = rule(
   }),
 );
 
+// Labels that say nothing about what happens next. See writing.md.
+const VAGUE_LABELS = new Set(['ok', 'okay', 'yes', 'no', 'submit', 'confirm', 'proceed', 'click here', 'here', 'more']);
+const LABELLED = new Set(['Button', 'LinkButton']);
+const LABEL_PROPS = new Set(['confirmLabel', 'cancelLabel', 'actionLabel']);
+const isVague = (text) => typeof text === 'string' && VAGUE_LABELS.has(text.trim().replace(/[.!…]+$/, '').toLowerCase());
+
+const vagueLabel = rule(
+  'A button label says what it does.',
+  {
+    vague:
+      'The label "{{label}}" does not say what happens. Name the action and what it acts on, such as "Delete 2 volumes" or "Save changes". The rules for words are in writing.md.',
+  },
+  (context) => ({
+    JSXElement(node) {
+      if (!LABELLED.has(elementName(node.openingElement))) return;
+      const texts = node.children.filter((child) => child.type !== 'JSXText' || child.value.trim());
+      if (texts.length !== 1) return;
+      const [only] = texts;
+      const label = only.type === 'JSXText' ? only.value : only.type === 'JSXExpressionContainer' && only.expression.type === 'Literal' ? only.expression.value : undefined;
+      if (isVague(label)) context.report({ node: only, messageId: 'vague', data: { label: String(label).trim() } });
+    },
+    JSXAttribute(node) {
+      if (!LABEL_PROPS.has(node.name.name)) return;
+      const label = literalValue(node);
+      if (isVague(label)) context.report({ node, messageId: 'vague', data: { label: String(label).trim() } });
+    },
+  }),
+);
+
 const destructiveNeedsSafety = rule(
   'A destructive Button must sit inside a ConfirmSheet or be paired with an Undo.',
   {
@@ -310,6 +339,7 @@ const plugin = {
     'spacing-scale': spacingScale,
     'font-size-roles': fontSizeRoles,
     'badge-tone': badgeTone,
+    'vague-label': vagueLabel,
     'destructive-needs-safety': destructiveNeedsSafety,
     'ai-needs-label': aiNeedsLabel,
     'new-part-needs-label': newPartNeedsLabel,

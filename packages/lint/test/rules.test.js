@@ -48,6 +48,22 @@ tester.run('font-size-roles', plugin.rules['font-size-roles'], {
   ],
 });
 
+tester.run('vague-label', plugin.rules['vague-label'], {
+  valid: [
+    `<Button>Delete 2 volumes</Button>`,
+    `<Button>{label}</Button>`,
+    `<Button><Icon /> No</Button>`,
+    `<p>Yes</p>`,
+    `<ConfirmSheet confirmLabel="Delete vol-0a31f2" cancelLabel="Keep it" />`,
+  ],
+  invalid: [
+    { code: `<Button>OK</Button>`, errors: [{ messageId: 'vague' }] },
+    { code: `<Button kind="primary">{'Submit'}</Button>`, errors: [{ messageId: 'vague' }] },
+    { code: `<LinkButton href="/docs">Click here</LinkButton>`, errors: [{ messageId: 'vague' }] },
+    { code: `<ConfirmSheet confirmLabel="Yes" />`, errors: [{ messageId: 'vague' }] },
+  ],
+});
+
 tester.run('badge-tone', plugin.rules['badge-tone'], {
   valid: [`<Badge tone="critical">Public</Badge>`, `<Badge>Waiting</Badge>`, `<Badge tone={tone}>x</Badge>`],
   invalid: [
@@ -145,6 +161,14 @@ describe('stylelint rules', () => {
     expect(await lint('.a { width: var(--_slider-fill); }')).toEqual([]);
     const { results } = await stylelint.lint({ code: '.a { color: var(--lgd-color-actin); }', config: { plugins, rules: recommended } });
     expect(results[0].warnings[0].text).toContain('--lgd-color-action');
+  });
+
+  it('rejects a raw time in a transition or animation, and lets zero and tokens through', async () => {
+    expect(await lint('.a { transition: opacity 200ms; }')).toEqual(['legend/motion-tokens']);
+    expect(await lint('.a { animation: spin 0.8s linear infinite; }')).toEqual(['legend/motion-tokens']);
+    expect(await lint('.a { transition-delay: 1s; }')).toEqual(['legend/motion-tokens']);
+    expect(await lint('.a { transition: transform var(--lgd-duration-fast); animation-duration: 0s; }')).toEqual([]);
+    expect(await lint('.a { animation: spin var(--lgd-duration-loop) steps(2, start) infinite; }')).toEqual([]);
   });
 
   it('rejects spacing off the scale and says what to use', async () => {

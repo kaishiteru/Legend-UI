@@ -45,7 +45,7 @@
 }
 
 .lgd-run-log__step--now .lgd-run-log__mark svg {
-  animation: lgd-spin 1s linear infinite;
+  animation: lgd-spin var(--lgd-duration-loop) linear infinite;
 }
 
 .lgd-run-log__step--next .lgd-run-log__mark,

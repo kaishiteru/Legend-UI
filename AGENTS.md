@@ -2,9 +2,10 @@
 
 Thirteen rules. Each one names the check that enforces it. Read in this order: these rules, then
 `decision-map.md` to find the component for each job, then the manifest in `manifests/` of each component you use.
+Before writing any words a person will read, read `writing.md`. Before making anything move, read `motion.md`.
 
-1. Use tokens. Never write a raw colour, spacing or font-size value, or a token name that does not exist.
-   Check: `legend/no-raw-color`, `legend/known-token`, `legend/spacing-scale`, `legend/font-size-roles` (ESLint and Stylelint).
+1. Use tokens. Never write a raw colour, spacing, font-size or duration value, or a token name that does not exist.
+   Check: `legend/no-raw-color`, `legend/known-token`, `legend/spacing-scale`, `legend/font-size-roles`, `legend/motion-tokens` (ESLint and Stylelint).
 2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
    Check: `legend/no-raw-color`, and the contrast check on every token pair.
 3. Add a Badge only when the person must act on it.
@@ -21,8 +22,8 @@ Thirteen rules. Each one names the check that enforces it. Read in this order: t
    Check: review. No tool can prove this; the patterns in `patterns/` show how.
 9. Build for 320px wide first. Touch targets are at least 44px.
    Check: the spacing check runs at 320px and measures every control.
-10. Every interactive element has a visible focus state and an accessible name.
-    Check: the focus check and the accessibility check (axe-core), in dark and light.
+10. Every interactive element has a visible focus state and an accessible name that says what it does: never "OK", "Yes" or "Submit".
+    Check: the focus check and the accessibility check (axe-core), in dark and light, and `legend/vague-label`.
 11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
     Check: use `Meter`; `legend/no-raw-color` stops a hand-made fill.
 12. Run `npm run check` before finishing. Do not disable a check to make it pass.

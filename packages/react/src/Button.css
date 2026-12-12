@@ -108,7 +108,7 @@
 .lgd-button__spinner svg {
   width: var(--lgd-size-icon);
   height: var(--lgd-size-icon);
-  animation: lgd-spin 800ms linear infinite;
+  animation: lgd-spin var(--lgd-duration-loop) linear infinite;
 }
 
 @keyframes lgd-spin {

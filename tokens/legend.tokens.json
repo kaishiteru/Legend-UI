@@ -457,7 +457,12 @@
   "duration": {
     "$type": "duration",
     "fast": {
-      "$value": "160ms"
+      "$value": "160ms",
+      "$description": "A change of state: hover, focus, a toggle sliding across"
+    },
+    "loop": {
+      "$value": "1000ms",
+      "$description": "One turn of a spinner or one blink of a caret, while something is working"
     },
     "toast": {
       "$value": "10000ms",

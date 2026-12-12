@@ -208,7 +208,7 @@
   height: 1em;
   background: var(--lgd-color-fg-strong);
   vertical-align: text-bottom;
-  animation: lgd-chat-caret 1s steps(2, start) infinite;
+  animation: lgd-chat-caret var(--lgd-duration-loop) steps(2, start) infinite;
   content: '';
 }
 

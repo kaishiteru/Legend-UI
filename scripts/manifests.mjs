@@ -171,6 +171,8 @@ export function buildManifests() {
     '',
     '- [AGENTS.md](AGENTS.md): The rules for agents, and the check that enforces each one',
     '- [decision-map.md](decision-map.md): Every component by the job it does, and what Legend UI does not have',
+    '- [writing.md](writing.md): The rules for every word a person reads: voice, names, buttons, states, numbers and dates',
+    '- [motion.md](motion.md): The three things that may move, what never does, and what happens when someone asks for less motion',
     '- [BRIEF.md](BRIEF.md): What Legend UI is and why each rule exists',
     '- [Tokens](packages/core/tokens.flat.json): Every token with its CSS variable and its dark and light values',
     '',

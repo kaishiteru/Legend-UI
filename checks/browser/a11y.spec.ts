@@ -30,20 +30,23 @@ test('every AI-written region carries an AiLabel', async ({ page }) => {
   }
 });
 
-// One test per theme here too: there is a docs page for every component and pattern.
+// There is a docs page for every component and pattern, so each theme is split in two: four tests that run in
+// parallel, each well inside the time limit.
 for (const theme of ['dark', 'light'] as const) {
-  test(`axe finds no violations in the docs pages (${theme})`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
-    await page.waitForSelector('[data-route]');
-    const routes = await page.evaluate(() => window.__LG_ROUTES__ ?? []);
-    expect(routes.length).toBeGreaterThan(40);
-    for (const route of routes) {
-      await page.goto(`/?theme=${theme}#/${route}`);
-      await page.waitForSelector(`[data-route="${route}"]`);
-      expect.soft(await violations(page), `docs ${route} (${theme})`).toEqual([]);
-    }
-  });
+  for (const half of [0, 1]) {
+    test(`axe finds no violations in the docs pages (${theme}, half ${half + 1} of 2)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/');
+      await page.waitForSelector('[data-route]');
+      const routes = await page.evaluate(() => window.__LG_ROUTES__ ?? []);
+      expect(routes.length).toBeGreaterThan(40);
+      for (const route of routes.filter((_, index) => index % 2 === half)) {
+        await page.goto(`/?theme=${theme}#/${route}`);
+        await page.waitForSelector(`[data-route="${route}"]`);
+        expect.soft(await violations(page), `docs ${route} (${theme})`).toEqual([]);
+      }
+    });
+  }
 }
 
 test('the docs navigation works on a phone', async ({ page }) => {

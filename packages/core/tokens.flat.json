@@ -473,7 +473,14 @@
   "duration.fast": {
     "type": "duration",
     "var": "--lgd-duration-fast",
-    "value": "160ms"
+    "value": "160ms",
+    "description": "A change of state: hover, focus, a toggle sliding across"
+  },
+  "duration.loop": {
+    "type": "duration",
+    "var": "--lgd-duration-loop",
+    "value": "1000ms",
+    "description": "One turn of a spinner or one blink of a caret, while something is working"
   },
   "duration.toast": {
     "type": "duration",

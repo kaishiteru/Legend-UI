@@ -37,7 +37,7 @@
 }
 
 .lgd-agent-status--working .lgd-agent-status__mark svg {
-  animation: lgd-spin 1s linear infinite;
+  animation: lgd-spin var(--lgd-duration-loop) linear infinite;
 }
 
 .lgd-agent-status--idle .lgd-agent-status__mark {

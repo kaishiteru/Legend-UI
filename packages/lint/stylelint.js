@@ -1,10 +1,11 @@
 // Stylelint rules for Legend UI. Use: { plugins: ['eslint-plugin-legend/stylelint'], rules: recommended }.
 import stylelint from 'stylelint';
-import { FONT_SIZE_VAR, MESSAGES, TYPE_VAR, findRawColor, findUnknownToken, isSpaceValue, splitValue } from './shared.js';
+import { FONT_SIZE_VAR, MESSAGES, TYPE_VAR, findRawColor, findRawTime, findUnknownToken, isSpaceValue, splitValue } from './shared.js';
 
 const { createPlugin, utils } = stylelint;
 
 const COLOR_PROPS = /^(color|background|border|outline|fill|stroke|box-shadow|text-shadow|caret-color|accent-color|text-decoration|column-rule)/;
+const TIME_PROPS = /^(transition|animation)(-duration|-delay)?$/;
 const SPACE_PROPS = /^(margin|padding)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(row-|column-)?gap$/;
 
 function makeRule(name, message, check) {
@@ -35,6 +36,7 @@ const plugins = [
     if (decl.prop === 'font') return value === 'inherit' || TYPE_VAR.test(value) ? null : value;
     return null;
   }),
+  makeRule('motion-tokens', MESSAGES.time, (decl) => (TIME_PROPS.test(decl.prop) ? findRawTime(decl.value) : null)),
 ];
 
 export const recommended = {
@@ -42,6 +44,7 @@ export const recommended = {
   'legend/known-token': true,
   'legend/spacing-scale': true,
   'legend/font-size-roles': true,
+  'legend/motion-tokens': true,
 };
 
 export default plugins;

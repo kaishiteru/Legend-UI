@@ -161,6 +161,8 @@ export const navSections: NavSection[] = [
     items: [
       { label: 'Tokens', href: '#/tokens' },
       { label: 'Backdrops', href: '#/backdrops' },
+      { label: 'Writing', href: '#/writing' },
+      { label: 'Motion', href: '#/motion' },
     ],
   },
   ...CATEGORIES.map((category) => ({

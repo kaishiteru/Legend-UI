@@ -112,7 +112,18 @@ export function findUnknownToken(value) {
   return null;
 }
 
+/** Returns the raw time found in a transition or animation value ("200ms", "0.3s"), or null. Zero and tokens are fine. */
+export function findRawTime(value) {
+  const text = String(value).replace(/var\([^)]*\)/gi, '');
+  for (const match of text.matchAll(/(?<![\w.-])(\d*\.?\d+)m?s\b/gi)) {
+    if (parseFloat(match[1]) !== 0) return match[0];
+  }
+  return null;
+}
+
 export const MESSAGES = {
+  time: (found) =>
+    `Raw time "${found}". Use a duration token: var(--lgd-duration-fast) for a change of state, var(--lgd-duration-loop) for a spinner or caret. Nothing else moves; see motion.md.`,
   token: (found) =>
     `"${found}" is not a token, so it has no value. Use one that exists, such as ${nearestTokens(found).join(', ')}. The tokens are listed in packages/core/tokens.flat.json; a component's own variable starts with --_.`,
   color: (found) =>

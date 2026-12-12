@@ -150,6 +150,7 @@ Written recipes with working examples, in `patterns/`:
 ## Making it agent friendly
 
 1. **`AGENTS.md` at the root.** A short list of imperative rules, thirteen today, each with the check that enforces it.
+   Two short guides sit beside it: `writing.md` for the words on screen and `motion.md` for what may move.
 2. **`llms.txt` at the root.** A short index that links to every manifest and pattern.
 3. **A manifest per component,** generated from the source into `manifests/<name>.json`:
    name, purpose, props with types and defaults, variants, when to use, when not to use, accessibility notes, one
@@ -161,6 +162,8 @@ Written recipes with working examples, in `patterns/`:
    - no `Badge` with a decorative tone
    - a destructive `Button` must sit inside a `ConfirmSheet` or be paired with an Undo
    - every AI-generated region needs an `AiLabel`
+   - a transition or animation takes its time from a duration token
+   - a button label says what it does, never "OK" or "Submit"
 
    Each failure message says what to do instead.
 5. **Copy-in install.** `npx legend-ui add button` copies the component source into the app, as well as the normal
@@ -173,7 +176,7 @@ Written recipes with working examples, in `patterns/`:
 ```md
 # Rules for agents working with Legend UI
 
-1. Use tokens. Never write a raw colour, spacing or font-size value, or a token name that does not exist.
+1. Use tokens. Never write a raw colour, spacing, font-size or duration value, or a token name that does not exist.
 2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
 3. Add a Badge only when the person must act on it.
 4. Keep one left edge per screen. Use LeadRow for label-and-text lists. In a ChatThread, the person's own messages sit on the right.
@@ -182,7 +185,7 @@ Written recipes with working examples, in `patterns/`:
 7. Label AI-written content with AiLabel, and show its sources.
 8. AI never decides alone. An agent acts only inside limits a person set. A person approves anything that can't be undone or goes over a limit, and confirms owners and severity.
 9. Build for 320px wide first. Touch targets are at least 44px.
-10. Every interactive element has a visible focus state and an accessible name.
+10. Every interactive element has a visible focus state and an accessible name that says what it does: never "OK", "Yes" or "Submit".
 11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
 12. Run `npm run check` before finishing. Do not disable a check to make it pass.
 13. Build with the components that exist: find them by job in `decision-map.md`. If none fits, build a NewPart and say its job and why. Never restyle a component.

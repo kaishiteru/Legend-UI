@@ -66,6 +66,7 @@
   --lgd-font-weight-caption: 400;
   --lgd-type-caption: 400 0.75rem/1rem var(--lgd-font-family);
   --lgd-duration-fast: 160ms;
+  --lgd-duration-loop: 1000ms;
   --lgd-duration-toast: 10000ms;
 }
 

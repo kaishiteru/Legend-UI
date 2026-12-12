@@ -80,6 +80,11 @@ First release.
   gains `kind="contained"`; Meter gains `shape="ring"`.
 - **Display type:** Saira Semi Condensed for page titles (28/32) and the new `Hero` banner (40px, 64px from
   tablet up, in capitals), with `DitherBackdrop`, a dependency-free WebGL pixel swirl in neutral tokens.
+- **Writing and motion:** two short guides, `writing.md` (voice, one name for one thing, buttons, states, numbers
+  and dates) and `motion.md` (the three things that may move, and what never does), each with a docs page under
+  Foundations. Two new checks: `legend/vague-label` rejects a button that only says "OK" or "Submit", and
+  `legend/motion-tokens` rejects a raw time in a transition or animation. A new `duration.loop` token sets the
+  speed of every spinner and caret.
 - **Docs:** left navigation, and one page per component with a playground and controls.
 - **Patterns:** AI suggestion with evidence, ownership hand-off, severity review, confirm or undo, partial
   failure, empty and done states.
