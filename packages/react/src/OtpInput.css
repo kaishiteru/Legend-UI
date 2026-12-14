@@ -19,10 +19,11 @@
   min-width: 0;
   height: var(--lgd-size-control);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
 }
 
 .lgd-otp__box--invalid .lgd-otp__slot {
@@ -31,7 +32,7 @@
 
 /* Focus rings the whole row, like any field; the box being typed into is edged in orange. */
 .lgd-otp__box:has(.lgd-otp__input:focus-visible) {
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   outline: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
   outline-offset: var(--lgd-border-width-strong);
 }
@@ -52,6 +53,7 @@
   background: none;
   color: transparent;
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
   caret-color: transparent;
   cursor: text;
 }

@@ -33,13 +33,11 @@ export function SelfCorrection({ play = false }: { play?: boolean }) {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Draft the change that records the owner</p>
+      <Card title="Draft the change that records the owner">
         <RunLog label="Draft the change that records the owner" steps={steps} />
       </Card>
       {corrected ? (
-        <Card>
-          <p className="lgd-strong">What the agent corrected</p>
+        <Card title="What the agent corrected">
           <Card flush>
             <LeadList>
               <LeadRow lead="Found by">terraform validate, not by a person</LeadRow>

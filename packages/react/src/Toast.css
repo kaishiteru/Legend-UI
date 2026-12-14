@@ -1,13 +1,37 @@
-/* Fixed to the bottom edge. A modal Sheet lives in the top layer, so a toast is always under it. */
+/* Covers the screen 16px in from every edge, and places the toast inside it: on an edge or in a corner.
+   It lets every click through, so only the toast itself can be pressed. A modal Sheet lives in the top layer,
+   so a toast is always under it. */
 .lgd-toast-region {
   position: fixed;
-  right: var(--lgd-space-16);
-  bottom: var(--lgd-space-16);
-  left: var(--lgd-space-16);
+  inset: var(--lgd-space-16);
   z-index: 20;
   display: flex;
+  align-items: flex-end;
   justify-content: center;
   pointer-events: none;
+}
+
+.lgd-toast-region--top,
+.lgd-toast-region--top-left,
+.lgd-toast-region--top-right {
+  align-items: flex-start;
+}
+
+.lgd-toast-region--left,
+.lgd-toast-region--right {
+  align-items: center;
+}
+
+.lgd-toast-region--left,
+.lgd-toast-region--top-left,
+.lgd-toast-region--bottom-left {
+  justify-content: flex-start;
+}
+
+.lgd-toast-region--right,
+.lgd-toast-region--top-right,
+.lgd-toast-region--bottom-right {
+  justify-content: flex-end;
 }
 
 .lgd-toast {
@@ -19,7 +43,7 @@
   max-width: var(--lgd-size-panel);
   padding: var(--lgd-space-4) var(--lgd-space-4) var(--lgd-space-4) var(--lgd-space-16);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
   background: var(--lgd-color-surface);
   box-shadow: var(--lgd-shadow-float);
   pointer-events: auto;
@@ -29,6 +53,7 @@
   min-width: 0;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   overflow-wrap: anywhere;
 }
 
@@ -46,4 +71,25 @@
 .lgd-toast__dismiss svg {
   width: var(--lgd-size-icon);
   height: var(--lgd-size-icon);
+}
+
+/* Arriving: in from the edge it sits on. */
+.lgd-toast {
+  --_enter: 0 var(--lgd-space-16);
+
+  animation: lgd-enter var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+.lgd-toast-region--top .lgd-toast,
+.lgd-toast-region--top-left .lgd-toast,
+.lgd-toast-region--top-right .lgd-toast {
+  --_enter: 0 calc(var(--lgd-space-16) * -1);
+}
+
+.lgd-toast-region--left .lgd-toast {
+  --_enter: calc(var(--lgd-space-16) * -1) 0;
+}
+
+.lgd-toast-region--right .lgd-toast {
+  --_enter: var(--lgd-space-16) 0;
 }

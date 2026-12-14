@@ -5,6 +5,42 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildManifests } from '../../../scripts/manifests.mjs';
 import { findNewParts, group } from '../../../scripts/new-parts.mjs';
+import { THEMEABLE, buildTokens, readThemes, readTokens, themeProblems } from '../../../tokens/build.mjs';
+
+describe('themes', () => {
+  const tokens = readTokens();
+  const css = buildTokens()['packages/core/tokens.css'];
+  const blockOf = (selector) => css.slice(css.indexOf(`${selector} {`)).split('}')[0];
+  const names = (text) => [...text.matchAll(/--lgd-[\w-]+(?=:)/g)].map(([name]) => name).sort();
+
+  it('builds three sound themes, techie first and by default', () => {
+    expect(themeProblems()).toEqual([]);
+    expect(readThemes().map((theme) => theme.name)).toEqual(['techie', 'consumer', 'enterprise']);
+    expect(css).toContain(":root,\n[data-theme='techie'] {");
+  });
+
+  it('gives every theme the same set of variables, so a theme is whole wherever it is set', () => {
+    const techie = names(blockOf("[data-theme='techie']"));
+    expect(techie.length).toBeGreaterThan(50);
+    expect(names(blockOf("[data-theme='enterprise']"))).toEqual(techie);
+    expect(names(blockOf("[data-theme='consumer']"))).toEqual(techie);
+  });
+
+  it('changes only the themeable groups, and keeps the meanings of red, yellow and green', () => {
+    for (const token of tokens) {
+      if (!THEMEABLE.includes(token.path[0])) expect(token.changedIn, token.name).toEqual([]);
+    }
+    for (const name of ['color.critical', 'color.caution', 'color.success']) {
+      expect(tokens.find((token) => token.name === name).changedIn, name).toEqual([]);
+    }
+  });
+
+  it('writes a colour once for both modes, and the mode is only a colour scheme', () => {
+    expect(blockOf("[data-theme='enterprise']")).toContain('--lgd-color-action: light-dark(#171717, #ededed);');
+    expect(blockOf("[data-mode='light']").trim()).toBe("[data-mode='light'] {\n  color-scheme: light;");
+    expect(css).toContain("[data-mode='auto'] {\n  color-scheme: light dark;");
+  });
+});
 
 describe('decision map', () => {
   const map = buildManifests()['decision-map.md'];

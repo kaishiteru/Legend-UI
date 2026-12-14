@@ -1,19 +1,16 @@
+/* A plain chip, as tall as a small Avatar and the AI mark in a chat message, so they line up. */
 .lgd-ai-label {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--lgd-space-4);
-  /* A hairline box, square like a Tag, so it reads as a label and not as part of the heading. */
-  padding: 0 var(--lgd-space-4);
+  height: var(--lgd-size-avatar-sm);
+  padding: 0 var(--lgd-space-8);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-control);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
   white-space: nowrap;
-}
-
-.lgd-ai-label svg {
-  width: var(--lgd-size-icon);
-  height: var(--lgd-size-icon);
+  vertical-align: middle;
 }

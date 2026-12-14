@@ -66,8 +66,7 @@ export function ConditionalLogic() {
           {resource.id} would take the "{expensive ? 'Yes' : 'No'}" path: {expensive ? 'the owner is asked and a person decides' : 'it is archived and the owner is told'}.
         </p>
       </Card>
-      <Card>
-        <p className="lgd-strong">Workflow: deal with a long-unowned resource</p>
+      <Card title="Workflow: deal with a long-unowned resource">
         <Flow label="Deal with a long-unowned resource" nodes={nodes} />
       </Card>
     </>

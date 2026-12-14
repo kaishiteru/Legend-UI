@@ -14,6 +14,8 @@
 @import './CommandBar.css';
 @import './DatePicker.css';
 @import './DitherBackdrop.css';
+@import './PathBackdrop.css';
+@import './GlowBackdrop.css';
 @import './Divider.css';
 @import './DonutChart.css';
 @import './Field.css';

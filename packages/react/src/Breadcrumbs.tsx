@@ -1,4 +1,9 @@
+import { Fragment } from 'react';
 import { cx } from './cx';
+import { Menu } from './Menu';
+
+/** More than this many items, and the middle ones fold into a menu. */
+const MOST_SHOWN = 4;
 
 /**
  * @purpose Shows where a page sits in the hierarchy, with links back up.
@@ -10,6 +15,8 @@ import { cx } from './cx';
  * @a11y A `nav` landmark named "Breadcrumb", holding an ordered list.
  * @a11y The last item is the current page: plain text with `aria-current="page"`.
  * @a11y Separators are drawn in CSS and are not read out. Wraps at 320px rather than truncating.
+ * @use More than four levels fold: the first, a "…" menu holding the levels between, then the last two.
+ * @a11y The "…" button is named by how many levels it holds, such as "Show 3 more levels", and opens a Menu. Picking a level goes to its page.
  * @example
  * <Breadcrumbs
  *   items={[
@@ -30,27 +37,58 @@ export interface BreadcrumbsProps {
    * @default "Breadcrumb"
    */
   label?: string;
+  /**
+   * Goes to a level picked from the "…" menu. Pass your router's navigate here.
+   * @default Loads the level's `href` in the browser.
+   */
+  onNavigate?: (href: string) => void;
   className?: string;
 }
 
-export function Breadcrumbs({ items, label = 'Breadcrumb', className }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, label = 'Breadcrumb', onNavigate, className }: BreadcrumbsProps) {
+  const fold = items.length > MOST_SHOWN;
+  // Folded: the first item, the menu, then the last two. The menu holds everything between.
+  const hidden = fold ? items.slice(1, -2) : [];
+  const shown = fold ? [items[0], ...items.slice(-2)] : items;
+  const go = (href: string) => (onNavigate ? onNavigate(href) : window.location.assign(href));
+
+  const crumb = (item: (typeof items)[number], current: boolean) =>
+    item.href && !current ? (
+      <a href={item.href} className="lgd-breadcrumbs__link">
+        {item.label}
+      </a>
+    ) : (
+      <span aria-current={current ? 'page' : undefined} className="lgd-breadcrumbs__current">
+        {item.label}
+      </span>
+    );
+
   return (
     <nav aria-label={label} className={cx('lgd-breadcrumbs', className)}>
       <ol role="list" className="lgd-breadcrumbs__list">
-        {items.map((item, index) => {
-          const current = index === items.length - 1;
+        {shown.map((item, index) => {
+          const current = index === shown.length - 1;
           return (
-            <li key={`${item.label}-${index}`} className="lgd-breadcrumbs__item">
-              {item.href && !current ? (
-                <a href={item.href} className="lgd-breadcrumbs__link">
-                  {item.label}
-                </a>
-              ) : (
-                <span aria-current={current ? 'page' : undefined} className="lgd-breadcrumbs__current">
-                  {item.label}
-                </span>
-              )}
-            </li>
+            <Fragment key={`${item.label}-${index}`}>
+              <li className="lgd-breadcrumbs__item">{crumb(item, current)}</li>
+              {fold && index === 0 ? (
+                <li className="lgd-breadcrumbs__item">
+                  <Menu
+                    label={`Show ${hidden.length} more levels`}
+                    kind="quiet"
+                    caret={false}
+                    items={hidden.map((level, at) => ({ id: String(at), label: level.label, disabled: !level.href }))}
+                    onPick={(id) => {
+                      const href = hidden[Number(id)].href;
+                      if (href) go(href);
+                    }}
+                  >
+                    <span className="lgd-visually-hidden">Show {hidden.length} more levels</span>
+                    <span aria-hidden="true">{'\u2026'}</span>
+                  </Menu>
+                </li>
+              ) : null}
+            </Fragment>
           );
         })}
       </ol>

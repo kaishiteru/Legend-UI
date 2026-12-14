@@ -41,12 +41,11 @@ export function ScheduledTasks() {
   return (
     <>
       {tasks.map((task) => (
-        <Card key={task.id}>
-          <p className="lgd-strong">{task.name}</p>
-          <p>
+        <Card key={task.id} title={task.name}>
+          <p className="lgd-detail">
             {task.when}. {task.on ? `Next run: ${task.next}.` : 'Paused: it will not run.'}
           </p>
-          <p>Last run: {task.last}</p>
+          <p className="lgd-detail">Last run: {task.last}</p>
           <Toggle
             label={
               <>
@@ -66,8 +65,7 @@ export function ScheduledTasks() {
         </Card>
       ))}
       {ran ? <p role="status">Started "{ran}" once. Its schedule is unchanged, and it runs inside the same limits as always.</p> : null}
-      <Card>
-        <p className="lgd-strong">Schedule something new</p>
+      <Card title="Schedule something new">
         <Field label="What should the agent do" value={name} onChange={(event) => setName(event.target.value)} hint="One task, in plain words." />
         <Select label="Repeat" value={repeat} onChange={(event) => setRepeat(event.target.value)}>
           <option value="daily">Every day</option>
@@ -79,7 +77,7 @@ export function ScheduledTasks() {
             <option key={option}>{option}</option>
           ))}
         </Select>
-        <p>
+        <p className="lgd-detail">
           First run: {REPEATS[repeat].next.toLowerCase()} at {time}.
         </p>
         <div>

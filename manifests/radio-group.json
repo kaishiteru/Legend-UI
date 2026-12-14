@@ -50,15 +50,28 @@
       "description": "Disables every option."
     },
     {
+      "name": "orientation",
+      "type": "'vertical' | 'horizontal'",
+      "required": false,
+      "default": "vertical",
+      "description": "`vertical` stacks the options; `horizontal` puts them on one line, wrapping when the line runs out."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
     }
   ],
-  "variants": {},
+  "variants": {
+    "orientation": [
+      "vertical",
+      "horizontal"
+    ]
+  },
   "whenToUse": [
     "Choosing one of two to six options in a form, where each option needs its full label visible.",
-    "`value=\"\"` when the choice must be the person's own, such as accepting or overruling an AI suggestion: nothing starts chosen, so say a choice is needed and keep the next step disabled until one is made. Otherwise start on a safe default."
+    "`value=\"\"` when the choice must be the person's own, such as accepting or overruling an AI suggestion: nothing starts chosen, so say a choice is needed and keep the next step disabled until one is made. Otherwise start on a safe default.",
+    "`orientation=\"horizontal\"` for two to four short options, such as sizes or kinds, that fit on one line."
   ],
   "whenNotToUse": [
     "Two to four short options that switch a view. Use Segments.",

@@ -67,6 +67,7 @@
     "A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.",
     "The selected tab uses `action-text` and an underline, never colour alone.",
     "Scrolls sideways at 320px rather than wrapping or shrinking.",
+    "The underline or outline slides to the new tab. It jumps instead when the system asks for reduced motion.",
     "`kind=\"contained\"` draws the tabs inside an outlined box; the selected tab gets a full outline instead of an underline."
   ],
   "example": "<Tabs\n  id=\"resource\"\n  label=\"Resource\"\n  items={[{ value: 'evidence', label: 'Evidence' }, { value: 'history', label: 'History' }]}\n  value={tab}\n  onChange={setTab}\n/>\n<TabPanel tabsId=\"resource\" value=\"evidence\" selected={tab === 'evidence'}>...</TabPanel>\n<TabPanel tabsId=\"resource\" value=\"history\" selected={tab === 'history'}>...</TabPanel>",

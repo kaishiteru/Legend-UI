@@ -5,11 +5,26 @@
   min-width: 0;
   padding: var(--lgd-space-16);
   border: var(--lgd-border-width) solid var(--lgd-color-border);
-  border-radius: var(--lgd-radius-12);
+  border-radius: var(--lgd-radius-card);
   background: var(--lgd-color-surface);
+  /* None in a flat theme. A theme that lifts its cards sets the token. */
+  box-shadow: var(--lgd-shadow-card);
 }
 
 .lgd-card--flush {
   gap: 0;
   padding: 0;
+}
+
+/* The title: the heading role, a step larger than the body text below it. */
+.lgd-card__title {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
+  overflow-wrap: anywhere;
+}
+
+/* In a flush card the content pads itself, so the title pads too. */
+.lgd-card--flush > .lgd-card__title {
+  padding: var(--lgd-space-16) var(--lgd-space-16) var(--lgd-space-8);
 }

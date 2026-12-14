@@ -11,7 +11,7 @@
   min-height: calc(var(--lgd-size-tile) * 3);
   overflow: hidden;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
 }
 
@@ -47,6 +47,7 @@
 .lgd-sketch-pad__state {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-sketch-pad__alternative {

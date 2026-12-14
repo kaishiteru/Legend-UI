@@ -10,7 +10,7 @@
   overflow: auto;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
   border-bottom: 0;
-  border-radius: var(--lgd-radius-12) var(--lgd-radius-12) 0 0;
+  border-radius: var(--lgd-radius-card) var(--lgd-radius-card) 0 0;
   background: var(--lgd-color-surface);
   box-shadow: var(--lgd-shadow-float);
   color: var(--lgd-color-fg);
@@ -38,6 +38,7 @@
   align-self: center;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
   overflow-wrap: anywhere;
 }
 
@@ -51,11 +52,13 @@
   height: var(--lgd-size-icon);
 }
 
+/* Room above and below sets the content apart from the title and the buttons. */
 .lgd-sheet__body {
   display: flex;
   flex-direction: column;
   gap: var(--lgd-space-12);
   min-width: 0;
+  padding: var(--lgd-space-16) 0;
 }
 
 /* Buttons stack full width on a phone, with the first one nearest the thumb's reach order. */
@@ -85,10 +88,32 @@
     max-height: 85dvh;
     margin: auto;
     border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-    border-radius: var(--lgd-radius-12);
+    border-radius: var(--lgd-radius-card);
   }
 
   .lgd-sheet__footer {
     flex-flow: row wrap;
+  }
+}
+
+/* Arriving: up from the bottom edge on a phone, in from the right as a side panel, and a short rise when centred. */
+.lgd-sheet[open] {
+  --_enter: 0 var(--lgd-space-32);
+
+  animation: lgd-enter var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+.lgd-sheet[open]::backdrop {
+  animation: lgd-fade var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+@media (min-width: 48rem) {
+  .lgd-sheet[open] {
+    --_enter: var(--lgd-space-32) 0;
+  }
+
+  .lgd-sheet--center[open] {
+    --_enter: 0 var(--lgd-space-8);
+    --_enter-scale: 0.98;
   }
 }

@@ -15,10 +15,10 @@
     },
     {
       "name": "size",
-      "type": "'md' | 'sm'",
+      "type": "'lg' | 'md' | 'sm'",
       "required": false,
       "default": "md",
-      "description": "`sm` is the compact button, for toolbars and table rows."
+      "description": "`lg` is 52px, for the one action of a hero or an empty state; `md` is 44px; `sm` is the compact button, for toolbars and table rows."
     },
     {
       "name": "loading",
@@ -49,6 +49,7 @@
       "destructive"
     ],
     "size": [
+      "lg",
       "md",
       "sm"
     ]
@@ -66,10 +67,11 @@
   ],
   "accessibility": [
     "Renders a native button, 44px tall, with a visible focus ring.",
-    "`size=\"sm\"` is 32px tall for dense toolbars; its touch target still reaches 44px.",
+    "`size=\"sm\"` is 32px tall for dense toolbars; its touch target still reaches 44px. `size=\"lg\"` is 52px.",
     "An icon-only button needs an `aria-label`.",
     "Defaults to `type=\"button\"` so it never submits a form by accident.",
     "Every kind has a hover and a pressed state, and keyboard focus shows a ring; the primary button also glows.",
+    "Secondary is a neutral fill and destructive a red one; quiet is text only. No kind is underlined under the pointer.",
     "While loading it shows a spinner, ignores clicks and is announced as busy (\"Loading\"), but stays focusable so focus is not lost."
   ],
   "example": "<Button kind=\"primary\" onClick={() => api.confirmOwner(id)}>Confirm owner</Button>",

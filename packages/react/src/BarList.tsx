@@ -10,7 +10,7 @@ import { cx } from './cx';
  * @avoid More than about ten rows. Show the top ten and link to a Table.
  * @avoid Values that do not share a unit or a scale.
  * @a11y A list named by its label. Each row reads as its label then its value; the bar is hidden from screen readers.
- * @a11y Bars follow the chart rule: an outlined track, a solid fill inset 2px, and the value as a number.
+ * @a11y Bars follow the chart rule: the value is written as a number. The theme draws the track: outlined with an inset fill, or a filled band.
  * @example
  * <BarList
  *   label="Monthly cost by team"

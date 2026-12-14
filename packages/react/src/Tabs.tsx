@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from './cx';
+import { useSelectionMark } from './useSelectionMark';
 
 /**
  * @purpose Switches between sections of a screen. Pair each tab with a TabPanel.
@@ -11,6 +12,7 @@ import { cx } from './cx';
  * @a11y A tablist: Tab reaches the selected tab, arrow keys, Home and End move between tabs.
  * @a11y The selected tab uses `action-text` and an underline, never colour alone.
  * @a11y Scrolls sideways at 320px rather than wrapping or shrinking.
+ * @a11y The underline or outline slides to the new tab. It jumps instead when the system asks for reduced motion.
  * @a11y `kind="contained"` draws the tabs inside an outlined box; the selected tab gets a full outline instead of an underline.
  * @example
  * <Tabs
@@ -48,6 +50,7 @@ export interface TabsProps {
 
 export function Tabs({ id, label, items, value, onChange, kind = 'underline', className }: TabsProps) {
   const list = useRef<HTMLDivElement>(null);
+  useSelectionMark(list, '[aria-selected="true"]', value);
 
   function onKeyDown(event: KeyboardEvent) {
     const index = items.findIndex((item) => item.value === value);
@@ -69,6 +72,7 @@ export function Tabs({ id, label, items, value, onChange, kind = 'underline', cl
 
   return (
     <div ref={list} role="tablist" aria-label={label} className={cx('lgd-tabs', kind === 'contained' && 'lgd-tabs--contained', className)} onKeyDown={onKeyDown}>
+      <span aria-hidden="true" className="lgd-tabs__mark" />
       {items.map((item) => {
         const selected = item.value === value;
         return (

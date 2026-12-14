@@ -36,6 +36,11 @@ const plugins = [
     if (decl.prop === 'font') return value === 'inherit' || TYPE_VAR.test(value) ? null : value;
     return null;
   }),
+  // Reported once per rule, on its first declaration.
+  makeRule('no-theme-selector', MESSAGES.themeSelector, (decl) => {
+    const selector = decl.parent?.selector;
+    return selector && decl.parent.first === decl && /\[data-(theme|mode)\b/.test(selector) ? selector.replace(/\s+/g, ' ') : null;
+  }),
   makeRule('motion-tokens', MESSAGES.time, (decl) => (TIME_PROPS.test(decl.prop) ? findRawTime(decl.value) : null)),
 ];
 
@@ -45,6 +50,7 @@ export const recommended = {
   'legend/spacing-scale': true,
   'legend/font-size-roles': true,
   'legend/motion-tokens': true,
+  'legend/no-theme-selector': true,
 };
 
 export default plugins;

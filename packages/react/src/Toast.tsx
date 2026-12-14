@@ -14,6 +14,8 @@ import { cx } from './cx';
  * @a11y A polite live region: announced without moving focus.
  * @a11y Stays 10 seconds, and the timer pauses while it is hovered or focused. With `persist` it stays until dismissed.
  * @a11y Sits under any open Sheet, so it never covers one.
+ * @use `placement` to keep it clear of what the person is working on: a corner away from a busy panel, or the top when the bottom holds a SelectionBar.
+ * @a11y On a phone every toast runs the full width; `placement` then sets only whether it sits at the top, the middle or the bottom.
  * @example
  * <Toast open={archived} onUndo={restore} onDismiss={() => setArchived(false)}>
  *   vol-0a31f2 archived
@@ -42,6 +44,11 @@ export interface ToastProps {
    */
   duration?: number;
   /**
+   * Where on the screen it appears: an edge or a corner.
+   * @default "bottom"
+   */
+  placement?: 'top' | 'top-right' | 'right' | 'bottom-right' | 'bottom' | 'bottom-left' | 'left' | 'top-left';
+  /**
    * Label of the undo button.
    * @default "Undo"
    */
@@ -63,6 +70,7 @@ export function Toast({
   duration = 10000,
   undoLabel = 'Undo',
   dismissLabel = 'Dismiss',
+  placement = 'bottom',
   className,
 }: ToastProps) {
   const [paused, setPaused] = useState(false);
@@ -74,7 +82,7 @@ export function Toast({
   }, [open, persist, paused, duration, onDismiss]);
 
   return (
-    <div className="lgd-toast-region" role="status" aria-live="polite">
+    <div className={`lgd-toast-region lgd-toast-region--${placement}`} role="status" aria-live="polite">
       {open ? (
         <div
           className={cx('lgd-toast', className)}

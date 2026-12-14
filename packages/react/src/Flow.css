@@ -31,14 +31,14 @@
   gap: var(--lgd-space-8) var(--lgd-space-12);
   padding: var(--lgd-space-12) var(--lgd-space-16);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
 }
 
 /* What starts a flow and where it ends are round-cornered, so the two ends read differently from the steps. */
 .lgd-flow__node--trigger,
 .lgd-flow__node--end {
-  border-radius: var(--lgd-radius-12);
+  border-radius: var(--lgd-radius-card);
 }
 
 /* A condition is drawn with a doubled edge: it is where the flow splits. */
@@ -67,30 +67,32 @@
   align-items: baseline;
   gap: var(--lgd-space-4) var(--lgd-space-8);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-flow__kind {
   color: var(--lgd-color-fg-faint);
-  text-transform: uppercase;
+  text-transform: var(--lgd-font-label-case);
 }
 
 .lgd-flow__tool {
   padding: 0 var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   color: var(--lgd-color-fg);
-  text-transform: uppercase;
+  text-transform: var(--lgd-font-label-case);
 }
 
 .lgd-flow__mark {
   color: var(--lgd-color-fg-strong);
   font-weight: var(--lgd-font-weight-name);
-  text-transform: uppercase;
+  text-transform: var(--lgd-font-label-case);
 }
 
 .lgd-flow__label {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
   overflow-wrap: anywhere;
 }
@@ -98,6 +100,7 @@
 .lgd-flow__detail {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-flow__action {
@@ -126,6 +129,7 @@
 .lgd-flow__answer {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
-  text-transform: uppercase;
+  text-transform: var(--lgd-font-label-case);
 }

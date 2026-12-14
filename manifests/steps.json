@@ -25,15 +25,28 @@
       "description": "The index of the current step, from 0. Steps before it are done. Use `steps.length` when all are done."
     },
     {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "horizontal",
+      "description": "`horizontal` is a row from tablet width up and a column on phones; `vertical` is a column at every width."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
     }
   ],
-  "variants": {},
+  "variants": {
+    "orientation": [
+      "horizontal",
+      "vertical"
+    ]
+  },
   "whenToUse": [
     "Flows of three to six steps that happen in order: set up, claim, review.",
-    "Above the content of the current step, so people know how far they have to go."
+    "Above the content of the current step, so people know how far they have to go.",
+    "`orientation=\"vertical\"` beside the content in a side panel, or when the steps carry a line of detail each."
   ],
   "whenNotToUse": [
     "Steps that can be done in any order. Use Tabs or a checklist.",
@@ -43,7 +56,7 @@
   "accessibility": [
     "An ordered list named by its label. The current step has `aria-current=\"step\"`; the others are announced as done or to do.",
     "State shows by shape as well as colour: a tick for done, a heavy ring for current, a thin ring for to do.",
-    "A column on phones and a row from tablet width up."
+    "A column on phones and a row from tablet width up. With `orientation=\"vertical\"` it stays a column at every width."
   ],
   "example": "<Steps\n  label=\"Claim a resource\"\n  current={1}\n  steps={[{ label: 'Find' }, { label: 'Suggest' }, { label: 'Confirm' }, { label: 'Record' }]}\n/>",
   "mistake": "// Steps used as tabs: clicking a step skips the work in between.\n<Steps label=\"Setup\" current={step} steps={steps} onClick={jumpTo} />"

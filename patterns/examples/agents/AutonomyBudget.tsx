@@ -36,9 +36,8 @@ export function AutonomyBudget({ play = false }: { play?: boolean }) {
   return (
     <>
       {phase === 'setup' ? (
-        <Card>
-          <p className="lgd-strong">Ask the suggested owner of each unowned resource</p>
-          <p>{RESOURCES} resources. Set how far the agent may go before it must stop and check with you.</p>
+        <Card title="Ask the suggested owner of each unowned resource">
+          <p className="lgd-detail">{RESOURCES} resources. Set how far the agent may go before it must stop and check with you.</p>
           <Slider label="Stop after" unit=" actions" min={5} max={50} step={5} value={cap} onChange={setCap} />
           <Slider label="Or after" unit=" minutes" min={5} max={30} step={5} value={minutes} onChange={setMinutes} />
           <div className="lgd-actions">
@@ -54,11 +53,8 @@ export function AutonomyBudget({ play = false }: { play?: boolean }) {
           </div>
         </Card>
       ) : (
-        <Card>
-          <p className="lgd-strong">
-            {phase === 'running' ? 'Agent running' : phase === 'paused' ? 'Agent paused' : phase === 'limit' ? 'Agent stopped at its limit' : 'Run ended'}
-          </p>
-          <p>Asking the suggested owner of each unowned resource.</p>
+        <Card title={phase === 'running' ? 'Agent running' : phase === 'paused' ? 'Agent paused' : phase === 'limit' ? 'Agent stopped at its limit' : 'Run ended'}>
+          <p className="lgd-detail">Asking the suggested owner of each unowned resource.</p>
           <Meter label="Actions used" value={Math.min(used, cap)} max={cap} valueText={`${Math.min(used, cap)} of ${cap}`} />
           <Meter label="Time used" value={Math.min(elapsed, minutes)} max={minutes} valueText={`${left} min left of ${minutes}`} />
           {phase === 'running' || phase === 'paused' ? (

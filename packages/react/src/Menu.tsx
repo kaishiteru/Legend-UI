@@ -53,6 +53,12 @@ export interface MenuProps {
   /** Replaces what the button shows. The menu is still named by `label`. */
   children?: ReactNode;
   /**
+   * Shows the down arrow on the button. Turn it off only when the button's own content already says it opens a
+   * list, such as the "…" in Breadcrumbs.
+   * @default true
+   */
+  caret?: boolean;
+  /**
    * Disables the button.
    * @default false
    */
@@ -60,7 +66,7 @@ export interface MenuProps {
   className?: string;
 }
 
-export function Menu({ label, items, onPick, value, size = 'sm', kind = 'secondary', children, disabled = false, className }: MenuProps) {
+export function Menu({ label, items, onPick, value, size = 'sm', kind = 'secondary', children, caret = true, disabled = false, className }: MenuProps) {
   const menuId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -129,7 +135,7 @@ export function Menu({ label, items, onPick, value, size = 'sm', kind = 'seconda
         ) : (
           label
         ))}
-        <CaretDown aria-hidden="true" />
+        {caret ? <CaretDown aria-hidden="true" /> : null}
       </Button>
       <dialog
         ref={dialog}

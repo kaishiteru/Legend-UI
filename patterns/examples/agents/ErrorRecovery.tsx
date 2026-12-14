@@ -70,8 +70,7 @@ export function ErrorRecovery({ play = false }: { play?: boolean }) {
           <Radio value="stop" label="Stop and ask me straight away" />
         </RadioGroup>
       </Card>
-      <Card>
-        <p className="lgd-strong">Report the cost of unowned resources</p>
+      <Card title="Report the cost of unowned resources">
         <RunLog label="Report the cost of unowned resources" steps={steps} />
       </Card>
       {moment.ask && !resolution ? (

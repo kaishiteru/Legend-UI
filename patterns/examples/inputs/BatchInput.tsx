@@ -38,8 +38,7 @@ export function BatchInput({ play = false }: { play?: boolean }) {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Read 5 cost reports</p>
+      <Card title="Read 5 cost reports">
         <Meter label="Files dealt with" value={at} max={FILES.length} valueText={`${Math.min(at, FILES.length)} of ${FILES.length}`} />
         <RunLog label="Read 5 cost reports" steps={steps} />
         {finished ? null : (

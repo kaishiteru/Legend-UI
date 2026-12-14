@@ -64,13 +64,14 @@
   ],
   "whenNotToUse": [
     "A task that is running. That is progress, not a measurement.",
-    "Colouring the fill by status. Charts stay neutral; say the status in words or with a Badge.",
+    "Colouring the fill by status. A fill never means good or bad; say the status in words or with a Badge.",
     "Hiding the number. The bar is the picture, the number is the fact."
   ],
   "accessibility": [
     "`role=\"meter\"` with min, max and current value, named by its label.",
     "`valueText` is what a screen reader says, so write it as a person would: \"38 of 42\".",
-    "The ring follows the same rule as the bar: an outlined track, a solid fill inset 2px, and the number written in the middle."
+    "In a bar the number sits in a 128px column, so the bar keeps its width as the number changes, and bars stacked in a group line up.",
+    "The ring follows the same rule as the bar: the theme draws the track (outlined with an inset fill, or a filled band), and the number is written in the middle."
   ],
   "example": "<Meter label=\"Resources with an owner\" value={38} max={42} valueText=\"38 of 42\" />",
   "mistake": "// No written value and a status colour on the fill.\n<Meter label=\"Coverage\" value={90} className=\"green-fill\" valueText=\"\" />"

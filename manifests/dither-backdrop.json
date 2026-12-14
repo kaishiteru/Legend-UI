@@ -62,7 +62,7 @@
   "accessibility": [
     "Decorative: the canvas is hidden from screen readers and ignores the pointer.",
     "Holds still for people who ask for reduced motion, and pauses while it is off screen or the tab is hidden.",
-    "Lit pixels use the `border` token, so `fg-faint` text over them still passes 4.5:1 in both themes.",
+    "Lit pixels use the `border` token, so `fg-faint` text over them still passes 4.5:1 in every theme and mode.",
     "Without WebGL it draws nothing and the plain page colour shows through."
   ],
   "example": "<Hero\n  title=\"Every resource gets an owner\"\n  backdrop={<DitherBackdrop center={[0.3, 0.5]} />}\n/>",

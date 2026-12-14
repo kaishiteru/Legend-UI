@@ -30,16 +30,19 @@
 .lgd-row__name {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }
 
 .lgd-row__detail {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-row__meta {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-row__link {
@@ -84,6 +87,7 @@
 .lgd-lead-row__lead {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   line-height: var(--lgd-line-height-body);
   overflow-wrap: anywhere;
 }
@@ -91,6 +95,7 @@
 .lgd-lead-row__text {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   overflow-wrap: anywhere;
 }
 

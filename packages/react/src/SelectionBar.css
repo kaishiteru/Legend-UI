@@ -1,10 +1,11 @@
+/* A compact toolbar. Phone first: the count and Clear on one line, the actions under it. */
 .lgd-selection-bar {
   display: flex;
   flex-direction: column;
-  gap: var(--lgd-space-12);
-  padding: var(--lgd-space-16);
+  gap: var(--lgd-space-8);
+  padding: var(--lgd-space-8) var(--lgd-space-8) var(--lgd-space-8) var(--lgd-space-12);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-12);
+  border-radius: var(--lgd-radius-panel);
   background: var(--lgd-color-surface);
 }
 
@@ -17,7 +18,9 @@
 
 .lgd-selection-bar__count {
   color: var(--lgd-color-fg-strong);
-  font: var(--lgd-type-name);
+  font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
+  font-weight: var(--lgd-font-weight-name);
 }
 
 .lgd-selection-bar__actions {
@@ -29,18 +32,41 @@
 .lgd-selection-bar__other {
   display: flex;
   flex-direction: column;
-  gap: var(--lgd-space-8);
+  gap: var(--lgd-space-4);
 }
 
 .lgd-selection-bar__heading {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
+  letter-spacing: var(--lgd-font-label-tracking);
 }
 
+/* From tablet up: one line. The count, then the actions, with Clear at the far end. Other actions wrap under. */
 @media (min-width: 48rem) {
-  .lgd-selection-bar__actions {
+  .lgd-selection-bar {
     flex-flow: row wrap;
+    align-items: center;
+    gap: var(--lgd-space-8) var(--lgd-space-12);
+  }
+
+  .lgd-selection-bar__summary {
+    display: contents;
+  }
+
+  .lgd-selection-bar__summary .lgd-button {
+    order: 2;
+  }
+
+  .lgd-selection-bar__actions {
+    flex: 1;
+    flex-flow: row wrap;
+  }
+
+  .lgd-selection-bar__other {
+    flex: none;
+    order: 3;
+    width: 100%;
   }
 }

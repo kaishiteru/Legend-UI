@@ -67,8 +67,7 @@ export function AutonomyModes({ play = false }: { play?: boolean }) {
         </div>
         <p>{MEANING[mode]}</p>
       </Card>
-      <Card>
-        <p className="lgd-strong">Claim vol-0a31f2</p>
+      <Card title="Claim vol-0a31f2">
         <RunLog label="Claim vol-0a31f2" steps={steps} />
       </Card>
       {run.finished ? <p role="status">The run is finished. Change the mode to see where the agent stops.</p> : null}

@@ -19,6 +19,7 @@
   background: none;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
   text-align: start;
   cursor: pointer;
 }
@@ -40,11 +41,53 @@
   color: var(--lgd-color-action-text);
 }
 
+/* The panel is a one-row grid, so its height can run between nothing and its content's own height. */
 .lgd-accordion-item__panel {
+  --_moves: 1;
+
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.lgd-accordion-item__clip {
+  min-width: 0;
+  min-height: 0;
+}
+
+.lgd-accordion-item__content {
   display: flex;
   flex-direction: column;
   gap: var(--lgd-space-12);
   padding: 0 var(--lgd-space-16) var(--lgd-space-16);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
+}
+
+/* Opening and closing: the panel grows or shrinks to its content while the content fades. Accordion.tsx sets
+   data-phase for as long as it moves; at rest nothing is clipped, so a focus ring inside is never cut. */
+.lgd-accordion-item__panel[data-phase] .lgd-accordion-item__clip {
+  overflow: hidden;
+}
+
+.lgd-accordion-item__panel[data-phase='opening'] {
+  animation: lgd-accordion-open var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+.lgd-accordion-item__panel[data-phase='closing'] {
+  animation: lgd-accordion-close var(--lgd-duration-fast) var(--lgd-ease-out) forwards;
+}
+
+@keyframes lgd-accordion-open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes lgd-accordion-close {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
 }

@@ -4,7 +4,7 @@
   gap: var(--lgd-space-12);
   padding: var(--lgd-space-16);
   border: var(--lgd-border-width) solid var(--lgd-color-caution);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
   background: var(--lgd-color-surface);
 }
 
@@ -34,6 +34,7 @@
 .lgd-note__title {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }
 
 .lgd-note__body {
@@ -43,4 +44,5 @@
   gap: var(--lgd-space-12);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }

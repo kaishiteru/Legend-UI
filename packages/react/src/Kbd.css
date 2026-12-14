@@ -4,9 +4,10 @@
   padding: 0 var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
   border-bottom-width: var(--lgd-border-width-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-family: var(--lgd-font-mono);
   white-space: nowrap;
 }

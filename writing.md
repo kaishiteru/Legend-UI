@@ -19,6 +19,7 @@ Plain, exact and calm.
 - The ellipsis is one character, "…", and it means one thing: this is still working. "Reading it…"
 - Write "such as" and "and so on". Do not write "e.g.", "i.e." or "etc."
 - Contractions are fine: "can't", "don't", "isn't".
+- No em dashes. Use a comma, a colon or a full stop.
 
 ## One name for one thing
 
@@ -46,6 +47,12 @@ Pick the word from this table and use it every time. A second word for the same 
 - Keep the words the same along the way: the button says "Delete vol-0a31f2", the sheet's title says it, and the toast says "vol-0a31f2 deleted".
 - The way out of a sheet says what it keeps when that helps: "Keep it", "Not now". "Cancel" is fine when nothing has changed.
 - A link names where it goes: "Read the rules", not "Learn more".
+
+## Headings
+
+- A heading says what the section is about in the reader's words: "Needs an owner", not "Overview".
+- No eyebrow above a heading unless it says something the heading does not, such as which product or step this is.
+- Do not number sections for decoration. Number them when the order is the point.
 
 ## States
 

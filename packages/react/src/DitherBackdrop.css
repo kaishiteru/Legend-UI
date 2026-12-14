@@ -6,7 +6,9 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* The script reads these two as the dark and the lit pixel, so they follow the theme and the mode. */
   background: var(--lgd-color-page);
+  color: var(--lgd-color-border);
   image-rendering: pixelated;
   pointer-events: none;
 }

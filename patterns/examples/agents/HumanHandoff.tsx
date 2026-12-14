@@ -68,8 +68,7 @@ export function HumanHandoff({ play = false }: { play?: boolean }) {
         />
       </Card>
       {phase !== 'assistant' ? (
-        <Card>
-          <p className="lgd-strong">What Maya Chen was sent</p>
+        <Card title="What Maya Chen was sent">
           <Card flush>
             <LeadList>
               <LeadRow lead="You asked">Restore vol-0a31f2 today. It was archived by mistake.</LeadRow>

@@ -1,7 +1,7 @@
 // Accessibility check: axe-core on every example, in dark and light, plus the docs pages themselves.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { variants, visit } from './harness';
+import { THEMES, variants, visit } from './harness';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -10,40 +10,42 @@ async function violations(page: Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
 }
 
-// One test per theme, so the two run in parallel and each stays well inside the time limit.
-for (const theme of ['dark', 'light'] as const) {
-  test(`axe finds no violations in any example (${theme})`, async ({ page }) => {
-    for (const variant of await variants(page)) {
-      if (variant.theme !== theme) continue;
-      await visit(page, variant);
-      expect.soft(await violations(page), variant.label).toEqual([]);
-    }
-  });
+// One test per theme and mode, so they run in parallel and each stays well inside the time limit.
+for (const theme of THEMES) {
+  for (const mode of ['dark', 'light'] as const) {
+    test(`axe finds no violations in any example (${theme}, ${mode})`, async ({ page }) => {
+      for (const variant of await variants(page, theme)) {
+        if (variant.mode !== mode) continue;
+        await visit(page, variant);
+        expect.soft(await violations(page), variant.label).toEqual([]);
+      }
+    });
+  }
 }
 
 test('every AI-written region carries an AiLabel', async ({ page }) => {
   for (const variant of await variants(page)) {
-    if (variant.theme === 'light') continue;
+    if (variant.mode === 'light') continue;
     await visit(page, variant);
     const unlabelled = await page.locator('[data-ai]:not(:has(.lgd-ai-label))').count();
     expect.soft(unlabelled, `${variant.label}: add <AiLabel /> or use <Section ai>`).toBe(0);
   }
 });
 
-// There is a docs page for every component and pattern, so each theme is split in two: four tests that run in
-// parallel, each well inside the time limit.
-for (const theme of ['dark', 'light'] as const) {
-  for (const half of [0, 1]) {
-    test(`axe finds no violations in the docs pages (${theme}, half ${half + 1} of 2)`, async ({ page }) => {
+// There is a docs page for every component and pattern, so each mode is split in three: six tests that run in
+// parallel, each well inside the time limit. The docs pages run in the default theme; the examples above cover the rest.
+for (const mode of ['dark', 'light'] as const) {
+  for (const part of [0, 1, 2]) {
+    test(`axe finds no violations in the docs pages (${mode}, part ${part + 1} of 3)`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto('/');
       await page.waitForSelector('[data-route]');
       const routes = await page.evaluate(() => window.__LG_ROUTES__ ?? []);
       expect(routes.length).toBeGreaterThan(40);
-      for (const route of routes.filter((_, index) => index % 2 === half)) {
-        await page.goto(`/?theme=${theme}#/${route}`);
+      for (const route of routes.filter((_, index) => index % 3 === part)) {
+        await page.goto(`/?mode=${mode}#/${route}`);
         await page.waitForSelector(`[data-route="${route}"]`);
-        expect.soft(await violations(page), `docs ${route} (${theme})`).toEqual([]);
+        expect.soft(await violations(page), `docs ${route} (${mode})`).toEqual([]);
       }
     });
   }

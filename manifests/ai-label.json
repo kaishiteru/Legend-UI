@@ -1,6 +1,6 @@
 {
   "name": "AiLabel",
-  "purpose": "Marks content as written by AI: a spark icon and the letters \"AI\".",
+  "purpose": "Marks content as written by AI: a small chip with the letters \"AI\".",
   "category": "AI",
   "import": "import { AiLabel } from '@legend-ui/react';",
   "source": "packages/react/src/AiLabel.tsx",
@@ -23,7 +23,8 @@
   ],
   "accessibility": [
     "Reads as \"AI generated\" to a screen reader.",
-    "Neutral colour: orange is kept for things you can press."
+    "Neutral colour: orange is kept for things you can press.",
+    "As tall as the AI mark beside a chat message, so the two line up in a message head."
   ],
   "example": "<h2>Suggested owner <AiLabel /></h2>",
   "mistake": "// AI text with no label, so it reads as fact.\n<h2>Owner</h2>\n<p>{aiGuess.name}</p>"

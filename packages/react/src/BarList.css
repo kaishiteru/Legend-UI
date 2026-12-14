@@ -8,6 +8,7 @@
 .lgd-bar-list__title {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }
 
 .lgd-bar-list__items {
@@ -29,6 +30,7 @@
   min-width: 0;
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   overflow-wrap: anywhere;
 }
 
@@ -39,25 +41,28 @@
 .lgd-bar-list__value {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
-/* The chart rule: an outlined track, and a solid fill inset 2px. */
+/* The same track as a Meter: outlined with an inset fill, or a filled band, as the theme sets. */
 .lgd-bar-list__track {
   position: relative;
   grid-column: 1 / -1;
   height: var(--lgd-space-12);
-  border: var(--lgd-border-width) solid var(--lgd-color-chart-outline);
-  border-radius: var(--lgd-radius-2);
+  border: var(--lgd-chart-track-line) solid var(--lgd-color-chart-outline);
+  border-radius: var(--lgd-radius-mark);
+  background: var(--lgd-color-chart-track);
 }
 
 .lgd-bar-list__fill {
   position: absolute;
-  top: var(--lgd-border-width-strong);
-  bottom: var(--lgd-border-width-strong);
-  left: var(--lgd-border-width-strong);
-  width: calc((100% - var(--lgd-border-width-strong) * 2) * var(--_bar-fraction, 0));
-  background: var(--lgd-color-chart-fill);
+  top: var(--lgd-chart-track-gap);
+  bottom: var(--lgd-chart-track-gap);
+  left: var(--lgd-chart-track-gap);
+  width: calc((100% - var(--lgd-chart-track-gap) * 2) * var(--_bar-fraction, 0));
+  border-radius: var(--lgd-radius-mark);
+  background: var(--lgd-color-chart-1);
 }
 
 /* Tablet and up: label, bar and value on one line, with the bars sharing a left edge. */

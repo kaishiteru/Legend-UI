@@ -4,6 +4,7 @@
   align-items: center;
   column-gap: var(--lgd-space-8);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-breadcrumbs__item {

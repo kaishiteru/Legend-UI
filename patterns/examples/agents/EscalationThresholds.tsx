@@ -65,8 +65,7 @@ export function EscalationThresholds({ play = false }: { play?: boolean }) {
           With the line at ${line.toLocaleString()}, the agent archives {alone} of {RESOURCES.length} by itself and asks about {RESOURCES.length - alone}.
         </p>
       </Card>
-      <Card>
-        <p className="lgd-strong">Archive idle resources</p>
+      <Card title="Archive idle resources">
         <RunLog label="Archive idle resources" steps={steps} />
       </Card>
       <Replay onReplay={run.start} />

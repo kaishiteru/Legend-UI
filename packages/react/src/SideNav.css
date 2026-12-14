@@ -15,9 +15,10 @@
   padding: 0 var(--lgd-space-12);
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: var(--lgd-font-label-case);
+  letter-spacing: var(--lgd-font-label-tracking);
 }
 
 .lgd-side-nav__list {
@@ -34,6 +35,7 @@
   border-left: var(--lgd-border-width-strong) solid transparent;
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   text-decoration: none;
   overflow-wrap: anywhere;
 }

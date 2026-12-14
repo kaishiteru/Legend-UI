@@ -3,7 +3,7 @@
   max-width: 100%;
   overflow-x: auto;
   border: var(--lgd-border-width) solid var(--lgd-color-border);
-  border-radius: var(--lgd-radius-12);
+  border-radius: var(--lgd-radius-card);
   background: var(--lgd-color-surface);
 }
 
@@ -12,6 +12,7 @@
   border-collapse: collapse;
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-table th,
@@ -25,6 +26,7 @@
 .lgd-table thead th {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
 }
 
@@ -32,6 +34,7 @@
 .lgd-table tbody th {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }
 
 .lgd-table tbody tr {
@@ -59,7 +62,7 @@
   min-height: var(--lgd-size-control);
   padding: 0 var(--lgd-space-8);
   border: 0;
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   background: none;
   color: inherit;
   font: inherit;

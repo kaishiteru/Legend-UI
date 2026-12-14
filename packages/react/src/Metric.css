@@ -6,12 +6,14 @@
   min-width: 0;
 }
 
+/* The label: body size, a step above the caption-sized change line below the value. */
 .lgd-metric__label {
   color: var(--lgd-color-fg-faint);
-  font: var(--lgd-type-caption);
+  font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: var(--lgd-font-label-case);
+  letter-spacing: var(--lgd-font-label-tracking);
 }
 
 /* The figure in the display face, so headline numbers match the page titles. */
@@ -21,11 +23,13 @@
   gap: var(--lgd-space-4);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-title);
+  letter-spacing: var(--lgd-letter-spacing-title);
 }
 
 .lgd-metric__unit {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-metric__change {
@@ -34,6 +38,7 @@
   gap: var(--lgd-space-4);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-metric__trend {

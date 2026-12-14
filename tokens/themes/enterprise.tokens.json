@@ -1,0 +1,406 @@
+{
+  "$description": "Enterprise: precise and quiet, after the manner of Geist. One grotesque sans with tight titles, medium-weight labels as written, one 6px corner, hairline borders, a black or white primary button, and no shadow that is not holding something up. Only the tokens that differ from techie are listed.",
+  "color": {
+    "page": {
+      "$value": "#070d1a",
+      "$extensions": {
+        "legend": {
+          "light": "#fafafa"
+        }
+      },
+      "$description": "A deep navy in dark, not black: the surfaces and lines carry the same blue, so the theme reads as one colour."
+    },
+    "surface": {
+      "$value": "#0c1424",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "border": {
+      "$value": "#26324c",
+      "$extensions": {
+        "legend": {
+          "light": "#eaeaea"
+        }
+      }
+    },
+    "border-strong": {
+      "$value": "#8590a8",
+      "$extensions": {
+        "legend": {
+          "light": "#8f8f8f"
+        }
+      }
+    },
+    "fg-strong": {
+      "$value": "#ededed",
+      "$extensions": {
+        "legend": {
+          "light": "#171717"
+        }
+      }
+    },
+    "fg": {
+      "$value": "#d4d4d4",
+      "$extensions": {
+        "legend": {
+          "light": "#404040"
+        }
+      }
+    },
+    "fg-faint": {
+      "$value": "#a3acbf",
+      "$extensions": {
+        "legend": {
+          "light": "#666666"
+        }
+      }
+    },
+    "action": {
+      "$value": "#ededed",
+      "$description": "Fill of the primary button: white in dark mode, black in light.",
+      "$extensions": {
+        "legend": {
+          "light": "#171717"
+        }
+      }
+    },
+    "action-hover": {
+      "$value": "#cfcfcf",
+      "$extensions": {
+        "legend": {
+          "light": "#383838"
+        }
+      }
+    },
+    "on-action": {
+      "$value": "#070d1a",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "action-text": {
+      "$value": "#52a8ff",
+      "$description": "Links, selected tab, focus ring: the one blue.",
+      "$extensions": {
+        "legend": {
+          "light": "#0068d6"
+        }
+      }
+    },
+    "chart-fill": {
+      "$value": "#ededed",
+      "$extensions": {
+        "legend": {
+          "light": "#171717"
+        }
+      }
+    },
+    "chart-outline": {
+      "$value": "#a3acbf",
+      "$extensions": {
+        "legend": {
+          "light": "#666666"
+        }
+      }
+    },
+    "chart-1": {
+      "$value": "#52a8ff",
+      "$extensions": {
+        "legend": {
+          "light": "#0068d6"
+        }
+      }
+    },
+    "chart-2": {
+      "$value": "#a78bfa",
+      "$extensions": {
+        "legend": {
+          "light": "#7c3aed"
+        }
+      }
+    },
+    "chart-3": {
+      "$value": "#f472b6",
+      "$extensions": {
+        "legend": {
+          "light": "#c9287f"
+        }
+      }
+    },
+    "chart-4": {
+      "$value": "#22c3dd",
+      "$extensions": {
+        "legend": {
+          "light": "#0e7f9c"
+        }
+      }
+    },
+    "chart-5": {
+      "$value": "#a3acbf",
+      "$extensions": {
+        "legend": {
+          "light": "#6b7280"
+        }
+      }
+    },
+    "chart-track": {
+      "$value": "#26324c",
+      "$extensions": {
+        "legend": {
+          "light": "#eaeaea"
+        }
+      }
+    },
+    "stage": {
+      "$value": "#0f1829",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "hover": {
+      "$value": "#17223a",
+      "$extensions": {
+        "legend": {
+          "light": "#f0f0f0"
+        }
+      }
+    },
+    "neutral-fill": {
+      "$value": "#1a2438",
+      "$extensions": {
+        "legend": {
+          "light": "#f0f0f0"
+        }
+      }
+    },
+    "neutral-fill-hover": {
+      "$value": "#24304a",
+      "$extensions": {
+        "legend": {
+          "light": "#e5e5e5"
+        }
+      }
+    },
+    "mark-fill": {
+      "$value": "#1a2438",
+      "$extensions": {
+        "legend": {
+          "light": "#f0f0f0"
+        }
+      }
+    },
+    "backdrop-glow": {
+      "$value": "#070d1a",
+      "$extensions": {
+        "legend": {
+          "light": "#fafafa"
+        }
+      }
+    },
+    "quiet-fill": {
+      "$value": "#131d32",
+      "$extensions": {
+        "legend": {
+          "light": "#f4f4f4"
+        }
+      }
+    },
+    "scrim": {
+      "$value": "#040812cc",
+      "$extensions": {
+        "legend": {
+          "light": "#00000066"
+        }
+      }
+    }
+  },
+  "radius": {
+    "mark": {
+      "$value": "4px"
+    },
+    "control": {
+      "$value": "6px"
+    },
+    "panel": {
+      "$value": "6px"
+    },
+    "card": {
+      "$value": "6px",
+      "$description": "One corner for everything that rests on the page."
+    },
+    "round": {
+      "$value": "999px"
+    }
+  },
+  "font": {
+    "family": {
+      "$value": [
+        "Geist",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Geist",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "The same family as everything else; titles differ by size, weight and tracking."
+    },
+    "mono": {
+      "$value": [
+        "Geist Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ]
+    },
+    "display-case": {
+      "$value": "none"
+    },
+    "label-case": {
+      "$value": "none"
+    },
+    "label-tracking": {
+      "$value": "0em"
+    }
+  },
+  "type": {
+    "title": {
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "32px",
+        "lineHeight": "40px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.04em"
+      }
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "name": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 500,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Medium, not semibold: labels and buttons are quiet."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "A size up from techie, with room between the lines."
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "40px",
+        "lineHeight": "44px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.05em"
+      }
+    },
+    "display-wide": {
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "64px",
+        "lineHeight": "64px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.06em"
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "13px",
+        "lineHeight": "16px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      }
+    }
+  },
+  "chart": {
+    "solid": {
+      "$value": 1
+    },
+    "track-line": {
+      "$value": "0px"
+    },
+    "track-gap": {
+      "$value": "0px"
+    }
+  },
+  "shadow": {
+    "float": {
+      "$value": {
+        "color": "#000000cc",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "30px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#00000029",
+            "offsetX": "0px",
+            "offsetY": "8px",
+            "blur": "30px",
+            "spread": "0px"
+          }
+        }
+      }
+    },
+    "glow": {
+      "$value": {
+        "color": "#00000000",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "No glow. The button changes its fill, and the focus ring does the rest.",
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#00000000",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "0px"
+          }
+        }
+      }
+    }
+  },
+  "border": {
+    "mark": {
+      "$value": "0px"
+    }
+  }
+}

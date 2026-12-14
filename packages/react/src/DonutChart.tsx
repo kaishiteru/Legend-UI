@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ChartPatterns, FillSwatch, MAX_SLICES, fillProps, formatValue } from './chart';
+import { ChartPatterns, FillSwatch, MAX_SLICES, fillProps, groundProps, formatValue } from './chart';
 import { cx } from './cx';
 
 const SIZE = 160;
@@ -18,7 +18,7 @@ function sector(start: number, end: number) {
  * @purpose How a whole splits into a few parts, with every part's value and share written beside the ring.
  * @category Charts
  * @use Two to five parts of one total: spend by team, resources by owner status.
- * @use Slices differ by fill (solid, hatched, outline, dotted, cross-hatched), never by colour.
+ * @use Slices differ by fill (solid, hatched, outline, dotted, cross-hatched) in techie. A filled theme gives each slice a solid colour instead, and every slice is named with its value beside the ring.
  * @avoid More than five parts. Group the smallest into "Other", or use a BarList.
  * @avoid Comparing parts that are close in size. Angles are hard to compare; a BarList is clearer.
  * @avoid Values that do not add up to a meaningful whole.
@@ -77,7 +77,12 @@ export function DonutChart({ label, slices, unit, totalLabel = 'Total', format, 
           <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
             <ChartPatterns id={patternId} />
             {arcs.map((arc, index) =>
-              arc.span > 0 ? <path key={shown[index].label} d={sector(arc.start, arc.end)} {...fillProps(patternId, index)} /> : null,
+              arc.span > 0 ? (
+                <g key={shown[index].label}>
+                  <path d={sector(arc.start, arc.end)} {...groundProps(index)} />
+                  <path d={sector(arc.start, arc.end)} {...fillProps(patternId, index)} />
+                </g>
+              ) : null,
             )}
           </svg>
           <span className="lgd-donut-chart__total">

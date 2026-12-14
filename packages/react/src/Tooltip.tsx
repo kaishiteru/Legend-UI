@@ -12,6 +12,8 @@ import { cx } from './cx';
  * @a11y The trigger is described by the tooltip text, whether or not the tooltip is open.
  * @a11y Opens on hover, focus and tap. Closes on Escape, on blur and on a tap outside.
  * @a11y Stays open while the pointer is over the tooltip itself.
+ * @use `placement="left"` or `"right"` beside a control in a narrow column, such as a row of icon buttons.
+ * @a11y Below tablet width, `left` and `right` open below the trigger instead, so the tooltip never runs off a phone screen.
  * @example
  * <Tooltip content="Two of three clues point to the same person.">
  *   <Button kind="quiet">Medium confidence</Button>
@@ -26,12 +28,13 @@ export interface TooltipProps {
   /** One focusable element: a Button or a link. */
   children: ReactElement<{ 'aria-describedby'?: string }>;
   /**
-   * Which side of the trigger it opens on.
+   * Which side of the trigger it opens on. `left` and `right` open below the trigger on a phone.
    * @default "top"
    */
-  placement?: 'top' | 'bottom';
+  placement?: 'top' | 'bottom' | 'left' | 'right';
   /**
-   * Which edge of the trigger it lines up with. Use `end` near the right edge of the screen.
+   * Which edge of the trigger it lines up with. Above or below: `start` is the left edge, `end` the right, so use
+   * `end` near the right edge of the screen. Left or right: `start` is the top edge, `end` the bottom.
    * @default "start"
    */
   align?: 'start' | 'end';

@@ -37,9 +37,10 @@
 .docs-code {
   padding: var(--lgd-space-12);
   border: var(--lgd-border-width) solid var(--lgd-color-border);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-family: var(--lgd-font-mono);
 }
 
@@ -54,7 +55,7 @@
   width: var(--lgd-size-tile);
   height: var(--lgd-size-avatar);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
 }
 
 .docs-prose {
@@ -67,6 +68,7 @@
 .docs-prose h2 {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }
 
 .docs-prose ul,
@@ -84,6 +86,7 @@
 .docs-prose table {
   border-collapse: collapse;
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   overflow-wrap: normal;
 }
 
@@ -124,9 +127,45 @@
   height: var(--lgd-size-icon);
 }
 
+/* "Buy me a coffee" floats in the top right corner of every page, on its own small surface so it reads over
+   anything. On phones it moves to the bottom right corner, as the icon alone, out of the way of the bar. */
+.docs-coffee {
+  position: fixed;
+  right: var(--lgd-space-16);
+  bottom: var(--lgd-space-16);
+  z-index: 6;
+  display: flex;
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-control);
+  background: var(--lgd-color-surface);
+}
+
+.docs-coffee svg {
+  width: var(--lgd-size-icon);
+  height: var(--lgd-size-icon);
+}
+
+.docs-coffee__label {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .docs-coffee {
+    top: var(--lgd-space-16);
+    right: var(--lgd-space-24);
+    bottom: auto;
+    padding: 0 var(--lgd-space-12);
+  }
+
+  .docs-coffee__label {
+    display: inline;
+  }
+}
+
 .docs-brand {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
   text-decoration: none;
 }
 
@@ -140,7 +179,8 @@
   gap: var(--lgd-space-12);
 }
 
-.docs-nav {
+.docs-nav,
+.docs-nav__tools {
   display: flex;
   flex-direction: column;
   gap: var(--lgd-space-16);
@@ -164,10 +204,11 @@
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-8) var(--lgd-space-16);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
   color: var(--lgd-color-action-text);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 
@@ -200,9 +241,32 @@
     gap: var(--lgd-space-16);
     width: var(--lgd-size-nav);
     height: 100dvh;
-    padding: var(--lgd-space-24) var(--lgd-space-16);
-    overflow-y: auto;
+    padding: var(--lgd-space-24) 0 0;
     border-right: var(--lgd-border-width) solid var(--lgd-color-border);
+  }
+
+  /* The brand, search, theme and mode hold still. Only the list of pages scrolls, under a hairline. */
+  .docs-side__head,
+  .docs-side .docs-nav__tools {
+    padding: 0 var(--lgd-space-16);
+  }
+
+  .docs-side .docs-nav {
+    flex: 1;
+    gap: 0;
+    min-height: 0;
+  }
+
+  .docs-side .docs-nav__tools {
+    padding-bottom: var(--lgd-space-16);
+    border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+  }
+
+  .docs-side .docs-nav__list {
+    flex: 1;
+    min-height: 0;
+    padding: var(--lgd-space-16) var(--lgd-space-16) var(--lgd-space-24);
+    overflow-y: auto;
   }
 }
 
@@ -220,30 +284,19 @@
   padding: var(--lgd-space-24) var(--lgd-space-16);
 }
 
+/* The controls stand on the page, under the framed preview, on the page's own left edge.
+   The room above sets them apart from the preview as a part of their own. */
 .docs-controls {
   display: flex;
   flex-direction: column;
-  gap: var(--lgd-space-12);
-  padding: var(--lgd-space-16);
+  gap: var(--lgd-space-16);
+  padding-top: var(--lgd-space-16);
 }
 
-.docs-controls__heading,
-.docs-control__label {
-  color: var(--lgd-color-fg-faint);
-  font: var(--lgd-type-caption);
-}
-
-/* An eyebrow, so capitals. Control labels below it stay as written: they are prop names. */
 .docs-controls__heading {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.docs-control {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--lgd-space-4);
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
 }
 
 /* A single small component keeps its own width instead of stretching across the card. */
@@ -257,7 +310,7 @@
   isolation: isolate;
   height: calc(var(--lgd-size-tile) * 5);
   overflow: hidden;
-  border-radius: var(--lgd-radius-12);
+  border-radius: var(--lgd-radius-card);
 }
 
 /* A sample title over a backdrop, to show text stays readable on it. */
@@ -271,7 +324,8 @@
   max-width: calc(var(--lgd-size-lead) * 3);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-title);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-title);
+  text-transform: var(--lgd-font-label-case);
 }
 
 /* Rules for agents: a numbered card per rule, with the check that enforces it underneath. */
@@ -291,6 +345,7 @@
 .docs-rule__number {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-title);
+  letter-spacing: var(--lgd-letter-spacing-title);
 }
 
 .docs-rule__text {
@@ -307,14 +362,16 @@
   gap: var(--lgd-space-4);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .docs-rule__label {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: var(--lgd-font-label-case);
+  letter-spacing: var(--lgd-font-label-tracking);
 }
 
 .docs-rule__check code,
@@ -322,29 +379,8 @@
 .lgd-lead-row__text code {
   padding: 0 var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   font-size: var(--lgd-font-size-caption);
-}
-
-/* Changelog: one card per area of a release, two columns from tablet up. */
-.docs-changes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lgd-space-12);
-  overflow-wrap: anywhere;
-}
-
-.docs-changes code {
-  padding: 0 var(--lgd-space-4);
-  border: var(--lgd-border-width) solid var(--lgd-color-border);
-  border-radius: var(--lgd-radius-2);
-  font-size: var(--lgd-font-size-caption);
-}
-
-@media (min-width: 48rem) {
-  .docs-changes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* The stage: a plain grey box behind examples. No border, so it never looks like part of the component. */
@@ -352,8 +388,13 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-radius: var(--lgd-radius-12);
+  border-radius: var(--lgd-radius-card);
   background: var(--lgd-color-stage);
+}
+
+/* The playground's preview: a line round the stage sets it apart from the controls under it. */
+.docs-stage--framed {
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
 }
 
 .docs-stage--padded {
@@ -366,4 +407,53 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(calc(var(--lgd-size-lead) * 2), 1fr));
   gap: var(--lgd-space-24);
+}
+
+/* Themes page: the same screen three times, each on its own theme's page colour. */
+.docs-themes {
+  display: grid;
+  gap: var(--lgd-space-16);
+}
+
+.docs-theme {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-12);
+  min-width: 0;
+  padding: var(--lgd-space-16);
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-card);
+  background: var(--lgd-color-page);
+}
+
+.docs-theme__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-4);
+}
+
+.docs-theme__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lgd-space-8);
+}
+
+.docs-theme__title {
+  color: var(--lgd-color-fg-strong);
+  font: var(--lgd-type-title);
+  letter-spacing: var(--lgd-letter-spacing-title);
+}
+
+@media (min-width: 1100px) {
+  .docs-themes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Who made the kit, at the foot of the page list. */
+.docs-nav__credit {
+  padding: var(--lgd-space-16) var(--lgd-space-12);
+  color: var(--lgd-color-fg-faint);
+  font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }

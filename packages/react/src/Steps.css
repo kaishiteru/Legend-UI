@@ -25,9 +25,10 @@
   width: var(--lgd-size-avatar-sm);
   height: var(--lgd-size-avatar-sm);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: 50%;
+  border-radius: var(--lgd-radius-round);
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
   font-variant-numeric: tabular-nums;
 }
@@ -59,12 +60,14 @@
 .lgd-step__label {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
   line-height: var(--lgd-size-avatar-sm);
 }
 
 .lgd-step__description {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 /* Done: a filled marker with a tick, and a solid line on to the next step. */
@@ -92,14 +95,14 @@
   color: var(--lgd-color-fg-strong);
 }
 
-/* Tablet and up: a row, with the line running across to the next marker. */
+/* Tablet and up: a row, with the line running across to the next marker. A vertical Steps stays a column. */
 @media (min-width: 48rem) {
-  .lgd-steps {
+  .lgd-steps--horizontal {
     flex-direction: row;
     gap: var(--lgd-space-8);
   }
 
-  .lgd-step {
+  .lgd-steps--horizontal .lgd-step {
     display: flex;
     flex: 1 1 0;
     flex-direction: column;
@@ -107,23 +110,23 @@
     min-width: 0;
   }
 
-  .lgd-step__track {
+  .lgd-steps--horizontal .lgd-step__track {
     flex-direction: row;
     gap: var(--lgd-space-8);
   }
 
-  .lgd-step__line {
+  .lgd-steps--horizontal .lgd-step__line {
     width: auto;
     height: 0;
     border-top: var(--lgd-border-width) solid var(--lgd-color-border-strong);
     border-left: 0;
   }
 
-  .lgd-step--done .lgd-step__line {
+  .lgd-steps--horizontal .lgd-step--done .lgd-step__line {
     border-top-color: var(--lgd-color-fg-strong);
   }
 
-  .lgd-step__text {
+  .lgd-steps--horizontal .lgd-step__text {
     padding: 0 var(--lgd-space-16) 0 0;
   }
 }

@@ -39,8 +39,7 @@ export function Checkpoints() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Where things stand</p>
+      <Card title="Where things stand">
         <Card flush>
           <LeadList>
             <LeadRow lead="Tagged">

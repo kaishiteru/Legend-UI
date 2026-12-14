@@ -20,17 +20,17 @@
     },
     {
       "name": "placement",
-      "type": "'top' | 'bottom'",
+      "type": "'top' | 'bottom' | 'left' | 'right'",
       "required": false,
       "default": "top",
-      "description": "Which side of the trigger it opens on."
+      "description": "Which side of the trigger it opens on. `left` and `right` open below the trigger on a phone."
     },
     {
       "name": "align",
       "type": "'start' | 'end'",
       "required": false,
       "default": "start",
-      "description": "Which edge of the trigger it lines up with. Use `end` near the right edge of the screen."
+      "description": "Which edge of the trigger it lines up with. Above or below: `start` is the left edge, `end` the right, so use `end` near the right edge of the screen. Left or right: `start` is the top edge, `end` the bottom."
     },
     {
       "name": "className",
@@ -41,7 +41,9 @@
   "variants": {
     "placement": [
       "top",
-      "bottom"
+      "bottom",
+      "left",
+      "right"
     ],
     "align": [
       "start",
@@ -50,7 +52,8 @@
   },
   "whenToUse": [
     "Explaining a term or a value in a sentence: what \"Medium confidence\" means.",
-    "Naming an icon-only button."
+    "Naming an icon-only button.",
+    "`placement=\"left\"` or `\"right\"` beside a control in a narrow column, such as a row of icon buttons."
   ],
   "whenNotToUse": [
     "Anything the person needs in order to act. Put that in the page.",
@@ -60,7 +63,8 @@
   "accessibility": [
     "The trigger is described by the tooltip text, whether or not the tooltip is open.",
     "Opens on hover, focus and tap. Closes on Escape, on blur and on a tap outside.",
-    "Stays open while the pointer is over the tooltip itself."
+    "Stays open while the pointer is over the tooltip itself.",
+    "Below tablet width, `left` and `right` open below the trigger instead, so the tooltip never runs off a phone screen."
   ],
   "example": "<Tooltip content=\"Two of three clues point to the same person.\">\n  <Button kind=\"quiet\">Medium confidence</Button>\n</Tooltip>",
   "mistake": "// A plain span can't be focused or tapped, so keyboard and touch users never see the tooltip.\n<Tooltip content=\"Two of three clues agree.\"><span>Medium</span></Tooltip>"

@@ -34,8 +34,7 @@ export function ReversibilityMarking({ initialOpen = false }: { initialOpen?: bo
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">The agent plans 3 actions on vol-0a31f2</p>
+      <Card title="The agent plans 3 actions on vol-0a31f2">
         {ACTIONS.map((action) => (
           <div key={action.id}>
             <Checkbox

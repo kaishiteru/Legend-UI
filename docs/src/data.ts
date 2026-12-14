@@ -123,6 +123,13 @@ const byOrder = (list: string[]) => (a: { name: string; title: string }, b: { na
   return place(a.name) - place(b.name) || a.title.localeCompare(b.title);
 };
 
+/** Where each group of AI patterns comes from. The credit is shown on every pattern page in the group. */
+export const PATTERN_SOURCES: Record<string, { name: string; href: string }> = {
+  [CHATBOT_GROUP]: { name: 'chatbot patterns', href: 'https://aiuxplayground.com/patterns/chatbot' },
+  [INPUTS_GROUP]: { name: 'input patterns', href: 'https://aiuxplayground.com/patterns/input' },
+  [AGENTS_GROUP]: { name: 'agent patterns', href: 'https://aiuxplayground.com/patterns/agents' },
+};
+
 export const patterns = [
   ...readPatterns(patternFiles, 'Patterns').sort((a, b) => a.title.localeCompare(b.title)),
   ...readPatterns(chatbotFiles, CHATBOT_GROUP, 'chatbot-').sort(byOrder(CHATBOT_ORDER)),
@@ -160,6 +167,7 @@ export const navSections: NavSection[] = [
     heading: 'Foundations',
     items: [
       { label: 'Tokens', href: '#/tokens' },
+      { label: 'Themes', href: '#/themes' },
       { label: 'Backdrops', href: '#/backdrops' },
       { label: 'Writing', href: '#/writing' },
       { label: 'Motion', href: '#/motion' },
@@ -179,3 +187,9 @@ export const navSections: NavSection[] = [
 ];
 
 export const routes = navSections.flatMap((section) => section.items.map((item) => item.href.slice(2)));
+
+/**
+ * Where "Buy me a coffee" goes: a PayPal.Me link, such as https://paypal.me/yourname. The button shows on every
+ * page once this is set, and is hidden while it is empty.
+ */
+export const COFFEE_URL: string = 'https://paypal.me/legendui';

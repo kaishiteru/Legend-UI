@@ -149,6 +149,17 @@ describe('Toast', () => {
   });
 });
 
+describe('Toast placement', () => {
+  it('sits where it is placed, on an edge or in a corner', () => {
+    render(
+      <Toast open placement="top-right" onDismiss={() => {}}>
+        Archived
+      </Toast>,
+    );
+    expect(screen.getByRole('status').classList.contains('lgd-toast-region--top-right')).toBe(true);
+  });
+});
+
 describe('Tooltip', () => {
   function example() {
     return render(
@@ -157,6 +168,17 @@ describe('Tooltip', () => {
       </Tooltip>,
     );
   }
+
+  it('opens on the side it is placed, lined up with the edge it is aligned to', () => {
+    render(
+      <Tooltip content="Archive" placement="right" align="end">
+        <Button kind="quiet">Archive</Button>
+      </Tooltip>,
+    );
+    const tooltip = screen.getByRole('tooltip', { hidden: true });
+    expect(tooltip.classList.contains('lgd-tooltip__bubble--right')).toBe(true);
+    expect(tooltip.classList.contains('lgd-tooltip__bubble--end')).toBe(true);
+  });
 
   it('describes its trigger even while closed', () => {
     example();

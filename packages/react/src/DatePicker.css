@@ -8,10 +8,11 @@
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-8) var(--lgd-space-12);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-size: var(--lgd-font-size-heading);
   text-align: left;
   cursor: pointer;
@@ -51,7 +52,7 @@
   padding: 0;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
   border-bottom: 0;
-  border-radius: var(--lgd-radius-12) var(--lgd-radius-12) 0 0;
+  border-radius: var(--lgd-radius-card) var(--lgd-radius-card) 0 0;
   background: var(--lgd-color-surface);
   box-shadow: var(--lgd-shadow-float);
   color: var(--lgd-color-fg);
@@ -78,6 +79,7 @@
 .lgd-calendar__month {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
 }
 
 .lgd-calendar__nav {
@@ -107,6 +109,7 @@
   height: var(--lgd-size-avatar);
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-calendar__day {
@@ -115,10 +118,11 @@
   height: var(--lgd-size-control);
   padding: 0;
   border: var(--lgd-border-width) solid transparent;
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: none;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 
@@ -155,7 +159,7 @@
     inset: var(--_anchor-top, 0) auto auto var(--_anchor-left, 0);
     width: calc(var(--lgd-size-control) * 7 + var(--lgd-space-16) * 2);
     border-bottom: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-    border-radius: var(--lgd-radius-8);
+    border-radius: var(--lgd-radius-panel);
   }
 
   .lgd-date-picker__dialog::backdrop {
@@ -164,5 +168,26 @@
 
   .lgd-calendar {
     padding: var(--lgd-space-8) var(--lgd-space-16) var(--lgd-space-16);
+  }
+}
+
+/* Arriving: up from the bottom edge on a phone; from tablet up the panel grows out of its button. */
+.lgd-date-picker__dialog[open] {
+  --_enter: 0 var(--lgd-space-32);
+
+  animation: lgd-enter var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+.lgd-date-picker__dialog[open]::backdrop {
+  animation: lgd-fade var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+@media (min-width: 48rem) {
+  .lgd-date-picker__dialog[open] {
+    --_enter: 0 calc(var(--lgd-space-4) * -1);
+    --_enter-scale: 0.96;
+
+    transform-origin: top left;
+    animation-duration: var(--lgd-duration-fast);
   }
 }

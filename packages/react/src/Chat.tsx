@@ -14,6 +14,8 @@ import { cx } from './cx';
  * @a11y A `log` region: new messages are announced politely, without moving focus.
  * @a11y The person's messages sit on the right and the assistant's on the left, so a scan tells them apart.
  * @a11y Side is never the only cue: every message names its writer in its head, and AI messages carry the AiLabel.
+ * @use `scroll` when the thread sits above a ChatInput in a panel: it stops growing at 360px and scrolls inside itself, starting at the newest message.
+ * @a11y With `scroll`, the thread takes keyboard focus so the arrow keys scroll it, and a line and soft shadow along its bottom edge show when more messages wait below.
  * @example
  * <ChatThread label="Ask about this resource">
  *   <ChatMessage name="Priya Raman">Who created vol-0a31f2?</ChatMessage>
@@ -28,13 +30,68 @@ export interface ChatThreadProps {
   label: string;
   /** ChatMessages, oldest first. */
   children: ReactNode;
+  /**
+   * Stops the thread growing past 360px and scrolls it inside itself. It starts at the newest message and stays
+   * there as messages arrive, unless the person has scrolled up to read.
+   * @default false
+   */
+  scroll?: boolean;
   className?: string;
 }
 
-export function ChatThread({ label, children, className }: ChatThreadProps) {
+export function ChatThread({ label, children, scroll = false, className }: ChatThreadProps) {
+  const log = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  // How far the thread could scroll when it was last measured. Null until then, when it starts at the newest message.
+  const reach = useRef<number | null>(null);
+  const [more, setMore] = useState(false);
+
+  // Says whether messages wait below the bottom edge.
+  const measure = () => {
+    const node = log.current;
+    if (!node) return;
+    reach.current = node.scrollHeight - node.clientHeight;
+    setMore(reach.current - node.scrollTop > 1);
+  };
+
+  // Keeps the newest message in view if the person was there before the thread changed size, then measures.
+  // It reads where the thread is now, so a scroll made a moment ago counts even before its event arrives.
+  const follow = () => {
+    const node = log.current;
+    if (!node) return;
+    if (reach.current === null || reach.current - node.scrollTop <= 1) node.scrollTop = node.scrollHeight;
+    measure();
+  };
+
+  // Follows new messages while the person is at the end; holds still when they have scrolled up to read.
+  useLayoutEffect(() => {
+    if (scroll) follow();
+  });
+
+  // The same when the thread or its messages change size without a render: a font loads, the panel is resized.
+  useEffect(() => {
+    const node = log.current;
+    if (!scroll || !node || !list.current || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(follow);
+    observer.observe(node);
+    observer.observe(list.current);
+    return () => observer.disconnect();
+  }, [scroll]);
+
+  if (!scroll) {
+    return (
+      <div role="log" aria-label={label} className={cx('lgd-chat-thread', className)}>
+        {children}
+      </div>
+    );
+  }
   return (
-    <div role="log" aria-label={label} className={cx('lgd-chat-thread', className)}>
-      {children}
+    <div className={cx('lgd-chat-scroll', className)} data-more={more || undefined}>
+      <div ref={log} role="log" aria-label={label} tabIndex={0} className="lgd-chat-scroll__log" onScroll={measure}>
+        <div ref={list} className="lgd-chat-thread">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }

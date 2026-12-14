@@ -35,8 +35,7 @@ export function CostEstimate() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Before you run: find owners for unowned resources</p>
+      <Card title="Before you run: find owners for unowned resources">
         <div>
           <Segments
             label="Scan"

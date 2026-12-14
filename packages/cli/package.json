@@ -2,10 +2,11 @@
   "name": "legend-ui",
   "version": "0.1.0",
   "description": "Copy Legend UI components into your app: npx legend-ui add button",
-  "license": "MIT",
+  "license": "PolyForm-Shield-1.0.0",
+  "author": "Kai Ho",
   "type": "module",
   "bin": { "legend-ui": "./bin/legend-ui.mjs" },
-  "files": ["bin", "registry"],
+  "files": ["LICENSE", "bin", "registry"],
   "scripts": {
     "prepack": "node bin/legend-ui.mjs pack-registry"
   }

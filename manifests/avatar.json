@@ -14,10 +14,10 @@
     },
     {
       "name": "size",
-      "type": "'sm' | 'md'",
+      "type": "'sm' | 'md' | 'lg'",
       "required": false,
       "default": "md",
-      "description": "`md` is 32px, `sm` is 24px."
+      "description": "`lg` is 48px, for the person a page is about; `md` is 32px; `sm` is 24px, for dense rows."
     },
     {
       "name": "standalone",
@@ -35,7 +35,8 @@
   "variants": {
     "size": [
       "sm",
-      "md"
+      "md",
+      "lg"
     ]
   },
   "whenToUse": [

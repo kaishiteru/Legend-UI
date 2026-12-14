@@ -20,7 +20,7 @@
   overflow: auto;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
   border-bottom: 0;
-  border-radius: var(--lgd-radius-12) var(--lgd-radius-12) 0 0;
+  border-radius: var(--lgd-radius-card) var(--lgd-radius-card) 0 0;
   background: var(--lgd-color-surface);
   box-shadow: var(--lgd-shadow-float);
   color: var(--lgd-color-fg);
@@ -44,12 +44,14 @@
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-12) var(--lgd-space-12) var(--lgd-space-12) var(--lgd-space-8);
   border: 0;
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: none;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   text-align: left;
   cursor: pointer;
+  transition: background-color var(--lgd-duration-fast);
 }
 
 .lgd-menu__item:not([aria-disabled='true']):hover {
@@ -90,6 +92,7 @@
 .lgd-menu__detail {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 /* From tablet up: a small panel hanging under the button. Nothing dims the page. */
@@ -100,7 +103,7 @@
     min-width: calc(var(--lgd-size-lead) * 2);
     max-width: var(--lgd-size-modal);
     border-bottom: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-    border-radius: var(--lgd-radius-8);
+    border-radius: var(--lgd-radius-panel);
   }
 
   .lgd-menu__dialog::backdrop {
@@ -113,5 +116,26 @@
 
   .lgd-menu__item {
     padding: var(--lgd-space-8) var(--lgd-space-12) var(--lgd-space-8) var(--lgd-space-8);
+  }
+}
+
+/* Arriving: up from the bottom edge on a phone; from tablet up the panel grows out of its button. */
+.lgd-menu__dialog[open] {
+  --_enter: 0 var(--lgd-space-32);
+
+  animation: lgd-enter var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+.lgd-menu__dialog[open]::backdrop {
+  animation: lgd-fade var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+@media (min-width: 48rem) {
+  .lgd-menu__dialog[open] {
+    --_enter: 0 calc(var(--lgd-space-4) * -1);
+    --_enter-scale: 0.96;
+
+    transform-origin: top left;
+    animation-duration: var(--lgd-duration-fast);
   }
 }

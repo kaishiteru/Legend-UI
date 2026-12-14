@@ -2,7 +2,8 @@
   "name": "@legend-ui/core",
   "version": "0.1.0",
   "description": "Legend UI tokens as CSS variables, plus base styles.",
-  "license": "MIT",
+  "license": "PolyForm-Shield-1.0.0",
+  "author": "Kai Ho",
   "type": "module",
   "sideEffects": ["**/*.css"],
   "exports": {
@@ -12,5 +13,5 @@
     "./tokens": "./tokens.ts",
     "./tokens.flat.json": "./tokens.flat.json"
   },
-  "files": ["legend.css", "tokens.css", "base.css", "tokens.ts", "tokens.flat.json"]
+  "files": ["LICENSE", "legend.css", "tokens.css", "base.css", "tokens.ts", "tokens.flat.json"]
 }

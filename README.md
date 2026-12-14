@@ -1,14 +1,17 @@
 # Legend UI
 
-A UI kit for tech-focused apps: infrastructure, developer tools, data and AI products.
+A UI kit for tech-focused apps: infrastructure, developer tools, data and AI products. Created by Kai Ho, and free
+to use in your own products under the PolyForm Shield licence.
 
 - **Calm by default.** Colour and chips appear only when something needs doing.
-- **Instrument, not consumer app.** Outlines, square-ish corners, tabular numbers, one hidden grid.
+- **Instrument, not toy.** Tabular numbers, one hidden grid, and the facts first.
+- **Three themes.** Techie (outlined, square, orange), enterprise (filled, quiet, navy in dark) and consumer (filled,
+  soft, purple), each in dark and light. A theme changes token values only.
 - **Honest about AI.** AI content is labelled and shows its sources and confidence. An agent acts only inside limits a person set.
 - **Safe actions.** Confirm what can't be taken back. Offer Undo for what can.
 - **Agent friendly.** The rules are machine-readable and enforced by checks.
 
-React 18 or later, plain CSS variables, dark and light themes, WCAG 2.2 AA. See [BRIEF.md](BRIEF.md) for the
+React 18 or later, plain CSS variables, three themes in dark and light, WCAG 2.2 AA. See [BRIEF.md](BRIEF.md) for the
 reasoning and [AGENTS.md](AGENTS.md) for the rules.
 
 ## Use it
@@ -32,8 +35,24 @@ npx legend-ui list
 npx legend-ui add button card page
 ```
 
-Load Manrope in your app; the kit does not bundle a font. Dark is the default theme. Set `data-theme="light"`
-on the `html` element, or on any element, for light.
+Pick a theme and a mode on the `html` element, or on any element to change just that part. Techie is the default
+theme and dark the default mode; `auto` follows the system setting.
+
+```html
+<html data-theme="enterprise" data-mode="light">
+```
+
+Load the fonts of the theme you use; the kit does not bundle a font, and anything missing falls back to the
+system font.
+
+| Theme | Fonts and weights |
+|---|---|
+| `techie` | Manrope 400, 600, 700, and Saira Semi Condensed 700 for page and hero titles |
+| `enterprise` | Geist 400, 500, 600, and Geist Mono 400, 500 for code |
+| `consumer` | Atkinson Hyperlegible Next 400, 600; Hanken Grotesk 600 for titles |
+
+All five are on Google Fonts under the SIL Open Font Licence. See [themes.md](themes.md) for what each theme
+changes.
 
 ## What is in the repo
 
@@ -41,8 +60,8 @@ on the `html` element, or on any element, for light.
 |---|---|
 | `tokens/` | `legend.tokens.json`, the one source of truth (W3C Design Tokens format), and its build script |
 | `packages/core` | The tokens as CSS variables (`--lgd-*`), a TypeScript object and flat JSON, plus base styles |
-| `packages/react` | 76 components in 60 files, each with its CSS |
-| `packages/lint` | `eslint-plugin-legend`: ten ESLint rules and five Stylelint rules |
+| `packages/react` | 78 components in 62 files, each with its CSS |
+| `packages/lint` | `eslint-plugin-legend`: ten ESLint rules and six Stylelint rules |
 | `packages/cli` | `legend-ui add`, the copy-in installer |
 | `manifests/` | One generated JSON file per component, for agents |
 | `decision-map.md` | Every component by the job it does, generated from the manifests, plus what the kit does not have (`not-built.json`) |
@@ -80,6 +99,23 @@ import { recommended } from 'eslint-plugin-legend/stylelint';
 export default { plugins: ['eslint-plugin-legend/stylelint'], rules: recommended };
 ```
 
+## Credits
+
+The AI patterns are based on the pattern collections at [AI UX Playground](https://aiuxplayground.com/): the
+[chatbot](https://aiuxplayground.com/patterns/chatbot), [input](https://aiuxplayground.com/patterns/input) and
+[agent](https://aiuxplayground.com/patterns/agents) sets. The list of patterns and what each one does come from
+there. The words, the examples and the components in `patterns/chatbot/`, `patterns/inputs/` and
+`patterns/agents/` are Legend UI's. Every one of those pattern pages on the docs site carries the same credit.
+
 ## Licence
 
-MIT. Manrope is licensed under the SIL Open Font Licence and is loaded by your app.
+Legend UI was created by Kai Ho and is released under the [PolyForm Shield licence 1.0.0](LICENSE). You may use,
+copy and change it, and ship it in your own products, paid ones included, free of charge. You may not use it to make
+a product that competes with Legend UI, such as another UI kit or design system. Anyone who gets a copy from you must
+also get the licence terms and the line "Required Notice: Copyright (c) 2026 Kai Ho". Each published package carries
+the same LICENSE file, and `legend-ui add` copies it beside the components it adds.
+
+Code published before 13 December 2026 was released under the MIT licence, and copies of that code keep it.
+
+The fonts (Manrope, Saira Semi Condensed, Geist, Geist Mono, Atkinson Hyperlegible Next and Hanken Grotesk) are licensed under the SIL Open Font
+Licence and are loaded by your app, not bundled.

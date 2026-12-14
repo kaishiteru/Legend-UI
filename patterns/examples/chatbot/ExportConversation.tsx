@@ -65,9 +65,8 @@ export function ExportConversation({ play = false }: { play?: boolean }) {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">{chat.title}</p>
-        <p>
+      <Card title={chat.title}>
+        <p className="lgd-detail">
           {chat.messages.length} messages, {chat.date}
         </p>
         <RadioGroup

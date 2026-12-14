@@ -1,0 +1,40 @@
+/* Fills its positioned parent and sits behind everything in it. The lines fade out around the calm centre, so text
+   over it sits on plain page colour. */
+.lgd-path-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--lgd-color-border-strong);
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 28% 40% at var(--_x) var(--_y), transparent, currentColor 90%);
+}
+
+/* Each line is one long dash with a gap that travels along it, at its own speed. */
+.lgd-path-backdrop__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 0.62 0.38;
+  animation: lgd-path-drift calc(var(--lgd-duration-drift) * var(--_speed)) linear infinite;
+  animation-delay: calc(var(--lgd-duration-drift) * var(--_phase) * -1);
+}
+
+.lgd-path-backdrop[data-paused] .lgd-path-backdrop__line {
+  animation-play-state: paused;
+}
+
+@keyframes lgd-path-drift {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* Reduced motion: the lines hold still, whole. */
+@media (prefers-reduced-motion: reduce) {
+  .lgd-path-backdrop__line {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

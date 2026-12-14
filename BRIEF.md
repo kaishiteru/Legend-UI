@@ -14,7 +14,8 @@ tidiness. And the AI agents those teams now build with.
 **What makes it different:**
 
 1. **Calm by default.** Colour and chips appear only when something needs doing.
-2. **Instrument, not consumer app.** Outlines, square-ish corners, tabular numbers, one hidden grid.
+2. **Instrument, not toy.** Tabular numbers, one hidden grid, the facts first. Techie adds outlines and square
+   corners; enterprise and consumer fill instead.
 3. **Honest about AI.** AI content is labelled and shows its sources and confidence. An agent acts only inside limits a person set.
 4. **Safe actions.** Confirm what can't be taken back. Offer Undo for what can.
 5. **Agent friendly.** The rules are machine-readable and enforced by checks, so an agent can't quietly break them.
@@ -26,14 +27,19 @@ tidiness. And the AI agents those teams now build with.
 - **Runtime dependencies:** React 18+ only. Icons are a peer dependency (Phosphor), never bundled.
 - **WCAG 2.2 AA** in dark and light. Text 4.5:1, non-text 3:1, visible focus, 44px touch targets.
 - **Mobile first.** Every component works at 320px wide before it is styled for desktop.
-- **Dark is the default theme.** Light is a full second theme, not an inversion.
-- **Licence:** MIT. Fonts: Manrope, and Saira Semi Condensed for page and hero titles (both SIL Open Font
-  Licence), loaded by the app, not bundled.
+- **Techie is the default theme and dark the default mode.** Light is a full second mode, not an inversion.
+- **Three themes:** techie, enterprise and consumer, each in dark and light. A theme changes token values and
+  nothing else, so every rule and check holds in all of them. See `themes.md`.
+- **Licence:** PolyForm Shield 1.0.0, created by Kai Ho: free to use in any product that does not compete with the kit. Fonts, all SIL Open Font Licence and loaded by the app, not bundled:
+  Manrope and Saira Semi Condensed in techie, Geist and Geist Mono in enterprise, Atkinson Hyperlegible Next, with Hanken Grotesk for titles, in consumer.
 
 ## Tokens
 
 One source of truth: `tokens/legend.tokens.json` in the W3C Design Tokens format. It builds to CSS variables
-(`--lgd-*`), a TypeScript object and a flat JSON file for agents.
+(`--lgd-*`), a TypeScript object and a flat JSON file for agents. Its values are the techie theme. Each other theme
+is a file in `tokens/themes/` that lists only the tokens it changes (enterprise follows the manner of Vercel's
+Geist, consumer the manner of Stripe), in seven groups: colour, radius, border, font,
+type, shadow and chart. Space, size, duration and easing are the same in every theme. The tables below are techie's values.
 
 These starting values were measured from Terra One. Check contrast again before release.
 
@@ -70,7 +76,8 @@ Base unit 4px. Only these steps exist: `4, 8, 12, 16, 24, 32`.
 
 ### Type
 
-One family (Manrope) for everything you read. Saira Semi Condensed only for titles: the page title, and the
+These are techie's values; `themes.md` has what enterprise and consumer change. One family (Manrope) for
+everything you read. Saira Semi Condensed only for titles: the page title, and the
 title of a hero banner in capitals. Monospace only inside code.
 
 | Role | Size / line | Weight | Used for |
@@ -86,7 +93,8 @@ Numbers that line up use tabular figures.
 
 ### Shape
 
-Radius: `2px` (tiles, charts), `6px` (controls), `8px`, `12px` (cards). Borders are 1px. Shadows only on things that
+Radius, named by what it rounds: `mark` 0 (tiles, charts), then 2px for `control`, `panel` (notes, toasts, menus),
+`card`, and `round` (toggles, avatars, slider thumbs: circles in a softer theme). Techie is square. Borders are 1px. Shadows only on things that
 float above the page (sheets, toasts, tooltips), with one exception: the primary button glows orange under the pointer
 and on keyboard focus.
 
@@ -150,7 +158,8 @@ Written recipes with working examples, in `patterns/`:
 ## Making it agent friendly
 
 1. **`AGENTS.md` at the root.** A short list of imperative rules, thirteen today, each with the check that enforces it.
-   Two short guides sit beside it: `writing.md` for the words on screen and `motion.md` for what may move.
+   Three short guides sit beside it: `writing.md` for the words on screen, `motion.md` for what may move and
+   `themes.md` for what a theme may change.
 2. **`llms.txt` at the root.** A short index that links to every manifest and pattern.
 3. **A manifest per component,** generated from the source into `manifests/<name>.json`:
    name, purpose, props with types and defaults, variants, when to use, when not to use, accessibility notes, one
@@ -164,6 +173,7 @@ Written recipes with working examples, in `patterns/`:
    - every AI-generated region needs an `AiLabel`
    - a transition or animation takes its time from a duration token
    - a button label says what it does, never "OK" or "Submit"
+   - no component CSS looks at the theme or the mode
 
    Each failure message says what to do instead.
 5. **Copy-in install.** `npx legend-ui add button` copies the component source into the app, as well as the normal
@@ -177,7 +187,7 @@ Written recipes with working examples, in `patterns/`:
 # Rules for agents working with Legend UI
 
 1. Use tokens. Never write a raw colour, spacing, font-size or duration value, or a token name that does not exist.
-2. Use only red, yellow, green and orange, with the meanings in BRIEF.md. Everything else is neutral.
+2. Use only red, yellow, green and the theme's action colour, with the meanings in BRIEF.md. Everything else is neutral, except the series colours inside a chart, which mean nothing but "a different series", and the tint of a backdrop, which is decoration.
 3. Add a Badge only when the person must act on it.
 4. Keep one left edge per screen. Use LeadRow for label-and-text lists. In a ChatThread, the person's own messages sit on the right.
 5. One primary Button per view. An open sheet is its own view, so its confirm button may be primary too.
@@ -186,9 +196,9 @@ Written recipes with working examples, in `patterns/`:
 8. AI never decides alone. An agent acts only inside limits a person set. A person approves anything that can't be undone or goes over a limit, and confirms owners and severity.
 9. Build for 320px wide first. Touch targets are at least 44px.
 10. Every interactive element has a visible focus state and an accessible name that says what it does: never "OK", "Yes" or "Submit".
-11. Charts: outlined track, no background fill, value written as a number. Tell series apart by shape, never colour.
+11. Charts: use the chart components and write the value as a number; the theme decides whether they are outlined or filled. Tell series apart by shape in techie; a filled theme adds a colour to each series, never red, yellow or green.
 12. Run `npm run check` before finishing. Do not disable a check to make it pass.
-13. Build with the components that exist: find them by job in `decision-map.md`. If none fits, build a NewPart and say its job and why. Never restyle a component.
+13. Build with the components that exist: find them by job in `decision-map.md`. If none fits, build a NewPart and say its job and why. Never restyle a component, and never make one look at the theme.
 ```
 
 ## Repo layout
@@ -215,8 +225,8 @@ requirement). npm workspaces.
 
 `npm run check` runs all of these, and CI blocks a merge if any fail:
 
-- **Contrast:** every text and non-text token pair, both themes.
-- **Accessibility:** axe-core on every component example, both themes.
+- **Contrast:** every text and non-text token pair, in every theme and both modes.
+- **Accessibility:** axe-core on every component example, in every theme and both modes.
 - **Spacing:** nothing off the 4px scale; no doubled gaps; left edges line up.
 - **Focus:** every control is reachable by keyboard and shows a focus ring.
 - **Manifests:** regenerated and identical to what is committed.
@@ -257,9 +267,11 @@ Deferred: a colour picker.
 
 ## AI patterns roadmap
 
-Patterns for AI products live under "AI" in the docs, one group per kind of product. The first group is the
-chatbot. The list of patterns follows AI UX Playground's chatbot set (aiuxplayground.com/patterns/chatbot); only
-the behaviour is taken from it. The words, the content and the look are Legend's own.
+Patterns for AI products live under "AI" in the docs, one group per kind of product. All three groups are based
+on the pattern collections at AI UX Playground (https://aiuxplayground.com/), and are credited to it in the README
+and on every pattern page: keep that credit when a pattern is added or changed. The first group is the
+chatbot. The list of patterns follows AI UX Playground's chatbot set (aiuxplayground.com/patterns/chatbot); the
+patterns and their behaviour are taken from it. The words, the content and the look are Legend's own.
 
 Each pattern ships as a recipe and rules in `patterns/chatbot/`, plus a scripted simulation in
 `patterns/examples/chatbot/` that plays on its docs page with no model behind it. In the checks, a simulation

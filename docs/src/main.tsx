@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client';
 import '@legend-ui/core/legend.css';
 import '@legend-ui/react/styles.css';
 import './docs.css';
-import { App } from './App';
+import { themes } from '@legend-ui/core/tokens';
+import { App, MODES } from './App';
 import { exampleById, examples } from './examples';
 
 declare global {
@@ -15,17 +16,24 @@ declare global {
 const params = new URLSearchParams(location.search);
 const exampleId = params.get('example');
 
-function storedTheme(): 'dark' | 'light' {
+/** The address wins, then what was chosen last time, then the default. Anything unknown falls back to the default. */
+function choice<T extends string>(name: string, allowed: readonly T[]): T {
+  const known = (value: string | null): value is T => allowed.includes(value as T);
+  const asked = params.get(name);
+  if (known(asked)) return asked;
   try {
-    return localStorage.getItem('legend-theme') === 'light' ? 'light' : 'dark';
+    const stored = localStorage.getItem(`legend-${name}`);
+    return known(stored) ? stored : allowed[0];
   } catch {
-    return 'dark';
+    return allowed[0];
   }
 }
-const theme = params.get('theme') === 'light' ? 'light' : params.get('theme') === 'dark' ? 'dark' : storedTheme();
+const theme = choice('theme', themes);
+const mode = choice('mode', MODES);
 document.documentElement.dataset.theme = theme;
+document.documentElement.dataset.mode = mode;
 
-/** `?example=<id>&theme=light&open=1` renders one example on its own, for the browser checks. */
+/** `?example=<id>&theme=consumer&mode=light&open=1` renders one example on its own, for the browser checks. */
 function Harness({ id }: { id: string }) {
   if (id === '__index') {
     window.__LG_EXAMPLES__ = examples.map((e) => ({ id: e.id, overlay: Boolean(e.overlay), page: Boolean(e.page) }));
@@ -44,5 +52,5 @@ function Harness({ id }: { id: string }) {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>{exampleId ? <Harness id={exampleId} /> : <App initialTheme={theme} />}</StrictMode>,
+  <StrictMode>{exampleId ? <Harness id={exampleId} /> : <App initialTheme={theme} initialMode={mode} />}</StrictMode>,
 );

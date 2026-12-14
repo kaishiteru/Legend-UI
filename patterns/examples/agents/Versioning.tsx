@@ -36,8 +36,7 @@ export function Versioning() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Ops agent: versions</p>
+      <Card title="Ops agent: versions">
         <Card flush>
           <LeadList>
             <LeadRow lead="v2.1">The default. Asks before every message.</LeadRow>

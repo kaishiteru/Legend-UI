@@ -28,10 +28,10 @@ export interface AvatarProps {
   /** The person's or team's full name. Initials are taken from it. */
   name: string;
   /**
-   * `md` is 32px, `sm` is 24px.
+   * `lg` is 48px, for the person a page is about; `md` is 32px; `sm` is 24px, for dense rows.
    * @default "md"
    */
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   /**
    * Set when no name is shown beside the avatar, so it is announced.
    * @default false

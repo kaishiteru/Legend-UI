@@ -1,8 +1,9 @@
 .lgd-segments {
+  position: relative;
   display: inline-flex;
   max-width: 100%;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
 }
 
 /* Each segment is as wide as its label, so a two-word label only wraps when the row runs out of room. */
@@ -17,7 +18,9 @@
   padding: var(--lgd-space-8) var(--lgd-space-16);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
+  transition: color var(--lgd-duration-fast);
 }
 
 /* The radio covers its segment, so the focus ring and the selected outline draw on it. */
@@ -28,7 +31,7 @@
   height: 100%;
   margin: 0;
   border: var(--lgd-border-width-strong) solid transparent;
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   appearance: none;
   cursor: pointer;
 }
@@ -40,4 +43,34 @@
 .lgd-segment:has(.lgd-segment__input:checked) {
   color: var(--lgd-color-action-text);
   font-weight: var(--lgd-font-weight-name);
+}
+
+/* One outline for the whole group. It slides to the option the person picks; Segments.tsx says where that is. */
+.lgd-segments__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: var(--_mark-w);
+  height: var(--_mark-h);
+  border: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  border-radius: var(--lgd-radius-control);
+  translate: var(--_mark-x) var(--_mark-y);
+  pointer-events: none;
+}
+
+.lgd-segments[data-mark] .lgd-segments__mark {
+  display: block;
+}
+
+.lgd-segments[data-mark='moving'] .lgd-segments__mark {
+  transition:
+    translate var(--lgd-duration-move) var(--lgd-ease-out),
+    width var(--lgd-duration-move) var(--lgd-ease-out),
+    height var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+/* The sliding outline stands in for the option's own. */
+.lgd-segments[data-mark] .lgd-segment__input:checked {
+  border-color: transparent;
 }

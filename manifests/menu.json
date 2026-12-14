@@ -51,6 +51,13 @@
       "description": "Replaces what the button shows. The menu is still named by `label`."
     },
     {
+      "name": "caret",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Shows the down arrow on the button. Turn it off only when the button's own content already says it opens a list, such as the \"…\" in Breadcrumbs."
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "required": false,

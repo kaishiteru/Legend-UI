@@ -8,6 +8,7 @@
 .lgd-meter__label {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-meter__row {
@@ -16,29 +17,37 @@
   gap: var(--lgd-space-12);
 }
 
-/* Outlined track, no background fill. */
+/* The track. The theme decides how it is drawn: an outline with nothing behind it, or a filled band with no outline. */
 .lgd-meter__track {
   position: relative;
   flex: 1;
   height: var(--lgd-size-meter);
-  border: var(--lgd-border-width) solid var(--lgd-color-chart-outline);
-  border-radius: var(--lgd-radius-2);
+  border: var(--lgd-chart-track-line) solid var(--lgd-color-chart-outline);
+  border-radius: var(--lgd-radius-mark);
+  background: var(--lgd-color-chart-track);
 }
 
-/* Solid fill, inset 2px from the outline on every side. */
+/* The fill. Inset from an outlined track on every side; flush in a filled one. */
 .lgd-meter__fill {
   position: absolute;
-  top: var(--lgd-border-width-strong);
-  bottom: var(--lgd-border-width-strong);
-  left: var(--lgd-border-width-strong);
-  width: calc((100% - var(--lgd-border-width-strong) * 2) * var(--_meter-fraction, 0));
-  background: var(--lgd-color-chart-fill);
+  top: var(--lgd-chart-track-gap);
+  bottom: var(--lgd-chart-track-gap);
+  left: var(--lgd-chart-track-gap);
+  width: calc((100% - var(--lgd-chart-track-gap) * 2) * var(--_meter-fraction, 0));
+  border-radius: var(--lgd-radius-mark);
+  background: var(--lgd-color-chart-1);
+}
+
+/* A bar's number sits in a fixed column, so the bar keeps one width while the number counts up or down. */
+.lgd-meter__row .lgd-meter__value {
+  flex: 0 0 var(--lgd-size-meter-value);
 }
 
 .lgd-meter__value {
   flex: none;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
@@ -53,6 +62,8 @@
   place-items: center;
   width: var(--lgd-size-ring);
   height: var(--lgd-size-ring);
+
+  --_band: 11px;
 }
 
 .lgd-meter__ring-art {
@@ -66,18 +77,30 @@
 .lgd-meter__ring-track {
   fill: none;
   stroke: var(--lgd-color-chart-outline);
-  stroke-width: var(--lgd-border-width);
+  stroke-width: var(--lgd-chart-track-line);
+}
+
+/* The band between the two outlines is --_band wide. The fill leaves the track's outline and gap on each side,
+   so it is inset in an outlined theme and fills the band in a filled one. */
+.lgd-meter__ring-ground,
+.lgd-meter__ring-fill {
+  fill: none;
+  stroke-width: calc(var(--_band) - (var(--lgd-chart-track-line) + var(--lgd-chart-track-gap)) * 2);
+}
+
+.lgd-meter__ring-ground {
+  stroke: var(--lgd-color-chart-track);
 }
 
 .lgd-meter__ring-fill {
-  fill: none;
-  stroke: var(--lgd-color-chart-fill);
+  stroke: var(--lgd-color-chart-1);
 }
 
 .lgd-meter__ring-value {
   position: relative;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
@@ -93,6 +116,8 @@
   justify-content: center;
   width: var(--lgd-size-gauge);
   aspect-ratio: 120 / 62;
+
+  --_band: 15px;
 }
 
 .lgd-meter__gauge-art {
@@ -106,4 +131,5 @@
   position: relative;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }

@@ -3,9 +3,10 @@
   align-items: center;
   padding: var(--lgd-space-4) var(--lgd-space-8);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
   white-space: nowrap;
 }
@@ -23,4 +24,16 @@
 .lgd-badge--success {
   border-color: var(--lgd-color-success);
   color: var(--lgd-color-success);
+}
+
+/* Small: tight to the text, for dense rows. Large: body text, beside a heading. */
+.lgd-badge--sm {
+  padding: 0 var(--lgd-space-4);
+}
+
+.lgd-badge--lg {
+  padding: var(--lgd-space-4) var(--lgd-space-12);
+  font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
+  font-weight: var(--lgd-font-weight-name);
 }

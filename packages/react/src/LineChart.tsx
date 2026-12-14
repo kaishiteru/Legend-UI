@@ -6,7 +6,7 @@ import { cx } from './cx';
  * @purpose Values over an ordered axis, such as time, as thin lines on a hairline grid.
  * @category Charts
  * @use A trend people read over time: CPU by hour, cost by month, resources owned by week.
- * @use Up to three series. They differ by line style and marker shape (solid and circle, dashed and square, dotted and triangle), never by colour.
+ * @use Up to three series. They differ by line style and marker shape (solid and circle, dashed and square, dotted and triangle) in every theme. A filled theme adds a colour to each.
  * @use `unit` for the values and `yLabel` to name the axis and its unit: "CPU (%)".
  * @avoid Categories with no order. Use a BarChart or a BarList.
  * @avoid More than three series. Split the chart, or show the top three and say what was left out.

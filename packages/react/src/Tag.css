@@ -6,9 +6,10 @@
   max-width: 100%;
   padding: var(--lgd-space-4) var(--lgd-space-8);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-tag__label {
@@ -32,7 +33,7 @@
   height: var(--lgd-size-avatar-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   background: none;
   color: var(--lgd-color-action-text);
   cursor: pointer;

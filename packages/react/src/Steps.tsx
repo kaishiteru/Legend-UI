@@ -13,7 +13,8 @@ const HIDDEN_STATE = { done: 'Done: ', current: '', todo: 'To do: ' } as const;
  * @avoid Green for finished steps. A step done is not a goal reached; save green for the end of the flow.
  * @a11y An ordered list named by its label. The current step has `aria-current="step"`; the others are announced as done or to do.
  * @a11y State shows by shape as well as colour: a tick for done, a heavy ring for current, a thin ring for to do.
- * @a11y A column on phones and a row from tablet width up.
+ * @a11y A column on phones and a row from tablet width up. With `orientation="vertical"` it stays a column at every width.
+ * @use `orientation="vertical"` beside the content in a side panel, or when the steps carry a line of detail each.
  * @example
  * <Steps
  *   label="Claim a resource"
@@ -31,12 +32,17 @@ export interface StepsProps {
   steps: ReadonlyArray<{ label: string; description?: string }>;
   /** The index of the current step, from 0. Steps before it are done. Use `steps.length` when all are done. */
   current: number;
+  /**
+   * `horizontal` is a row from tablet width up and a column on phones; `vertical` is a column at every width.
+   * @default "horizontal"
+   */
+  orientation?: 'horizontal' | 'vertical';
   className?: string;
 }
 
-export function Steps({ label, steps, current, className }: StepsProps) {
+export function Steps({ label, steps, current, orientation = 'horizontal', className }: StepsProps) {
   return (
-    <ol role="list" aria-label={label} className={cx('lgd-steps', className)}>
+    <ol role="list" aria-label={label} className={cx('lgd-steps', `lgd-steps--${orientation}`, className)}>
       {steps.map((step, index) => {
         const state = index < current ? 'done' : index === current ? 'current' : 'todo';
         return (

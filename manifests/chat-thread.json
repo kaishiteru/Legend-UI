@@ -19,6 +19,13 @@
       "description": "ChatMessages, oldest first."
     },
     {
+      "name": "scroll",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Stops the thread growing past 360px and scrolls it inside itself. It starts at the newest message and stays there as messages arrive, unless the person has scrolled up to read."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -26,7 +33,8 @@
   ],
   "variants": {},
   "whenToUse": [
-    "Around the ChatMessages of an assistant panel or a support thread."
+    "Around the ChatMessages of an assistant panel or a support thread.",
+    "`scroll` when the thread sits above a ChatInput in a panel: it stops growing at 360px and scrolls inside itself, starting at the newest message."
   ],
   "whenNotToUse": [
     "A feed of events that nobody replies to. Use a NotificationList."
@@ -34,7 +42,8 @@
   "accessibility": [
     "A `log` region: new messages are announced politely, without moving focus.",
     "The person's messages sit on the right and the assistant's on the left, so a scan tells them apart.",
-    "Side is never the only cue: every message names its writer in its head, and AI messages carry the AiLabel."
+    "Side is never the only cue: every message names its writer in its head, and AI messages carry the AiLabel.",
+    "With `scroll`, the thread takes keyboard focus so the arrow keys scroll it, and a line and soft shadow along its bottom edge show when more messages wait below."
   ],
   "example": "<ChatThread label=\"Ask about this resource\">\n  <ChatMessage name=\"Priya Raman\">Who created vol-0a31f2?</ChatMessage>\n  <ChatMessage kind=\"ai\" name=\"Assistant\" sources={[{ label: 'CloudTrail, 3 March' }]}>Dana Okafor created it on 3 March.</ChatMessage>\n</ChatThread>",
   "mistake": "// Sides with no names: who said what is told by position alone, which a screen reader never hears.\n<div style={{ textAlign: 'right' }}>{message}</div>"

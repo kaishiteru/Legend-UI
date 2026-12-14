@@ -1,0 +1,408 @@
+{
+  "$description": "Consumer: light and airy, after the manner of Stripe. Light-weight type with tight titles, a white page with cool blue-grey lines, one vivid purple kept for actions, small corners, and cards on a barely-there shadow. Made for light mode first; dark is a full second mode. Only the tokens that differ from techie are listed.",
+  "color": {
+    "page": {
+      "$value": "#0b1020",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "surface": {
+      "$value": "#121a2e",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "border": {
+      "$value": "#26314a",
+      "$description": "Pale blue-grey: structure you have to look for.",
+      "$extensions": {
+        "legend": {
+          "light": "#e5edf5"
+        }
+      }
+    },
+    "border-strong": {
+      "$value": "#7f8ba3",
+      "$extensions": {
+        "legend": {
+          "light": "#6f7f95"
+        }
+      }
+    },
+    "fg-strong": {
+      "$value": "#f2f5fa",
+      "$description": "Titles and names: black, never grey.",
+      "$extensions": {
+        "legend": {
+          "light": "#000000"
+        }
+      }
+    },
+    "fg": {
+      "$value": "#d5dbe6",
+      "$extensions": {
+        "legend": {
+          "light": "#1c2b3f"
+        }
+      }
+    },
+    "fg-faint": {
+      "$value": "#9aa6bb",
+      "$extensions": {
+        "legend": {
+          "light": "#50617a"
+        }
+      }
+    },
+    "action": {
+      "$value": "#6b57ff",
+      "$description": "Fill of the primary button: one vivid purple, kept for actions.",
+      "$extensions": {
+        "legend": {
+          "light": "#533afd"
+        }
+      }
+    },
+    "action-hover": {
+      "$value": "#5a45f5",
+      "$extensions": {
+        "legend": {
+          "light": "#4530d6"
+        }
+      }
+    },
+    "on-action": {
+      "$value": "#ffffff",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "action-text": {
+      "$value": "#a79bff",
+      "$extensions": {
+        "legend": {
+          "light": "#533afd"
+        }
+      }
+    },
+    "chart-fill": {
+      "$value": "#f2f5fa",
+      "$extensions": {
+        "legend": {
+          "light": "#000000"
+        }
+      }
+    },
+    "chart-outline": {
+      "$value": "#9aa6bb",
+      "$extensions": {
+        "legend": {
+          "light": "#50617a"
+        }
+      }
+    },
+    "chart-1": {
+      "$value": "#8b7bff",
+      "$extensions": {
+        "legend": {
+          "light": "#533afd"
+        }
+      }
+    },
+    "chart-2": {
+      "$value": "#4ea8ff",
+      "$extensions": {
+        "legend": {
+          "light": "#0b76d1"
+        }
+      }
+    },
+    "chart-3": {
+      "$value": "#f277b8",
+      "$extensions": {
+        "legend": {
+          "light": "#cf2f8c"
+        }
+      }
+    },
+    "chart-4": {
+      "$value": "#2fc6e0",
+      "$extensions": {
+        "legend": {
+          "light": "#0d819c"
+        }
+      }
+    },
+    "chart-5": {
+      "$value": "#9aa6bb",
+      "$extensions": {
+        "legend": {
+          "light": "#50617a"
+        }
+      }
+    },
+    "chart-track": {
+      "$value": "#26314d",
+      "$extensions": {
+        "legend": {
+          "light": "#e5edf5"
+        }
+      }
+    },
+    "stage": {
+      "$value": "#10172a",
+      "$description": "A cool off-white, barely apart from the page.",
+      "$extensions": {
+        "legend": {
+          "light": "#f8fafd"
+        }
+      }
+    },
+    "hover": {
+      "$value": "#1a2440",
+      "$extensions": {
+        "legend": {
+          "light": "#f1f5fa"
+        }
+      }
+    },
+    "neutral-fill": {
+      "$value": "#1c2540",
+      "$extensions": {
+        "legend": {
+          "light": "#eef2f8"
+        }
+      }
+    },
+    "neutral-fill-hover": {
+      "$value": "#26314d",
+      "$extensions": {
+        "legend": {
+          "light": "#e3e9f2"
+        }
+      }
+    },
+    "mark-fill": {
+      "$value": "#1c2540",
+      "$extensions": {
+        "legend": {
+          "light": "#eef2f8"
+        }
+      }
+    },
+    "backdrop-glow": {
+      "$value": "#33259a",
+      "$extensions": {
+        "legend": {
+          "light": "#cfc6ff"
+        }
+      }
+    },
+    "quiet-fill": {
+      "$value": "#18223c",
+      "$extensions": {
+        "legend": {
+          "light": "#f3f6fa"
+        }
+      }
+    },
+    "scrim": {
+      "$value": "#0b1020cc",
+      "$extensions": {
+        "legend": {
+          "light": "#0a1a2b66"
+        }
+      }
+    }
+  },
+  "radius": {
+    "mark": {
+      "$value": "3px"
+    },
+    "control": {
+      "$value": "4px"
+    },
+    "panel": {
+      "$value": "6px"
+    },
+    "card": {
+      "$value": "8px"
+    },
+    "round": {
+      "$value": "999px"
+    }
+  },
+  "font": {
+    "family": {
+      "$value": [
+        "Atkinson Hyperlegible Next",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Atkinson Hyperlegible Next, made by the Braille Institute so that letters are hard to mistake for one another. Everything a person reads or presses is set in it."
+    },
+    "display": {
+      "$value": [
+        "Hanken Grotesk",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Hanken Grotesk, semibold, for the page title and hero only."
+    },
+    "display-case": {
+      "$value": "none"
+    },
+    "label-case": {
+      "$value": "none"
+    },
+    "label-tracking": {
+      "$value": "0em"
+    }
+  },
+  "type": {
+    "title": {
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "32px",
+        "lineHeight": "36px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.02em"
+      },
+      "$description": "Semibold, large and tight, so the title leads the page."
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em"
+      }
+    },
+    "name": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "16px",
+        "lineHeight": "22px",
+        "fontWeight": 600,
+        "letterSpacing": "0em"
+      },
+      "$description": "Semibold: at the size of body text, a name needs weight to lead."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "16px",
+        "lineHeight": "20px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Regular, and a size up from techie. Never light: thin strokes are harder to read at this size."
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "40px",
+        "lineHeight": "46px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "display-wide": {
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "48px",
+        "lineHeight": "56px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.02em"
+      }
+    }
+  },
+  "chart": {
+    "solid": {
+      "$value": 1
+    },
+    "track-line": {
+      "$value": "0px"
+    },
+    "track-gap": {
+      "$value": "0px"
+    }
+  },
+  "shadow": {
+    "float": {
+      "$value": {
+        "color": "#00000099",
+        "offsetX": "0px",
+        "offsetY": "12px",
+        "blur": "32px",
+        "spread": "0px"
+      },
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#1717172e",
+            "offsetX": "0px",
+            "offsetY": "12px",
+            "blur": "32px",
+            "spread": "0px"
+          }
+        }
+      }
+    },
+    "card": {
+      "$value": {
+        "color": "#00000066",
+        "offsetX": "0px",
+        "offsetY": "3px",
+        "blur": "6px",
+        "spread": "0px"
+      },
+      "$description": "Cards float a little: a low, wide shadow at a few percent.",
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#1717170f",
+            "offsetX": "0px",
+            "offsetY": "3px",
+            "blur": "6px",
+            "spread": "0px"
+          }
+        }
+      }
+    },
+    "glow": {
+      "$value": {
+        "color": "#00000000",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "No glow. Colour alone marks the action.",
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#00000000",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "0px"
+          }
+        }
+      }
+    }
+  },
+  "border": {
+    "mark": {
+      "$value": "0px"
+    }
+  }
+}

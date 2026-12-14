@@ -1,4 +1,5 @@
-/* Legend UI base styles. Dark is the default; set data-theme="light" on any element for light. */
+/* Legend UI base styles. Techie is the default theme and dark the default mode. On any element, set
+   data-theme="enterprise" or "consumer" for another theme, and data-mode="light" or "auto" for another mode. */
 
 *,
 *::before,
@@ -16,6 +17,16 @@ body {
   background: var(--lgd-color-page);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
+}
+
+/* A theme or mode set part-way down the page starts its own text colour and type, as the body does.
+   Never on the root element: its font size is what every rem is measured in. */
+[data-theme]:not(:root),
+[data-mode]:not(:root) {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 /* Gaps belong to the parent, so nothing carries a margin of its own. */
@@ -104,8 +115,33 @@ pre {
   }
 }
 
+/* Supporting lines under a heading, such as when something runs or last changed: a step below body text, so the
+   heading reads first. */
+.lgd-detail {
+  color: var(--lgd-color-fg);
+  font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
+}
+
 /* A line of text that should be read first, outside a Row. */
 .lgd-strong {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
+}
+
+/* Arriving. A layer fades in and travels a short way from where it came from. The component sets the
+   direction with --_enter and, for a small panel that grows from its button, a starting size with --_enter-scale. */
+@keyframes lgd-enter {
+  from {
+    opacity: 0;
+    scale: var(--_enter-scale, 1);
+    translate: var(--_enter, 0 var(--lgd-space-8));
+  }
+}
+
+@keyframes lgd-fade {
+  from {
+    opacity: 0;
+  }
 }

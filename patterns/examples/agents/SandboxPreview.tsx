@@ -26,14 +26,12 @@ export function SandboxPreview() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">{phase === 'real' ? 'Running for real' : 'Dry run: record Dana Okafor as owner of vol-0a31f2'}</p>
-        {phase === 'preview' ? <p>3 steps planned. This is a preview: nothing changes until you run it for real.</p> : null}
+      <Card title={phase === 'real' ? 'Running for real' : 'Dry run: record Dana Okafor as owner of vol-0a31f2'}>
+        {phase === 'preview' ? <p className="lgd-detail">3 steps planned. This is a preview: nothing changes until you run it for real.</p> : null}
         <RunLog label="Record the owner of vol-0a31f2" steps={phase === 'real' ? run.steps : planned} />
       </Card>
       {phase === 'preview' ? (
-        <Card>
-          <p className="lgd-strong">What running it will change</p>
+        <Card title="What running it will change">
           <Card flush>
             <LeadList>
               <LeadRow lead="Changes">1 tag on vol-0a31f2. Can be removed.</LeadRow>

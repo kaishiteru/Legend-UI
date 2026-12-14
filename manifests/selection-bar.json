@@ -46,7 +46,8 @@
   "variants": {},
   "whenToUse": [
     "Under a list with Checkboxes, once at least one row is picked.",
-    "Put the one likely action in `children`; put the rest in `otherActions`."
+    "Put the one likely action in `children`; put the rest in `otherActions`.",
+    "Compact by design: its buttons are the small size unless one sets its own `size`."
   ],
   "whenNotToUse": [
     "Showing it with nothing selected. It renders nothing when `count` is 0.",
@@ -54,7 +55,8 @@
   ],
   "accessibility": [
     "A region named \"Selection\". The count is announced politely as it changes.",
-    "Secondary actions sit under a visible \"Other actions\" heading."
+    "Secondary actions sit under a visible \"Other actions\" heading.",
+    "The small buttons keep a 44px touch target."
   ],
   "example": "<SelectionBar\n  count={picked.length}\n  onClear={clear}\n  otherActions={<Button onClick={snooze}>Snooze for 30 days</Button>}\n>\n  <Button kind=\"primary\" onClick={ask}>Ask suggested owners</Button>\n</SelectionBar>",
   "mistake": "// Five equal buttons in a row: nothing says which one is the usual next step.\n<SelectionBar count={2} onClear={clear}>\n  <Button>Ask</Button><Button>Snooze</Button><Button>Tag</Button><Button>Export</Button><Button>Delete</Button>\n</SelectionBar>"

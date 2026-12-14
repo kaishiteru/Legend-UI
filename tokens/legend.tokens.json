@@ -1,5 +1,5 @@
 {
-  "$description": "Legend UI design tokens. The only place raw values live. $value is the dark (default) theme; $extensions.legend.light is the light theme.",
+  "$description": "Legend UI design tokens, and the values of the default theme, techie. The only place raw values live, with tokens/themes/. $value is dark mode; $extensions.legend.light is light mode.",
   "color": {
     "$type": "color",
     "page": {
@@ -146,6 +146,60 @@
         }
       }
     },
+    "chart-1": {
+      "$value": "#f4f4f4",
+      "$description": "First series in a chart, and the fill of a meter. Techie draws every series in one neutral and tells them apart by shape",
+      "$extensions": {
+        "legend": {
+          "light": "#161616"
+        }
+      }
+    },
+    "chart-2": {
+      "$value": "#f4f4f4",
+      "$description": "Second series",
+      "$extensions": {
+        "legend": {
+          "light": "#161616"
+        }
+      }
+    },
+    "chart-3": {
+      "$value": "#f4f4f4",
+      "$description": "Third series",
+      "$extensions": {
+        "legend": {
+          "light": "#161616"
+        }
+      }
+    },
+    "chart-4": {
+      "$value": "#f4f4f4",
+      "$description": "Fourth series",
+      "$extensions": {
+        "legend": {
+          "light": "#161616"
+        }
+      }
+    },
+    "chart-5": {
+      "$value": "#f4f4f4",
+      "$description": "Fifth series",
+      "$extensions": {
+        "legend": {
+          "light": "#161616"
+        }
+      }
+    },
+    "chart-track": {
+      "$value": "#00000000",
+      "$description": "Behind the fill of a meter or bar. Clear in techie, where the track is an outline",
+      "$extensions": {
+        "legend": {
+          "light": "#00000000"
+        }
+      }
+    },
     "stage": {
       "$value": "#161616",
       "$description": "Behind a component shown as an example, in docs and galleries. No border, so the box is never mistaken for part of the component. White in light theme, where a grey would drop orange text below 4.5:1.",
@@ -157,10 +211,82 @@
     },
     "hover": {
       "$value": "#1f1f1f",
-      "$description": "Background of a secondary or destructive button under the pointer",
+      "$description": "Background of a quiet button, a menu item or a row under the pointer",
       "$extensions": {
         "legend": {
-          "light": "#e8e8e8"
+          "light": "#f4f4f4"
+        }
+      }
+    },
+    "neutral-fill": {
+      "$value": "#262626",
+      "$description": "Background of a secondary button",
+      "$extensions": {
+        "legend": {
+          "light": "#ececec"
+        }
+      }
+    },
+    "neutral-fill-hover": {
+      "$value": "#333333",
+      "$description": "Background of a secondary button under the pointer",
+      "$extensions": {
+        "legend": {
+          "light": "#dedede"
+        }
+      }
+    },
+    "critical-fill": {
+      "$value": "#d1242f",
+      "$description": "Background of a destructive button",
+      "$extensions": {
+        "legend": {
+          "light": "#c10007"
+        }
+      }
+    },
+    "critical-fill-hover": {
+      "$value": "#b01a24",
+      "$description": "Background of a destructive button under the pointer",
+      "$extensions": {
+        "legend": {
+          "light": "#9f0006"
+        }
+      }
+    },
+    "on-critical": {
+      "$value": "#ffffff",
+      "$description": "Text and icons on the critical fill",
+      "$extensions": {
+        "legend": {
+          "light": "#ffffff"
+        }
+      }
+    },
+    "mark-fill": {
+      "$value": "#00000000",
+      "$description": "Background of an icon mark: an agent, a run step, the AI in a chat. Clear in an outlined theme",
+      "$extensions": {
+        "legend": {
+          "light": "#00000000"
+        }
+      }
+    },
+    "backdrop-glow": {
+      "$value": "#000000",
+      "$description": "The glow that rises from the foot of a GlowBackdrop. Decoration. The page colour where a theme has no glow",
+      "$extensions": {
+        "legend": {
+          "light": "#f4f4f4"
+        }
+      }
+    },
+    "quiet-fill": {
+      "$value": "#181818",
+      "$description": "Behind supporting material that is not the message itself, such as a chat answer's sources. Fainter than hover, which marks a person's words",
+      "$extensions": {
+        "legend": {
+          "light": "#f6f6f6"
         }
       }
     },
@@ -201,28 +327,38 @@
     "$description": "The 4px scale. No other spacing values exist."
   },
   "radius": {
-    "2": {
+    "$type": "dimension",
+    "$description": "Named by what they round, so a theme can change the amount.",
+    "mark": {
+      "$value": "0px",
+      "$description": "Tiles, chart marks, meters"
+    },
+    "control": {
       "$value": "2px",
-      "$description": "Tiles, charts"
+      "$description": "Buttons, fields and other controls"
     },
-    "6": {
-      "$value": "6px",
-      "$description": "Controls"
+    "panel": {
+      "$value": "2px",
+      "$description": "Notes, toasts, menus and message bubbles"
     },
-    "8": {
-      "$value": "8px"
+    "card": {
+      "$value": "2px",
+      "$description": "Cards and sheets"
     },
-    "12": {
-      "$value": "12px",
-      "$description": "Cards"
-    },
-    "$type": "dimension"
+    "round": {
+      "$value": "2px",
+      "$description": "Shapes that are circles or pills in a softer theme: toggles, avatars, slider thumbs, step markers"
+    }
   },
   "size": {
     "$type": "dimension",
     "control": {
       "$value": "44px",
       "$description": "Height of controls and the minimum touch target"
+    },
+    "control-lg": {
+      "$value": "52px",
+      "$description": "A large Button: the one action of a hero or an empty state"
     },
     "control-sm": {
       "$value": "32px",
@@ -246,12 +382,20 @@
     "avatar": {
       "$value": "32px"
     },
+    "avatar-lg": {
+      "$value": "48px",
+      "$description": "A large Avatar: the person a page or a profile is about"
+    },
     "avatar-sm": {
       "$value": "24px"
     },
     "meter": {
       "$value": "16px",
       "$description": "Meter track height"
+    },
+    "meter-value": {
+      "$value": "128px",
+      "$description": "The column beside a bar Meter that holds its number, so the bar keeps one width as the number changes"
     },
     "ring": {
       "$value": "72px",
@@ -272,6 +416,10 @@
     "modal": {
       "$value": "480px",
       "$description": "Width of a centred sheet on desktop"
+    },
+    "chat-scroll": {
+      "$value": "360px",
+      "$description": "Tallest a scrolling ChatThread grows before it scrolls inside itself"
     },
     "nav": {
       "$value": "256px",
@@ -310,6 +458,10 @@
     "width-heavy": {
       "$value": "4px",
       "$description": "Critical status tile"
+    },
+    "mark": {
+      "$value": "1px",
+      "$description": "Outline of an icon mark. 0 in a theme that fills its marks"
     }
   },
   "font": {
@@ -341,6 +493,21 @@
         "monospace"
       ],
       "$description": "Only inside code"
+    },
+    "display-case": {
+      "$type": "textTransform",
+      "$value": "uppercase",
+      "$description": "How a hero title is cased. Capitals in techie, as written in the other themes."
+    },
+    "label-case": {
+      "$type": "textTransform",
+      "$value": "uppercase",
+      "$description": "How small labels are cased: eyebrows, column heads, states. Capitals in techie, as written in the other themes."
+    },
+    "label-tracking": {
+      "$type": "dimension",
+      "$value": "0.04em",
+      "$description": "Tracking of those small labels. Opened up a little when they are capitals."
     }
   },
   "type": {
@@ -350,7 +517,8 @@
         "fontFamily": "{font.display}",
         "fontSize": "28px",
         "lineHeight": "32px",
-        "fontWeight": 700
+        "fontWeight": 700,
+        "letterSpacing": "0em"
       },
       "$description": "The page title, one per screen"
     },
@@ -359,7 +527,8 @@
         "fontFamily": "{font.family}",
         "fontSize": "16px",
         "lineHeight": "24px",
-        "fontWeight": 600
+        "fontWeight": 600,
+        "letterSpacing": "0em"
       },
       "$description": "Section headings"
     },
@@ -368,7 +537,8 @@
         "fontFamily": "{font.family}",
         "fontSize": "15px",
         "lineHeight": "22px",
-        "fontWeight": 600
+        "fontWeight": 600,
+        "letterSpacing": "0em"
       },
       "$description": "The first thing to read in a row"
     },
@@ -377,7 +547,8 @@
         "fontFamily": "{font.family}",
         "fontSize": "14px",
         "lineHeight": "20px",
-        "fontWeight": 400
+        "fontWeight": 400,
+        "letterSpacing": "0em"
       },
       "$description": "Everything you read"
     },
@@ -386,7 +557,8 @@
         "fontFamily": "{font.display}",
         "fontSize": "40px",
         "lineHeight": "40px",
-        "fontWeight": 700
+        "fontWeight": 700,
+        "letterSpacing": "0em"
       },
       "$description": "Hero title on phones"
     },
@@ -395,18 +567,49 @@
         "fontFamily": "{font.display}",
         "fontSize": "64px",
         "lineHeight": "64px",
-        "fontWeight": 700
+        "fontWeight": 700,
+        "letterSpacing": "0em"
       },
       "$description": "Hero title from tablet width up"
+    },
+    "micro": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "10px",
+        "lineHeight": "12px",
+        "fontWeight": 600,
+        "letterSpacing": "0em"
+      },
+      "$description": "Initials in a small avatar. Never for words or sentences"
     },
     "caption": {
       "$value": {
         "fontFamily": "{font.family}",
         "fontSize": "12px",
         "lineHeight": "16px",
-        "fontWeight": 400
+        "fontWeight": 400,
+        "letterSpacing": "0em"
       },
       "$description": "Sources, times, eyebrows"
+    },
+    "$description": "Type roles. letterSpacing is the tracking of the role: none in techie, tighter on titles in a theme that wants it."
+  },
+  "chart": {
+    "$description": "How charts are drawn. Techie outlines; a theme can fill instead.",
+    "solid": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "0 keeps the patterned and outlined fills that tell series apart by shape. 1 fills every series with its colour"
+    },
+    "track-line": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "The outline round a meter or bar track. 0 where the track is a filled band"
+    },
+    "track-gap": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "The space between a track's outline and its fill. 0 where the fill covers the track"
     }
   },
   "shadow": {
@@ -432,6 +635,48 @@
         }
       }
     },
+    "scroll": {
+      "$value": {
+        "color": "#000000b3",
+        "offsetX": "0px",
+        "offsetY": "-4px",
+        "blur": "16px",
+        "spread": "0px"
+      },
+      "$description": "Cast upward from the bottom edge of a scrolling area while more content waits below it",
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#16161638",
+            "offsetX": "0px",
+            "offsetY": "-4px",
+            "blur": "16px",
+            "spread": "0px"
+          }
+        }
+      }
+    },
+    "card": {
+      "$value": {
+        "color": "#00000000",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "Under a Card. None in a flat theme, where the outline does the work.",
+      "$extensions": {
+        "legend": {
+          "light": {
+            "color": "#00000000",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "0px"
+          }
+        }
+      }
+    },
     "glow": {
       "$value": {
         "color": "#ed843280",
@@ -440,7 +685,7 @@
         "blur": "16px",
         "spread": "0px"
       },
-      "$description": "The primary button under the pointer or keyboard focus: a soft orange glow, like loot on the ground",
+      "$description": "The primary button under the pointer or keyboard focus. In techie, a soft orange glow, like loot on the ground.",
       "$extensions": {
         "legend": {
           "light": {
@@ -454,15 +699,30 @@
       }
     }
   },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)",
+      "$description": "Starts fast and settles gently. For anything that arrives or slides"
+    }
+  },
   "duration": {
     "$type": "duration",
     "fast": {
       "$value": "160ms",
       "$description": "A change of state: hover, focus, a toggle sliding across"
     },
+    "move": {
+      "$value": "240ms",
+      "$description": "Something arriving or sliding to a new place: a sheet, a menu, the mark on the selected tab"
+    },
     "loop": {
       "$value": "1000ms",
       "$description": "One turn of a spinner or one blink of a caret, while something is working"
+    },
+    "drift": {
+      "$value": "24000ms",
+      "$description": "One slow pass of a line in a PathBackdrop. Only for backdrops"
     },
     "toast": {
       "$value": "10000ms",

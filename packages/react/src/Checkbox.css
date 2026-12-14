@@ -8,6 +8,7 @@
   min-height: var(--lgd-size-control);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 
@@ -24,10 +25,13 @@
   height: 100%;
   margin: 0;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   background: var(--lgd-color-surface);
   appearance: none;
   cursor: pointer;
+  transition:
+    border-color var(--lgd-duration-fast),
+    background-color var(--lgd-duration-fast);
 }
 
 .lgd-checkbox__input:checked,
@@ -54,4 +58,5 @@
 .lgd-checkbox__input:checked:not(:indeterminate) ~ .lgd-checkbox__mark--check,
 .lgd-checkbox__input:indeterminate ~ .lgd-checkbox__mark--dash {
   display: block;
+  animation: lgd-fade var(--lgd-duration-fast);
 }

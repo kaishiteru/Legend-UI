@@ -9,6 +9,8 @@ import {
   ButtonGroup,
   ConfirmSheet,
   DitherBackdrop,
+  GlowBackdrop,
+  PathBackdrop,
   Divider,
   Hero,
   LinkButton,
@@ -255,6 +257,23 @@ describe('Breadcrumbs', () => {
     expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Resources', 'eu-west-1']);
     expect(screen.getByText('vol-0a31f2').getAttribute('aria-current')).toBe('page');
   });
+
+  it('folds the middle levels into a menu when there are more than four', () => {
+    render(
+      <Breadcrumbs
+        items={[
+          { label: 'Accounts', href: '/a' },
+          { label: 'Payments', href: '/a/p' },
+          { label: 'Production', href: '/a/p/prod' },
+          { label: 'Volumes', href: '/a/p/prod/v' },
+          { label: 'vol-0a31f2' },
+        ]}
+      />,
+    );
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Accounts', 'Volumes']);
+    expect(screen.getByRole('button', { name: 'Show 2 more levels' })).toBeTruthy();
+    expect(screen.getByText('vol-0a31f2').getAttribute('aria-current')).toBe('page');
+  });
 });
 
 describe('SideNav', () => {
@@ -343,6 +362,29 @@ describe('DitherBackdrop', () => {
     expect(layer.getAttribute('aria-hidden')).toBe('true');
     expect(layer.querySelector('canvas')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: 'Owners' })).toBeTruthy();
+  });
+});
+
+describe('PathBackdrop', () => {
+  it('draws hidden, unfocusable lines for each pattern, twice as many when they cross', () => {
+    const { container, rerender } = render(<PathBackdrop />);
+    const svg = container.querySelector('svg')!;
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    const flow = container.querySelectorAll('.lgd-path-backdrop__line').length;
+    expect(flow).toBeGreaterThan(0);
+    rerender(<PathBackdrop pattern="crossing" />);
+    expect(container.querySelectorAll('.lgd-path-backdrop__line').length).toBe(flow * 2);
+    for (const pattern of ['waves', 'orbits'] as const) {
+      rerender(<PathBackdrop pattern={pattern} center={[0.3, 0.5]} />);
+      expect(container.querySelectorAll('.lgd-path-backdrop__line').length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('GlowBackdrop', () => {
+  it('is hidden from screen readers', () => {
+    const { container } = render(<GlowBackdrop />);
+    expect(container.firstElementChild!.getAttribute('aria-hidden')).toBe('true');
   });
 });
 

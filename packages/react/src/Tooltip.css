@@ -10,18 +10,22 @@
   max-width: min(var(--lgd-size-bubble), 80vw);
   padding: var(--lgd-space-8) var(--lgd-space-12);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
   box-shadow: var(--lgd-shadow-float);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-tooltip__bubble--top {
   bottom: calc(100% + var(--lgd-space-4));
 }
 
-.lgd-tooltip__bubble--bottom {
+/* Phone first: left and right open below, like bottom, so a bubble never runs off a narrow screen. */
+.lgd-tooltip__bubble--bottom,
+.lgd-tooltip__bubble--left,
+.lgd-tooltip__bubble--right {
   top: calc(100% + var(--lgd-space-4));
 }
 
@@ -46,6 +50,70 @@
   top: 100%;
 }
 
-.lgd-tooltip__bubble--bottom::after {
+.lgd-tooltip__bubble--bottom::after,
+.lgd-tooltip__bubble--left::after,
+.lgd-tooltip__bubble--right::after {
   bottom: 100%;
+}
+
+/* Arriving: a quick fade, moving a little away from what it describes. */
+.lgd-tooltip__bubble {
+  animation: lgd-enter var(--lgd-duration-fast) var(--lgd-ease-out);
+}
+
+.lgd-tooltip__bubble--top {
+  --_enter: 0 var(--lgd-space-4);
+}
+
+.lgd-tooltip__bubble--bottom,
+.lgd-tooltip__bubble--left,
+.lgd-tooltip__bubble--right {
+  --_enter: 0 calc(var(--lgd-space-4) * -1);
+}
+
+/* From tablet up: left and right open beside the trigger. start lines up the top edges, end the bottom edges. */
+@media (min-width: 48rem) {
+  .lgd-tooltip__bubble--left {
+    --_enter: var(--lgd-space-4) 0;
+
+    right: calc(100% + var(--lgd-space-4));
+    left: auto;
+  }
+
+  .lgd-tooltip__bubble--right {
+    --_enter: calc(var(--lgd-space-4) * -1) 0;
+
+    right: auto;
+    left: calc(100% + var(--lgd-space-4));
+  }
+
+  .lgd-tooltip__bubble--left.lgd-tooltip__bubble--start,
+  .lgd-tooltip__bubble--right.lgd-tooltip__bubble--start {
+    top: 0;
+  }
+
+  .lgd-tooltip__bubble--left.lgd-tooltip__bubble--end,
+  .lgd-tooltip__bubble--right.lgd-tooltip__bubble--end {
+    top: auto;
+    bottom: 0;
+  }
+
+  /* The bridge to the trigger runs down the side that faces it. */
+  .lgd-tooltip__bubble--left::after,
+  .lgd-tooltip__bubble--right::after {
+    top: 0;
+    bottom: 0;
+    width: var(--lgd-space-8);
+    height: auto;
+  }
+
+  .lgd-tooltip__bubble--left::after {
+    right: auto;
+    left: 100%;
+  }
+
+  .lgd-tooltip__bubble--right::after {
+    right: 100%;
+    left: auto;
+  }
 }

@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const packed = join(here, '../registry');
 const repo = { components: join(here, '../../react/src'), core: join(here, '../../core') };
+// The licence travels with every copy, so `add` puts it beside the components.
+const LICENSE = join(here, '../LICENSE');
 // Published: the sources are packed beside the CLI. In the repo: read them from the workspace.
 const sources = existsSync(packed) ? { components: join(packed, 'components'), core: join(packed, 'core') } : repo;
 
@@ -60,6 +62,7 @@ export function add(names, { dir = 'src/components/legend', overwrite = false, c
     copyFileSync(from, to);
     result.copied.push(name);
   };
+  copy(LICENSE, 'LICENSE');
   for (const name of CORE_FILES) copy(join(sources.core, name), name);
   for (const name of [...files].sort()) copy(join(sources.components, name), name);
   return result;

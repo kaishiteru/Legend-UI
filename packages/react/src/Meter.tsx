@@ -6,12 +6,13 @@ import { cx } from './cx';
  * @category Display
  * @use Progress toward a goal or a share of a whole: "38 of 42 resources have an owner".
  * @avoid A task that is running. That is progress, not a measurement.
- * @avoid Colouring the fill by status. Charts stay neutral; say the status in words or with a Badge.
+ * @avoid Colouring the fill by status. A fill never means good or bad; say the status in words or with a Badge.
  * @avoid Hiding the number. The bar is the picture, the number is the fact.
  * @use `shape="ring"` for a single headline figure in a tile or summary, with a short `valueText` such as "64%".
  * @a11y `role="meter"` with min, max and current value, named by its label.
  * @a11y `valueText` is what a screen reader says, so write it as a person would: "38 of 42".
- * @a11y The ring follows the same rule as the bar: an outlined track, a solid fill inset 2px, and the number written in the middle.
+ * @a11y In a bar the number sits in a 128px column, so the bar keeps its width as the number changes, and bars stacked in a group line up.
+ * @a11y The ring follows the same rule as the bar: the theme draws the track (outlined with an inset fill, or a filled band), and the number is written in the middle.
  * @example
  * <Meter label="Resources with an owner" value={38} max={42} valueText="38 of 42" />
  * @mistake
@@ -78,6 +79,7 @@ export function Meter({ label, value, min = 0, max = 100, valueText, shape = 'ba
         </span>
         <div {...meter} className="lgd-meter__gauge">
           <svg viewBox="0 0 120 62" aria-hidden="true" className="lgd-meter__gauge-art">
+            <path d={GAUGE_FILL} strokeWidth={GAUGE.width} className="lgd-meter__ring-ground" />
             <path d={GAUGE_TRACK} className="lgd-meter__ring-track" />
             <path d={GAUGE_FILL} strokeWidth={GAUGE.width} strokeDasharray={`${fraction * HALF} ${HALF}`} className="lgd-meter__ring-fill" />
           </svg>
@@ -97,6 +99,7 @@ export function Meter({ label, value, min = 0, max = 100, valueText, shape = 'ba
         </span>
         <div {...meter} className="lgd-meter__ring">
           <svg viewBox="0 0 72 72" aria-hidden="true" className="lgd-meter__ring-art">
+            <circle cx="36" cy="36" r={RING.fill} strokeWidth={RING.width} className="lgd-meter__ring-ground" />
             <circle cx="36" cy="36" r={RING.outer} className="lgd-meter__ring-track" />
             <circle cx="36" cy="36" r={RING.inner} className="lgd-meter__ring-track" />
             <circle

@@ -25,7 +25,7 @@
   content: '';
 }
 
-/* The mark: an outlined square, like the AI mark on a ChatMessage. Its icon and the written state carry the meaning. */
+/* The mark: a square, like the AI mark on a ChatMessage. Its icon and the written state carry the meaning. */
 .lgd-run-log__mark {
   display: flex;
   flex: none;
@@ -33,9 +33,10 @@
   justify-content: center;
   width: var(--lgd-size-avatar-sm);
   height: var(--lgd-size-avatar-sm);
-  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
-  background: var(--lgd-color-surface);
+  /* Outlined in an outlined theme, filled in a filled one. The surface underneath hides the line behind it. */
+  border: var(--lgd-border-mark) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-control);
+  background: linear-gradient(var(--lgd-color-mark-fill), var(--lgd-color-mark-fill)) var(--lgd-color-surface);
   color: var(--lgd-color-fg-strong);
 }
 
@@ -83,6 +84,7 @@
 .lgd-run-log__label {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
@@ -95,7 +97,8 @@
 .lgd-run-log__state {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
   white-space: nowrap;
 }
 
@@ -118,14 +121,15 @@
   gap: var(--lgd-space-4) var(--lgd-space-8);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   overflow-wrap: anywhere;
 }
 
 .lgd-run-log__tool {
   padding: 0 var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
-  text-transform: uppercase;
+  border-radius: var(--lgd-radius-mark);
+  text-transform: var(--lgd-font-label-case);
 }
 
 /* What came back: indented under a short rule, like a quoted reading on an instrument. */
@@ -134,6 +138,7 @@
   border-left: var(--lgd-border-width-strong) solid var(--lgd-color-border-strong);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   overflow-wrap: anywhere;
 }
 

@@ -7,7 +7,7 @@
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-8) var(--lgd-space-12);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
 }
 
@@ -43,6 +43,7 @@
   background: none;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-size: var(--lgd-font-size-heading);
 }
 

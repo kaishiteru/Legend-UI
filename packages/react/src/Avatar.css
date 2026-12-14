@@ -6,14 +6,26 @@
   width: var(--lgd-size-avatar);
   height: var(--lgd-size-avatar);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: 50%;
+  border-radius: var(--lgd-radius-round);
   background: var(--lgd-color-surface);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
 }
 
+/* Small: the initials drop to the micro size, so they keep room inside the circle. */
 .lgd-avatar--sm {
   width: var(--lgd-size-avatar-sm);
   height: var(--lgd-size-avatar-sm);
+  font: var(--lgd-type-micro);
+  letter-spacing: var(--lgd-letter-spacing-micro);
+}
+
+/* Large: for the person a page or a profile is about. */
+.lgd-avatar--lg {
+  width: var(--lgd-size-avatar-lg);
+  height: var(--lgd-size-avatar-lg);
+  font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }

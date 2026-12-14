@@ -30,8 +30,7 @@ export function BlastRadius() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Review before the agent runs: archive idle volumes</p>
+      <Card title="Review before the agent runs: archive idle volumes">
         <Slider
           label="Archive volumes unattached for at least"
           unit=" days"

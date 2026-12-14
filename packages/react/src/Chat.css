@@ -1,7 +1,52 @@
+/* Room between messages, so each one reads as its own turn. */
 .lgd-chat-thread {
   display: flex;
   flex-direction: column;
-  gap: var(--lgd-space-24);
+  gap: var(--lgd-space-32);
+  padding-bottom: var(--lgd-space-8);
+}
+
+/* A thread that scrolls inside itself. A line and a soft shadow lie along its bottom edge while more messages
+   wait below, so the ChatInput under it never looks like the end of the conversation. */
+.lgd-chat-scroll {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lgd-chat-scroll__log {
+  max-height: var(--lgd-size-chat-scroll);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lgd-chat-scroll__log:focus-visible {
+  outline-offset: calc(var(--lgd-border-width-strong) * -1);
+}
+
+.lgd-chat-scroll::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-bottom: var(--lgd-border-width) solid var(--lgd-color-border);
+  box-shadow: var(--lgd-shadow-scroll);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--lgd-duration-fast) var(--lgd-ease-out);
+}
+
+.lgd-chat-scroll[data-more]::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lgd-chat-scroll::after {
+    transition: none;
+  }
 }
 
 /* The assistant's messages keep the left edge. */
@@ -34,15 +79,17 @@
 .lgd-chat-message__name {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
 .lgd-chat-message__time {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
-/* The AI mark: an outlined square with the spark, sized like a small Avatar. */
+/* The AI mark: a square with the spark, sized like a small Avatar. */
 .lgd-chat-message__mark {
   display: flex;
   flex: none;
@@ -50,8 +97,10 @@
   justify-content: center;
   width: var(--lgd-size-avatar-sm);
   height: var(--lgd-size-avatar-sm);
-  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  /* Outlined in an outlined theme, filled in a filled one: the theme sets both tokens. */
+  border: var(--lgd-border-mark) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-control);
+  background: var(--lgd-color-mark-fill);
   color: var(--lgd-color-fg-strong);
 }
 
@@ -67,22 +116,24 @@
   max-width: 100%;
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   overflow-wrap: anywhere;
 }
 
 /* A person's words sit in a quiet box; the AI's are plain text under its label. */
 .lgd-chat-message--person .lgd-chat-message__body {
   padding: var(--lgd-space-8) var(--lgd-space-12);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
   background: var(--lgd-color-hover);
   color: var(--lgd-color-fg-strong);
 }
 
-/* Another person: on the left like the assistant, but boxed like a person, so it never reads as AI text. */
+/* Another person: on the left like the assistant, but in the same grey box as the person's own words. A box means
+   a human wrote it; plain text under a label means AI did. */
 .lgd-chat-message--colleague .lgd-chat-message__body {
   padding: var(--lgd-space-8) var(--lgd-space-12);
-  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
+  background: var(--lgd-color-hover);
   color: var(--lgd-color-fg-strong);
 }
 
@@ -90,17 +141,23 @@
   color: var(--lgd-color-fg-faint);
 }
 
+/* The sources sit in a faint box of their own, so they read as evidence for the answer, not part of it. */
 .lgd-chat-message__sources {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  align-self: flex-start;
   gap: var(--lgd-space-4) var(--lgd-space-8);
+  padding: var(--lgd-space-4) var(--lgd-space-8);
+  border-radius: var(--lgd-radius-control);
+  background: var(--lgd-color-quiet-fill);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-chat-message__sources-label {
   color: var(--lgd-color-fg-faint);
-  text-transform: uppercase;
+  text-transform: var(--lgd-font-label-case);
 }
 
 .lgd-chat-message__sources ul {
@@ -128,7 +185,7 @@
   gap: var(--lgd-space-8);
   padding: var(--lgd-space-12) var(--lgd-space-12) var(--lgd-space-8);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
   background: var(--lgd-color-surface);
 }
 
@@ -150,6 +207,7 @@
   background: none;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-size: var(--lgd-font-size-heading);
   /* 16px text needs the taller line, or the empty box overflows by a pixel and shows a scrollbar. */
   line-height: var(--lgd-line-height-heading);
@@ -195,10 +253,11 @@
 .lgd-chat-message__status {
   padding: 0 var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
 }
 
 /* Streaming: a block caret follows the last word while the answer is written. */
@@ -229,7 +288,8 @@
 .lgd-chat-suggestions__label {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
 }
 
 .lgd-chat-suggestions__list {
@@ -276,6 +336,7 @@
   overflow: hidden;
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-size: var(--lgd-font-size-heading);
   line-height: var(--lgd-line-height-heading);
   overflow-wrap: break-word;
@@ -297,6 +358,7 @@
   gap: var(--lgd-space-4);
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 /* Suggestions: a list above the text, inside the box, so it never floats over the page or runs off a phone. */
@@ -316,9 +378,10 @@
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-12) var(--lgd-space-8);
   border-left: var(--lgd-border-width-strong) solid transparent;
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 
@@ -335,4 +398,5 @@
 .lgd-chat-input__option-detail {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }

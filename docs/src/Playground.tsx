@@ -1,6 +1,6 @@
 // The playground on each component page: a live preview, the code for it, and controls built from
-// the component's manifest. A variant prop becomes Segments or a Select, a boolean becomes a Toggle.
-import { useState, type ReactNode } from 'react';
+// the component's manifest. A variant prop becomes radio buttons or a Select, a boolean becomes a Toggle.
+import { useId, useState, type ReactNode } from 'react';
 import {
   Avatar,
   Badge,
@@ -9,17 +9,23 @@ import {
   ChatMessage,
   Checkbox,
   DitherBackdrop,
+  GlowBackdrop,
+  PathBackdrop,
   Divider,
   Field,
   Hero,
   LinkButton,
   Note,
+  Radio,
+  RadioGroup,
   Segments,
   Select,
   Sheet,
   Slider,
   StatusTile,
+  Steps,
   Tag,
+  Toast,
   Toggle,
   Tooltip,
 } from '@legend-ui/react';
@@ -47,6 +53,18 @@ function SheetPreview(props: Record<string, any>) {
       <Sheet open={open} onClose={() => setOpen(false)} title="vol-0a31f2" placement={props.placement}>
         <p>EBS volume in eu-west-1. Unattached for 41 days.</p>
       </Sheet>
+    </div>
+  );
+}
+
+function ToastPreview(props: Record<string, any>) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <Button onClick={() => setOpen(true)}>Archive vol-0a31f2</Button>
+      <Toast open={open} placement={props.placement} persist={props.persist} onDismiss={() => setOpen(false)} onUndo={() => setOpen(false)}>
+        vol-0a31f2 archived
+      </Toast>
     </div>
   );
 }
@@ -122,7 +140,27 @@ const definitions: Record<string, Definition> = {
       </div>
     ),
   },
-  Badge: { props: { tone: 'critical' }, children: 'Public', render: (props) => <Badge {...props}>Public</Badge> },
+  PathBackdrop: {
+    block: true,
+    props: { pattern: 'flow' },
+    render: (props) => (
+      <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+        <PathBackdrop pattern={props.pattern} center={[0.3, 0.5]} />
+        <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+      </div>
+    ),
+  },
+  GlowBackdrop: {
+    block: true,
+    props: {},
+    render: () => (
+      <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+        <GlowBackdrop />
+        <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+      </div>
+    ),
+  },
+  Badge: { props: { tone: 'critical', size: 'md' }, children: 'Public', render: (props) => <Badge {...props}>Public</Badge> },
   Tag: { props: {}, children: 'eu-west-1', render: () => <Tag>eu-west-1</Tag> },
   Avatar: {
     props: { name: 'Dana Okafor', size: 'md', standalone: true },
@@ -168,6 +206,27 @@ const definitions: Record<string, Definition> = {
       </div>
     ),
   },
+  Toast: {
+    props: { placement: 'bottom', persist: true },
+    children: 'vol-0a31f2 archived',
+    render: (props) => <ToastPreview {...props} />,
+  },
+  Steps: {
+    block: true,
+    props: { orientation: 'horizontal' },
+    render: (props) => (
+      <Steps
+        label="Claim an unowned resource"
+        orientation={props.orientation}
+        current={1}
+        steps={[
+          { label: 'Find', description: 'A scan finds the resource' },
+          { label: 'Suggest', description: 'AI ranks likely owners' },
+          { label: 'Confirm', description: 'A person confirms the owner' },
+        ]}
+      />
+    ),
+  },
   Tooltip: {
     props: { content: 'Two of three clues point to the same person.', placement: 'bottom', align: 'start' },
     children: '<Button kind="quiet">Medium confidence</Button>',
@@ -208,12 +267,11 @@ function Control({ name, value, options, onChange }: { name: string; value: Valu
   }
   if (options && options.length <= 4) {
     return (
-      <div className="docs-control">
-        <span className="docs-control__label" aria-hidden="true">
-          {name}
-        </span>
-        <Segments label={name} options={options.map((option) => ({ value: option, label: option }))} value={value} onChange={onChange} />
-      </div>
+      <RadioGroup label={name} value={value} onChange={onChange} orientation="horizontal">
+        {options.map((option) => (
+          <Radio key={option} value={option} label={option} />
+        ))}
+      </RadioGroup>
     );
   }
   if (options) {
@@ -239,6 +297,7 @@ export function Playground({ manifest }: { manifest: Manifest }) {
   const [view, setView] = useState('preview');
   const [values, setValues] = useState<Values>(definition?.props ?? {});
   const controls = Object.keys(definition?.props ?? {});
+  const controlsId = useId();
 
   const preview = definition ? definition.render(values) : example?.render({ open: false });
   const code = definition ? codeFor(manifest, definition, values) : manifest.example;
@@ -248,7 +307,7 @@ export function Playground({ manifest }: { manifest: Manifest }) {
       <div>
         <Segments label="Show" options={VIEWS} value={view} onChange={setView} />
       </div>
-      <div className="docs-stage">
+      <div className="docs-stage docs-stage--framed">
         {view === 'preview' ? (
           <div className={definition && !definition.block ? 'docs-preview docs-preview--inline' : 'docs-preview'}>{preview}</div>
         ) : (
@@ -256,22 +315,23 @@ export function Playground({ manifest }: { manifest: Manifest }) {
             <code>{code}</code>
           </pre>
         )}
-        {controls.length > 0 ? <Divider kind="slashed" /> : null}
-        {controls.length > 0 ? (
-          <div className="docs-controls" role="group" aria-label="Controls">
-            <p className="docs-controls__heading">Controls</p>
-            {controls.map((name) => (
-              <Control
-                key={name}
-                name={name}
-                value={values[name]}
-                options={manifest.variants[name]}
-                onChange={(value) => setValues((now) => ({ ...now, [name]: value }))}
-              />
-            ))}
-          </div>
-        ) : null}
       </div>
+      {controls.length > 0 ? (
+        <div className="docs-controls" role="group" aria-labelledby={controlsId}>
+          <h3 id={controlsId} className="docs-controls__heading">
+            Controls
+          </h3>
+          {controls.map((name) => (
+            <Control
+              key={name}
+              name={name}
+              value={values[name]}
+              options={manifest.variants[name]}
+              onChange={(value) => setValues((now) => ({ ...now, [name]: value }))}
+            />
+          ))}
+        </div>
+      ) : null}
     </>
   );
 }

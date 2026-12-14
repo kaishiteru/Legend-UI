@@ -64,7 +64,7 @@
   "variants": {},
   "whenToUse": [
     "A trend people read over time: CPU by hour, cost by month, resources owned by week.",
-    "Up to three series. They differ by line style and marker shape (solid and circle, dashed and square, dotted and triangle), never by colour.",
+    "Up to three series. They differ by line style and marker shape (solid and circle, dashed and square, dotted and triangle) in every theme. A filled theme adds a colour to each.",
     "`unit` for the values and `yLabel` to name the axis and its unit: \"CPU (%)\"."
   ],
   "whenNotToUse": [

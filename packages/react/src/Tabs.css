@@ -1,4 +1,5 @@
 .lgd-tabs {
+  position: relative;
   display: flex;
   gap: var(--lgd-space-8);
   overflow-x: auto;
@@ -11,11 +12,15 @@
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-8) var(--lgd-space-4);
   border: 0;
+  /* A matching clear line on top keeps the label in the middle of the tab. */
+  border-top: var(--lgd-border-width-strong) solid transparent;
   border-bottom: var(--lgd-border-width-strong) solid transparent;
   background: none;
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
+  transition: color var(--lgd-duration-fast);
 }
 
 .lgd-tab:hover {
@@ -47,15 +52,53 @@
   gap: var(--lgd-space-4);
   padding: var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
 }
 
 .lgd-tabs--contained .lgd-tab {
   padding: var(--lgd-space-8) var(--lgd-space-12);
   border: var(--lgd-border-width-strong) solid transparent;
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
 }
 
 .lgd-tabs--contained .lgd-tab[aria-selected='true'] {
   border-color: var(--lgd-color-action-text);
+}
+
+/* One underline for the whole list. It slides to the tab the person picks; Tabs.tsx says where that is. */
+.lgd-tabs__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: var(--_mark-w);
+  height: var(--lgd-border-width-strong);
+  background: var(--lgd-color-action-text);
+  translate: var(--_mark-x) calc(var(--_mark-y) + var(--_mark-h) - var(--lgd-border-width-strong));
+  pointer-events: none;
+}
+
+/* Contained: the mark is the outline all round the tab. */
+.lgd-tabs--contained .lgd-tabs__mark {
+  height: var(--_mark-h);
+  border: var(--lgd-border-width-strong) solid var(--lgd-color-action-text);
+  border-radius: var(--lgd-radius-mark);
+  background: none;
+  translate: var(--_mark-x) var(--_mark-y);
+}
+
+.lgd-tabs[data-mark] .lgd-tabs__mark {
+  display: block;
+}
+
+.lgd-tabs[data-mark='moving'] .lgd-tabs__mark {
+  transition:
+    translate var(--lgd-duration-move) var(--lgd-ease-out),
+    width var(--lgd-duration-move) var(--lgd-ease-out),
+    height var(--lgd-duration-move) var(--lgd-ease-out);
+}
+
+/* The sliding mark stands in for the tab's own. */
+.lgd-tabs[data-mark] .lgd-tab[aria-selected='true'] {
+  border-color: transparent;
 }

@@ -3,7 +3,7 @@
   flex-direction: column;
   min-width: 0;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
 }
 
@@ -21,6 +21,7 @@
   min-width: 0;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
   overflow-wrap: anywhere;
 }
@@ -28,10 +29,11 @@
 .lgd-code-block__language {
   padding: 0 var(--lgd-space-4);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
 }
 
 .lgd-code-block__copy {
@@ -43,6 +45,7 @@
   padding: var(--lgd-space-12) 0;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-family: var(--lgd-font-mono);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -88,4 +91,5 @@
   border-top: var(--lgd-border-width) solid var(--lgd-color-border);
   color: var(--lgd-color-critical);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }

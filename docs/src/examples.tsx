@@ -40,6 +40,8 @@ import {
   CodeBlock,
   ConfirmSheet,
   DitherBackdrop,
+  GlowBackdrop,
+  PathBackdrop,
   Divider,
   Field,
   Flow,
@@ -840,6 +842,71 @@ function ChatExample() {
   );
 }
 
+// A longer conversation in a thread that scrolls. It opens part-way up, so the edge above the input shows that
+// more messages wait below.
+const LONG_CHAT: ReadonlyArray<{ ai?: boolean; time: string; text: string }> = [
+  { time: '09:14', text: 'Who created vol-0a31f2, and is anyone still using it?' },
+  { ai: true, time: '09:14', text: 'Dana Okafor created it on 3 March from the payments Terraform module. It has been unattached for 41 days.' },
+  { time: '09:16', text: 'What does it cost us each month?' },
+  { ai: true, time: '09:16', text: 'About $48 a month: 500 GB of gp3 storage in us-east-1, with no snapshots.' },
+  { time: '09:17', text: 'Is there a snapshot we could restore from if we delete it?' },
+  { ai: true, time: '09:17', text: 'No. The last snapshot was deleted on 12 April, so deleting the volume cannot be undone.' },
+  { time: '09:19', text: 'Who should confirm before it goes?' },
+  { ai: true, time: '09:19', text: 'Dana Okafor, as the likely owner. Confirm Dana as owner from the resource page, then ask Dana to approve.' },
+];
+
+function ChatScrollExample() {
+  const [draft, setDraft] = useState('');
+  const [asked, setAsked] = useState<string[]>([]);
+  const card = useRef<HTMLDivElement>(null);
+  // Once the fonts have settled the layout, go back to the first message, so the edge shows without scrolling.
+  useEffect(() => {
+    let live = true;
+    void document.fonts.ready.then(() =>
+      requestAnimationFrame(() => {
+        if (live) card.current?.querySelector('[role="log"]')?.scrollTo({ top: 0 });
+      }),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+  return (
+    <div ref={card}>
+      <Card>
+        <ChatThread label="Ask about vol-0a31f2, a longer conversation" scroll>
+          {LONG_CHAT.map((message) =>
+            message.ai ? (
+              <ChatMessage key={message.time + message.text} kind="ai" name="Assistant" time={message.time} sources={[{ label: 'CloudTrail, 3 March' }]}>
+                {message.text}
+              </ChatMessage>
+            ) : (
+              <ChatMessage key={message.time + message.text} name="Priya Raman" time={message.time}>
+                {message.text}
+              </ChatMessage>
+            ),
+          )}
+          {asked.map((question, index) => (
+            <ChatMessage key={index} name="Priya Raman" time="Now">
+              {question}
+            </ChatMessage>
+          ))}
+        </ChatThread>
+        <ChatInput
+          label="Ask about vol-0a31f2, a longer conversation"
+          value={draft}
+          onChange={setDraft}
+          onSend={(text) => {
+            setAsked((now) => [...now, text]);
+            setDraft('');
+          }}
+          hint="Scroll the conversation: the edge above this box shows while more messages wait below."
+        />
+      </Card>
+    </div>
+  );
+}
+
 // A bucket policy before and after the fix. Line 3 is the one that changed.
 const POLICY_BEFORE = `{
   "Effect": "Allow",
@@ -1011,6 +1078,12 @@ export const examples: Example[] = [
   { id: 'image-upload', title: 'ImageUpload', components: ['ImageUpload'], render: () => <ImageUploadExample /> },
   { id: 'chat', title: 'ChatThread, ChatMessage and ChatInput', components: ['ChatThread', 'ChatMessage', 'ChatInput'], render: () => <ChatExample /> },
   {
+    id: 'chat-scroll',
+    title: 'A long conversation that scrolls above the ChatInput',
+    components: ['ChatInput', 'ChatThread'],
+    render: () => <ChatScrollExample />,
+  },
+  {
     id: 'chat-suggestions',
     title: 'ChatSuggestions',
     components: ['ChatSuggestions'],
@@ -1050,13 +1123,26 @@ export const examples: Example[] = [
     title: 'Breadcrumbs',
     components: ['Breadcrumbs'],
     render: () => (
-      <Breadcrumbs
-        items={[
-          { label: 'Resources', href: '#/components/breadcrumbs' },
-          { label: 'eu-west-1', href: '#/components/breadcrumbs' },
-          { label: 'vol-0a31f2' },
-        ]}
-      />
+      <div className="docs-stack">
+        <Breadcrumbs
+          items={[
+            { label: 'Resources', href: '#/components/breadcrumbs' },
+            { label: 'eu-west-1', href: '#/components/breadcrumbs' },
+            { label: 'vol-0a31f2' },
+          ]}
+        />
+        <Breadcrumbs
+          label="Breadcrumb, folded"
+          items={[
+            { label: 'Accounts', href: '#/components/breadcrumbs' },
+            { label: 'Payments', href: '#/components/breadcrumbs' },
+            { label: 'Production', href: '#/components/breadcrumbs' },
+            { label: 'eu-west-1', href: '#/components/breadcrumbs' },
+            { label: 'Volumes', href: '#/components/breadcrumbs' },
+            { label: 'vol-0a31f2' },
+          ]}
+        />
+      </div>
     ),
   },
   {
@@ -1146,12 +1232,33 @@ export const examples: Example[] = [
     ),
   },
   {
+    id: 'path-backdrop',
+    title: 'PathBackdrop',
+    components: ['PathBackdrop'],
+    render: () => (
+      <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+        <PathBackdrop center={[0.3, 0.5]} />
+        <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+      </div>
+    ),
+  },
+  {
+    id: 'glow-backdrop',
+    title: 'GlowBackdrop',
+    components: ['GlowBackdrop'],
+    render: () => (
+      <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+        <GlowBackdrop />
+        <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+      </div>
+    ),
+  },
+  {
     id: 'card',
     title: 'Card',
     components: ['Card'],
     render: () => (
-      <Card>
-        <p className="lgd-strong">vol-0a31f2</p>
+      <Card title="vol-0a31f2">
         <p>EBS volume in eu-west-1. Unattached for 41 days.</p>
       </Card>
     ),
@@ -1239,16 +1346,28 @@ export const examples: Example[] = [
     title: 'Steps',
     components: ['Steps'],
     render: () => (
-      <Steps
-        label="Claim an unowned resource"
-        current={2}
-        steps={[
-          { label: 'Find', description: 'A scan finds the resource' },
-          { label: 'Suggest', description: 'AI ranks likely owners' },
-          { label: 'Confirm', description: 'A person confirms the owner' },
-          { label: 'Record', description: 'Both sides are kept' },
-        ]}
-      />
+      <div className="docs-stack">
+        <Steps
+          label="Claim an unowned resource"
+          current={2}
+          steps={[
+            { label: 'Find', description: 'A scan finds the resource' },
+            { label: 'Suggest', description: 'AI ranks likely owners' },
+            { label: 'Confirm', description: 'A person confirms the owner' },
+            { label: 'Record', description: 'Both sides are kept' },
+          ]}
+        />
+        <Steps
+          label="Set up an account"
+          orientation="vertical"
+          current={1}
+          steps={[
+            { label: 'Connect', description: 'Read-only access to the cloud account' },
+            { label: 'Scan', description: 'Find every resource and its tags' },
+            { label: 'Review', description: 'Confirm the owners AI suggests' },
+          ]}
+        />
+      </div>
     ),
   },
   { id: 'tree-view', title: 'TreeView', components: ['TreeView'], render: () => <TreeViewExample /> },
@@ -1654,4 +1773,9 @@ export const examples: Example[] = [
 const BORROWED: Record<string, string> = { CommandBar: 'pattern-inputs-command-bar' };
 export const exampleFor = (component: string) =>
   examples.find((example) => example.components?.includes(component)) ?? examples.find((example) => example.id === BORROWED[component]);
+// Every example after the first that shows a component, for the Examples section of its page.
+export const moreExamplesFor = (component: string) => {
+  const first = exampleFor(component);
+  return examples.filter((example) => example !== first && example.components?.includes(component));
+};
 export const exampleById = (id: string) => examples.find((example) => example.id === id);

@@ -1,4 +1,4 @@
-import { List as MenuIcon } from '@phosphor-icons/react';
+import { Coffee as CoffeeIcon, List as MenuIcon } from '@phosphor-icons/react';
 import { marked } from 'marked';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
@@ -7,27 +7,34 @@ import {
   Button,
   Card,
   DitherBackdrop,
+  GlowBackdrop,
+  PathBackdrop,
+  Field,
   Hero,
   LeadList,
   LeadRow,
   LinkButton,
+  Meter,
+  Note,
   Page,
   PageHead,
   SearchBar,
   Section,
   Segments,
+  Select,
   Sheet,
   SideNav,
   Tag,
 } from '@legend-ui/react';
-import { tokens } from '@legend-ui/core/tokens';
+import { themes, tokens, type ThemeName } from '@legend-ui/core/tokens';
 import agentsMd from '../../AGENTS.md?raw';
 import changelogMd from '../../CHANGELOG.md?raw';
 import motionMd from '../../motion.md?raw';
+import themesMd from '../../themes.md?raw';
 import writingMd from '../../writing.md?raw';
 import { Playground } from './Playground';
-import { CATEGORIES, kebab, manifests, navSections, patterns, routes, type Manifest } from './data';
-import { exampleById } from './examples';
+import { CATEGORIES, COFFEE_URL, PATTERN_SOURCES, kebab, manifests, navSections, patterns, routes, type Manifest } from './data';
+import { exampleById, moreExamplesFor } from './examples';
 import { OwnershipScreen } from './proof/OwnershipScreen';
 
 declare global {
@@ -36,10 +43,17 @@ declare global {
   }
 }
 
-type Theme = 'dark' | 'light';
-const THEMES: ReadonlyArray<{ value: Theme; label: string }> = [
+export const MODES = ['dark', 'light'] as const;
+type Mode = (typeof MODES)[number];
+const MODE_OPTIONS: ReadonlyArray<{ value: Mode; label: string }> = [
   { value: 'dark', label: 'Dark' },
   { value: 'light', label: 'Light' },
+];
+/** In the order they are offered: the default, then the quieter one, then the softer one. */
+const THEME_ORDER: ReadonlyArray<{ value: ThemeName; label: string; feel: string }> = [
+  { value: 'techie', label: 'Techie', feel: 'An instrument. Outlines, square corners, condensed capitals in a hero, and orange for what you can press.' },
+  { value: 'enterprise', label: 'Enterprise', feel: 'Precise and quiet. One grotesque sans with tight titles, labels as written, one 6px corner, and a black or white primary button.' },
+  { value: 'consumer', label: 'Consumer', feel: 'Light and airy. Light-weight type with tight titles, black text on white, one vivid purple for actions, and cards on a faint shadow.' },
 ];
 
 const currentRoute = () => {
@@ -73,14 +87,29 @@ function List({ items }: { items: string[] }) {
   );
 }
 
-function GettingStarted() {
+// The home page title names the kind of app each theme is for.
+const HOME_TITLE: Record<ThemeName, string> = {
+  techie: 'A legendary UI kit for technical tools',
+  enterprise: 'A legendary UI kit for business apps',
+  consumer: 'A legendary UI kit for day-to-day apps',
+};
+
+function GettingStarted({ theme }: { theme: ThemeName }) {
   return (
     <>
       <Hero
         eyebrow="Legend UI 0.1"
-        title="A legendary UI kit for technical tools"
+        title={HOME_TITLE[theme]}
         lede="For infrastructure, developer tools, data and AI products, and for the agents that build them."
-        backdrop={<DitherBackdrop center={[0.3, 0.45]} />}
+        backdrop={
+          theme === 'enterprise' ? (
+            <PathBackdrop pattern="flow" center={[0.3, 0.45]} />
+          ) : theme === 'consumer' ? (
+            <GlowBackdrop />
+          ) : (
+            <DitherBackdrop center={[0.3, 0.45]} />
+          )
+        }
         actions={
           <>
             <LinkButton href="#/components/button" kind="primary">
@@ -94,7 +123,8 @@ function GettingStarted() {
         <Card flush>
           <LeadList>
             <LeadRow lead="Calm">Colour and chips appear only when something needs doing.</LeadRow>
-            <LeadRow lead="Instrument">Outlines, square-ish corners, tabular numbers, one hidden grid.</LeadRow>
+            <LeadRow lead="Instrument">Tabular numbers, one hidden grid, and the facts first.</LeadRow>
+            <LeadRow lead="Three themes">Techie, enterprise and consumer, each in dark and light. One set of components; a theme changes only token values.</LeadRow>
             <LeadRow lead="Honest AI">AI content is labelled and shows its sources and confidence. An agent acts only inside limits a person set.</LeadRow>
             <LeadRow lead="Safe">Confirm what can't be taken back. Offer Undo for what can.</LeadRow>
             <LeadRow lead="Agent friendly">The rules are machine-readable and enforced by checks.</LeadRow>
@@ -108,9 +138,53 @@ function GettingStarted() {
         <Code label="Setup code">
           {`import '@legend-ui/core/legend.css';\nimport '@legend-ui/react/styles.css';\nimport { Button } from '@legend-ui/react';`}
         </Code>
+      </Section>
+      <Section heading="Pick a theme">
         <p>
-          Load Manrope and Saira Semi Condensed in your app; the second is for page and hero titles. Dark is the default theme; set
-          data-theme="light" on the html element for light.
+          Set data-theme and data-mode on the html element, or on any part of a page to change just that part. Techie and dark are
+          the defaults; data-mode="auto" follows the person's system setting.
+        </p>
+        <Code label="Theme and mode">{`<html data-theme="enterprise" data-mode="light">`}</Code>
+        <Card flush>
+          <LeadList>
+            <LeadRow lead="Techie">
+              Outlined like an instrument: square corners, charts told apart by pattern, an orange action colour. Manrope, with Saira
+              Semi Condensed for page and hero titles.
+            </LeadRow>
+            <LeadRow lead="Enterprise">
+              Quiet and dense: filled controls and charts, 6px corners, deep navy in dark, a blue for links. Geist, and Geist Mono for
+              code.
+            </LeadRow>
+            <LeadRow lead="Consumer">
+              Light and open: filled controls and charts, soft corners, a vivid purple, cards on a faint shadow. Atkinson Hyperlegible Next, for the easiest reading.
+            </LeadRow>
+          </LeadList>
+        </Card>
+      </Section>
+      <Section heading="Load the fonts">
+        <p>
+          The kit never bundles a font. Load the families of the theme you use, in these weights; anything missing falls back to the
+          system font.
+        </p>
+        <Code label="Fonts for techie">
+          {`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Saira+Semi+Condensed:wght@700&display=swap" />`}
+        </Code>
+        <Code label="Fonts for enterprise">
+          {`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />`}
+        </Code>
+        <Code label="Fonts for consumer">
+          {`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Hanken+Grotesk:wght@600&display=swap" />`}
+        </Code>
+        <p>
+          <a href="#/themes">Themes</a> has what each theme changes, and how to use it well.
+        </p>
+      </Section>
+      <Section heading="Licence">
+        <p>
+          Legend UI was created by Kai Ho and is free to use under the{' '}
+          <a href="https://polyformproject.org/licenses/shield/1.0.0">PolyForm Shield licence</a>. Use it, change it and ship it in your own
+          products, paid ones included. You may not use it to make a product that competes with Legend UI, such as another
+          UI kit or design system. Keep the notice "Copyright (c) 2026 Kai Ho" and the licence with any copy of the code.
         </p>
       </Section>
       <Section heading="Components">
@@ -131,6 +205,9 @@ function GettingStarted() {
           </LeadList>
         </Card>
       </Section>
+      <p className="lgd-detail">
+        Created by Kai Ho. <a href="https://polyformproject.org/licenses/shield/1.0.0">PolyForm Shield licence</a>.
+      </p>
     </>
   );
 }
@@ -147,7 +224,16 @@ const agentRules = [...agentsMd.matchAll(/^(\d+)\. (.+)\r?\n\s+Check: (.+)$/gm)]
   // In AGENTS.md the check follows "Check:", so it may start lowercase; here it starts its own line.
   check: check.replace(/^[a-z]/, (letter) => letter.toUpperCase()),
 }));
-const agentWorkflow = agentsMd.split(/^## Working in this repo\s*$/m)[1]?.trim() ?? '';
+// The reading order sits between the title and the first rule; the guidance sections follow the rules.
+// Its first two sentences say what the page lede already says, so they are left out here.
+const agentIntro = (/^# .+\r?\n([\s\S]*?)^1\. /m.exec(agentsMd)?.[1].trim() ?? '').replace(/^Thirteen rules\. Each one names the check that enforces it\.\s*/, '');
+const agentSections = agentsMd
+  .split(/^## /m)
+  .slice(1)
+  .map((block) => {
+    const [heading, ...body] = block.split(/\r?\n/);
+    return { heading: heading.trim(), body: body.join('\n').trim() };
+  });
 
 function Rules() {
   // In the order AGENTS.md numbers them, whatever order they are written in.
@@ -159,6 +245,11 @@ function Rules() {
         title="Rules for agents"
         lede={`${agentRules.length} rules from AGENTS.md. Each one names the check that enforces it, so an agent can't quietly break it.`}
       />
+      {agentIntro ? (
+        <Section heading="Read in this order">
+          <Prose markdown={agentIntro} />
+        </Section>
+      ) : null}
       {/* An ordered list, so screen readers announce each rule's number; the visible number is decoration. */}
       <ol className="docs-rules" role="list">
         {ordered.map((rule) => (
@@ -180,54 +271,40 @@ function Rules() {
           </Card>
         ))}
       </ol>
-      {agentWorkflow ? (
-        <Section heading="Working in this repo">
-          <Prose markdown={agentWorkflow} />
+      {agentSections.map((section) => (
+        <Section key={section.heading} heading={section.heading}>
+          <Prose markdown={section.body} />
         </Section>
-      ) : null}
+      ))}
     </>
   );
 }
 
-// Releases are read from CHANGELOG.md: "## 0.1.0 (unreleased)", an intro, then "- **Area:** what changed".
-const releases = changelogMd
+// Read from CHANGELOG.md: a line about the version, then "## 13 December 2026" and one "- " line per change.
+const changelogIntro = changelogMd.split(/^## /m)[0].replace(/^# .*$/m, '').trim();
+const changeDays = changelogMd
   .split(/^## /m)
   .slice(1)
   .map((block) => {
-    const [headingLine, ...rest] = block.split(/\r?\n/);
-    const body = rest.join('\n');
-    const status = /\(([^)]+)\)/.exec(headingLine)?.[1];
-    const items = [...body.matchAll(/^- \*\*(.+?):\*\* ([\s\S]*?)(?=^- |(?![\s\S]))/gm)].map(([, area, text]) => ({
-      area,
-      text: text
-        .replace(/\s*\n\s*/g, ' ')
-        .trim()
-        .replace(/^[a-z]/, (letter) => letter.toUpperCase()),
-    }));
-    const intro = body.split(/^- /m)[0].trim();
-    return { version: headingLine.replace(/\s*\(.*\)\s*$/, '').trim(), status, intro, items };
+    const [date, ...rest] = block.split(/\r?\n/);
+    return { date: date.trim(), items: rest.filter((line) => line.startsWith('- ')).map((line) => line.slice(2).trim()) };
   });
 
 function Changelog() {
   return (
     <>
-      <PageHead eyebrow="Start" title="Changelog" lede="What changed in each release, newest first." />
-      {releases.map((release) => (
-        <Section key={release.version} heading={`Version ${release.version}`}>
-          <div className="docs-row">
-            {release.status ? <Tag>{release.status.replace(/^\w/, (c) => c.toUpperCase())}</Tag> : null}
-            {release.intro ? <p>{release.intro}</p> : null}
+      <PageHead eyebrow="Start" title="Changelog" lede={changelogIntro} />
+      {changeDays.map((day) => (
+        <Section key={day.date} heading={day.date}>
+          <div className="docs-prose">
+            <ul>
+              {day.items.map((item) => (
+                <li key={item}>
+                  <Inline markdown={item} />
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="docs-changes" role="list">
-            {release.items.map((item) => (
-              <Card as="li" key={item.area}>
-                <h3 className="lgd-strong">{item.area}</h3>
-                <p>
-                  <Inline markdown={item.text} />
-                </p>
-              </Card>
-            ))}
-          </ul>
         </Section>
       ))}
     </>
@@ -245,7 +322,11 @@ function Tokens() {
         lede="One source of truth, tokens/legend.tokens.json, built to CSS variables. Components never hold a raw value."
       />
       <Section heading="Colour">
-        <p>Red is critical or failed. Yellow is caution. Green is a goal reached. Orange, the Dreamcast orange of legendary loot, marks things you can press. Everything else is neutral.</p>
+        <p>
+          Red is critical or failed. Yellow is caution. Green is a goal reached. The action colour marks things you can press: orange in
+          techie, black or white in enterprise, violet-blue in consumer. Everything else is neutral. The swatches show the theme and mode
+          chosen in the navigation.
+        </p>
         <Card flush>
           <LeadList>
             {group('color').map(([name, token]) => (
@@ -309,13 +390,20 @@ const BACKDROPS: ReadonlyArray<{ pattern: 'spiral' | 'rings' | 'waves' | 'clouds
   { pattern: 'rain', name: 'Rain', about: 'Columns of pixels fall at their own speeds. The most technical look, for developer tools and logs.' },
 ];
 
+const PATH_BACKDROPS: ReadonlyArray<{ pattern: 'flow' | 'crossing' | 'waves' | 'orbits'; name: string; about: string }> = [
+  { pattern: 'flow', name: 'Flow', about: 'A fan of fine curves sweeps across from left to right. The default, and the calmest of the four.' },
+  { pattern: 'crossing', name: 'Crossing', about: 'Two fans sweep in from both sides and cross. The fullest pattern, for a home page or a launch.' },
+  { pattern: 'waves', name: 'Waves', about: 'Stacked lines rise and fall a little out of step, like a set of signals over time.' },
+  { pattern: 'orbits', name: 'Orbits', about: 'Wide ellipses circle the calm centre. Good for anything about a centre and what depends on it.' },
+];
+
 function Backdrops() {
   return (
     <>
       <PageHead
         eyebrow="Foundations"
         title="Backdrops"
-        lede="Quiet, moving pixel fields for hero banners and first-run screens. Each one draws only in the page and border colours, holds still for reduced motion, and needs nothing but React."
+        lede="Quiet, moving fields of pixels or lines for hero banners and first-run screens. Each one draws only in neutral colours, holds still for reduced motion, and needs nothing but React."
       />
       <Section heading="Using one">
         <p>
@@ -341,14 +429,43 @@ function Backdrops() {
           <Code label={`${backdrop.name} code`}>{`<DitherBackdrop pattern="${backdrop.pattern}" />`}</Code>
         </Section>
       ))}
+      <Section heading="Path backdrops">
+        <p>
+          Fine curved lines that drift slowly, in the border-strong colour, fading out around <code>center</code>. They are
+          drawn in SVG and moved by CSS, so they need no WebGL. Smooth lines suit the enterprise theme, which uses Flow on its
+          home page; pixels suit techie.
+        </p>
+      </Section>
+      {PATH_BACKDROPS.map((backdrop) => (
+        <Section key={backdrop.pattern} heading={backdrop.name}>
+          <p>{backdrop.about}</p>
+          <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+            <PathBackdrop pattern={backdrop.pattern} center={[0.3, 0.5]} />
+            <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+          </div>
+          <Code label={`${backdrop.name} path code`}>{`<PathBackdrop pattern="${backdrop.pattern}" />`}</Code>
+        </Section>
+      ))}
+      <Section heading="Glow backdrop">
+        <p>
+          A soft glow rises from the foot of the banner, and nothing moves. Its colour is the backdrop-glow token: a faint purple
+          in consumer, which uses it on its home page. In techie and enterprise the token is the page colour, so the glow does not
+          show.
+        </p>
+        <div className="docs-backdrop-demo docs-backdrop-demo--sample">
+          <GlowBackdrop />
+          <p className="docs-backdrop-demo__title">Every resource gets an owner</p>
+        </div>
+        <Code label="Glow backdrop code">{`<GlowBackdrop />`}</Code>
+      </Section>
       <Section heading="Rules">
         <List
           items={[
             'One backdrop per screen, behind a Hero or an empty first-run screen.',
             'Never behind working screens: lists, forms or anything people scan.',
             'Put the calm centre under the text with center.',
-            'Do not tint it. Colour in Legend UI always means something.',
-            'Without WebGL it draws nothing, so never put meaning in it.',
+            'Do not tint a backdrop yourself. Its colours come from the theme, because colour in Legend UI always means something.',
+            'Never put meaning in it: a DitherBackdrop draws nothing without WebGL, and every backdrop holds still for reduced motion.',
           ]}
         />
       </Section>
@@ -365,6 +482,13 @@ function ComponentPage({ manifest }: { manifest: Manifest }) {
       <Section heading="Playground">
         <Playground key={manifest.name} manifest={manifest} />
       </Section>
+      {moreExamplesFor(manifest.name).map((example) => (
+        <Section key={example.id} heading={example.title}>
+          <div className="docs-stage docs-stage--framed">
+            <div className="docs-preview">{example.render({ open: false })}</div>
+          </div>
+        </Section>
+      ))}
       <Section heading="Install">
         <Code label="Import">{manifest.import}</Code>
         <Code label="Copy-in command">{manifest.add}</Code>
@@ -418,6 +542,7 @@ function ComponentPage({ manifest }: { manifest: Manifest }) {
 function PatternPage({ id }: { id: string }) {
   const pattern = patterns.find((item) => item.id === id)!;
   const example = exampleById(`pattern-${id}`);
+  const source = PATTERN_SOURCES[pattern.group];
   return (
     <>
       <PageHead eyebrow={pattern.group} title={pattern.title} lede={pattern.summary} />
@@ -429,6 +554,14 @@ function PatternPage({ id }: { id: string }) {
         </Section>
       ) : null}
       <Prose markdown={pattern.body} />
+      {source ? (
+        <Section heading="Credit">
+          <p>
+            This pattern is based on the <a href={source.href}>{source.name}</a> collected by{' '}
+            <a href="https://aiuxplayground.com/">AI UX Playground</a>. The words, the example and the components here are Legend UI's.
+          </p>
+        </Section>
+      ) : null}
     </>
   );
 }
@@ -439,6 +572,49 @@ function Guide({ markdown }: { markdown: string }) {
   return (
     <>
       <PageHead eyebrow="Foundations" title={title} lede={lede} />
+      <Prose markdown={body} />
+    </>
+  );
+}
+
+/** The same small screen, so the only thing that differs between the three is the theme. */
+function ThemeSample({ theme }: { theme: (typeof THEME_ORDER)[number] }) {
+  return (
+    <div className="docs-theme" data-theme={theme.value}>
+      <div className="docs-theme__head">
+        <h3 className="docs-theme__title">{theme.label}</h3>
+        <p>{theme.feel}</p>
+      </div>
+      <Card title="vol-0a31f2">
+        <p className="lgd-detail">500 GB, not attached for 41 days.</p>
+        <Meter label="Used" value={12} valueText="12%" />
+        <Field label="Owner" defaultValue="platform-team" />
+        {/* One primary button per sample: each sample stands for a view of its own. */}
+        <div className="docs-theme__actions">
+          <Button kind="primary">Keep the volume</Button>
+          <Button>Ask the owner</Button>
+        </div>
+      </Card>
+      <Note tone="caution" title="Costs $412 a month">
+        Nothing has read from it since 3 March.
+      </Note>
+    </div>
+  );
+}
+
+function Themes() {
+  const [, title = '', lede = '', body = ''] = /^# (.+)\r?\n\r?\n(.+)\r?\n([\s\S]*)$/.exec(themesMd) ?? [];
+  return (
+    <>
+      <PageHead eyebrow="Foundations" title={title} lede={lede} />
+      <Section heading="The three themes">
+        <p>One screen, three times. Each copy sets data-theme on its own wrapper, and follows the mode chosen in the navigation.</p>
+        <div className="docs-themes">
+          {THEME_ORDER.filter((theme) => themes.includes(theme.value)).map((theme) => (
+            <ThemeSample key={theme.value} theme={theme} />
+          ))}
+        </div>
+      </Section>
       <Prose markdown={body} />
     </>
   );
@@ -459,7 +635,7 @@ function Proof() {
   );
 }
 
-function pageFor(route: string): { title: string; content: ReactNode } {
+function pageFor(route: string, theme: ThemeName): { title: string; content: ReactNode } {
   const [area, id] = route.split('/');
   if (area === 'components') {
     const manifest = manifests.find((item) => kebab(item.name) === id)!;
@@ -469,14 +645,24 @@ function pageFor(route: string): { title: string; content: ReactNode } {
   if (area === 'rules') return { title: 'Rules for agents', content: <Rules /> };
   if (area === 'changelog') return { title: 'Changelog', content: <Changelog /> };
   if (area === 'tokens') return { title: 'Tokens', content: <Tokens /> };
+  if (area === 'themes') return { title: 'Themes', content: <Themes /> };
   if (area === 'backdrops') return { title: 'Backdrops', content: <Backdrops /> };
   if (area === 'writing') return { title: 'Writing', content: <Guide markdown={writingMd} /> };
   if (area === 'motion') return { title: 'Motion', content: <Guide markdown={motionMd} /> };
   if (area === 'proof') return { title: 'Ownership flow', content: <Proof /> };
-  return { title: 'Getting started', content: <GettingStarted /> };
+  return { title: 'Getting started', content: <GettingStarted theme={theme} /> };
 }
 
-function Navigation({ route, theme, onTheme, onNavigate }: { route: string; theme: Theme; onTheme: (theme: Theme) => void; onNavigate: () => void }) {
+interface NavigationProps {
+  route: string;
+  theme: ThemeName;
+  mode: Mode;
+  onTheme: (theme: ThemeName) => void;
+  onMode: (mode: Mode) => void;
+  onNavigate: () => void;
+}
+
+function Navigation({ route, theme, mode, onTheme, onMode, onNavigate }: NavigationProps) {
   const [query, setQuery] = useState('');
   const wanted = query.trim().toLowerCase();
   const sections = navSections
@@ -484,26 +670,42 @@ function Navigation({ route, theme, onTheme, onNavigate }: { route: string; them
     .filter((section) => section.items.length > 0);
   return (
     <div className="docs-nav">
-      <SearchBar label="Search the docs" value={query} onChange={setQuery} />
-      <div>
-        <Segments label="Theme" options={THEMES} value={theme} onChange={onTheme} />
+      {/* Search, theme and mode stay put on desktop; only the list of pages under them scrolls. */}
+      <div className="docs-nav__tools">
+        <SearchBar label="Search the docs" value={query} onChange={setQuery} />
+        <Select label="Theme" value={theme} onChange={(event) => onTheme(event.target.value as ThemeName)}>
+          {THEME_ORDER.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </Select>
+        <div>
+          <Segments label="Mode" options={MODE_OPTIONS} value={mode} onChange={onMode} />
+        </div>
       </div>
-      {sections.length > 0 ? (
-        <SideNav label="Documentation" sections={sections} current={`#/${route}`} onNavigate={onNavigate} />
-      ) : (
-        <p role="status">No page matches "{query}".</p>
-      )}
+      <div className="docs-nav__list">
+        {sections.length > 0 ? (
+          <SideNav label="Documentation" sections={sections} current={`#/${route}`} onNavigate={onNavigate} />
+        ) : (
+          <p role="status">No page matches "{query}".</p>
+        )}
+        <p className="docs-nav__credit">
+          Created by Kai Ho. <a href="https://polyformproject.org/licenses/shield/1.0.0">PolyForm Shield licence</a>.
+        </p>
+      </div>
     </div>
   );
 }
 
-export function App({ initialTheme }: { initialTheme: Theme }) {
+export function App({ initialTheme, initialMode }: { initialTheme: ThemeName; initialMode: Mode }) {
   const [route, setRoute] = useState(currentRoute);
-  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [theme, setTheme] = useState<ThemeName>(initialTheme);
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [menuOpen, setMenuOpen] = useState(false);
   const content = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
-  const page = pageFor(route);
+  const page = pageFor(route, theme);
 
   useEffect(() => {
     window.__LG_ROUTES__ = routes;
@@ -514,12 +716,14 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.mode = mode;
     try {
       localStorage.setItem('legend-theme', theme);
+      localStorage.setItem('legend-mode', mode);
     } catch {
-      // Storage can be blocked; the theme still applies for this visit.
+      // Storage can be blocked; the theme and mode still apply for this visit.
     }
-  }, [theme]);
+  }, [theme, mode]);
 
   // On each navigation: name the page, start at its top, and move focus to it for keyboard users.
   useEffect(() => {
@@ -533,7 +737,7 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
   }, [route, page.title]);
 
   const navigation = (
-    <Navigation route={route} theme={theme} onTheme={setTheme} onNavigate={() => setMenuOpen(false)} />
+    <Navigation route={route} theme={theme} mode={mode} onTheme={setTheme} onMode={setMode} onNavigate={() => setMenuOpen(false)} />
   );
 
   return (
@@ -541,6 +745,14 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
       <button type="button" className="docs-skip" onClick={() => content.current?.focus()}>
         Skip to content
       </button>
+      {COFFEE_URL ? (
+        <div className="docs-coffee">
+          <LinkButton href={COFFEE_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee, on PayPal">
+            <CoffeeIcon aria-hidden="true" />
+            <span className="docs-coffee__label">Buy me a coffee</span>
+          </LinkButton>
+        </div>
+      ) : null}
       <header className="docs-bar">
         <Button aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
           <MenuIcon aria-hidden="true" />

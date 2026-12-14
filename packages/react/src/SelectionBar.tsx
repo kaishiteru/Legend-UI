@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button } from './Button';
+import { Button, ButtonSizeContext } from './Button';
 import { cx } from './cx';
 
 /**
@@ -10,7 +10,9 @@ import { cx } from './cx';
  * @avoid Showing it with nothing selected. It renders nothing when `count` is 0.
  * @avoid A destructive action as the main action. Keep it under "Other actions", behind a ConfirmSheet.
  * @a11y A region named "Selection". The count is announced politely as it changes.
+ * @use Compact by design: its buttons are the small size unless one sets its own `size`.
  * @a11y Secondary actions sit under a visible "Other actions" heading.
+ * @a11y The small buttons keep a 44px touch target.
  * @example
  * <SelectionBar
  *   count={picked.length}
@@ -45,22 +47,24 @@ export interface SelectionBarProps {
 export function SelectionBar({ count, onClear, children, otherActions, label = 'Selection', className }: SelectionBarProps) {
   if (count <= 0) return null;
   return (
-    <section aria-label={label} className={cx('lgd-selection-bar', className)}>
-      <div className="lgd-selection-bar__summary">
-        <p className="lgd-selection-bar__count lgd-tabular" role="status">
-          {count} selected
-        </p>
-        <Button kind="quiet" onClick={onClear}>
-          Clear
-        </Button>
-      </div>
-      <div className="lgd-selection-bar__actions">{children}</div>
-      {otherActions ? (
-        <div className="lgd-selection-bar__other">
-          <h3 className="lgd-selection-bar__heading">Other actions</h3>
-          <div className="lgd-selection-bar__actions">{otherActions}</div>
+    <ButtonSizeContext.Provider value="sm">
+      <section aria-label={label} className={cx('lgd-selection-bar', className)}>
+        <div className="lgd-selection-bar__summary">
+          <p className="lgd-selection-bar__count lgd-tabular" role="status">
+            {count} selected
+          </p>
+          <Button kind="quiet" onClick={onClear}>
+            Clear
+          </Button>
         </div>
-      ) : null}
-    </section>
+        <div className="lgd-selection-bar__actions">{children}</div>
+        {otherActions ? (
+          <div className="lgd-selection-bar__other">
+            <h3 className="lgd-selection-bar__heading">Other actions</h3>
+            <div className="lgd-selection-bar__actions">{otherActions}</div>
+          </div>
+        ) : null}
+      </section>
+    </ButtonSizeContext.Provider>
   );
 }

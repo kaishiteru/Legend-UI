@@ -1,5 +1,5 @@
 // Shared by the charts: scales, round axis ticks, the series styles and the fill patterns.
-// Charts tell series apart by shape (line style, marker, fill pattern), never by colour.
+// Series differ by shape (line style, marker, fill pattern). A theme may also give each its own colour and fill it.
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
 /** Line charts and bar charts show at most this many series; donuts at most five slices. */
@@ -78,19 +78,22 @@ export function fillProps(patternId: string, index: number) {
   return fill === 'solid' || fill === 'outline' ? { className } : { className, fill: `url(#${patternId}-${fill})` };
 }
 
+/** The plain shape under a fill. Clear in a theme that draws patterns; the series colour in one that fills. */
+export const groundProps = (index: number) => ({ className: `lgd-chart__ground lgd-chart__ground--${FILLS[index % FILLS.length]}` });
+
 /** The patterns behind hatched, dotted and cross-hatched fills. Render once per chart, inside its svg. */
 export function ChartPatterns({ id }: { id: string }) {
   return (
     <defs>
       <pattern id={`${id}-hatch`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="6" className="lgd-chart__pattern" />
+        <line x1="0" y1="0" x2="0" y2="6" className="lgd-chart__pattern lgd-chart__pattern--hatch" />
       </pattern>
       <pattern id={`${id}-dots`} width="5" height="5" patternUnits="userSpaceOnUse">
         <circle cx="2.5" cy="2.5" r="1.1" className="lgd-chart__pattern lgd-chart__pattern--dot" />
       </pattern>
       <pattern id={`${id}-cross`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="6" className="lgd-chart__pattern" />
-        <line x1="0" y1="0" x2="6" y2="0" className="lgd-chart__pattern" />
+        <line x1="0" y1="0" x2="0" y2="6" className="lgd-chart__pattern lgd-chart__pattern--cross" />
+        <line x1="0" y1="0" x2="6" y2="0" className="lgd-chart__pattern lgd-chart__pattern--cross" />
       </pattern>
     </defs>
   );
@@ -110,6 +113,7 @@ export function LineSwatch({ index }: { index: number }) {
 export function FillSwatch({ patternId, index }: { patternId: string; index: number }) {
   return (
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className="lgd-chart__swatch">
+      <rect x="0.5" y="0.5" width="11" height="11" {...groundProps(index)} />
       <rect x="0.5" y="0.5" width="11" height="11" {...fillProps(patternId, index)} />
     </svg>
   );

@@ -1,6 +1,6 @@
 // Focus check: every control is reachable with Tab and shows a focus ring when it gets there.
 import { expect, test } from '@playwright/test';
-import { variants, visit } from './harness';
+import { THEMES, variants, visit } from './harness';
 
 const CONTROLS = 'a[href], button, input, select, textarea, [tabindex]';
 
@@ -47,11 +47,13 @@ function focused() {
   };
 }
 
-// One test per theme, so the two run in parallel and each stays well inside the time limit.
-for (const theme of ['dark', 'light'] as const) {
-  test(`every control is reachable by keyboard and shows a focus ring (${theme})`, async ({ page }) => {
-    for (const variant of await variants(page)) {
-      if (variant.theme !== theme) continue;
+// One test per theme and mode, so they run in parallel and each stays well inside the time limit. The default theme
+// runs in both modes; the others in light, since a focus ring is drawn the same way whatever its colour.
+const RUNS = THEMES.flatMap((theme) => (theme === 'techie' ? (['dark', 'light'] as const) : (['light'] as const)).map((mode) => ({ theme, mode })));
+for (const { theme, mode } of RUNS) {
+  test(`every control is reachable by keyboard and shows a focus ring (${theme}, ${mode})`, async ({ page }) => {
+    for (const variant of await variants(page, theme)) {
+      if (variant.mode !== mode) continue;
       await visit(page, variant);
       const expected = await page.evaluate(tagControls, CONTROLS);
       // Start from a known place: nothing focused.

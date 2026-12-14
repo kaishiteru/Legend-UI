@@ -7,11 +7,13 @@
   min-width: var(--lgd-size-control);
   min-height: var(--lgd-size-control);
   padding: var(--lgd-space-8) var(--lgd-space-16);
-  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
-  background: transparent;
+  /* A clear border keeps every kind the same size; secondary is told apart by its fill. */
+  border: var(--lgd-border-width) solid transparent;
+  border-radius: var(--lgd-radius-control);
+  background: var(--lgd-color-neutral-fill);
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
   text-align: center;
   text-decoration: none;
@@ -19,7 +21,9 @@
   transition:
     border-color var(--lgd-duration-fast),
     background-color var(--lgd-duration-fast),
-    box-shadow var(--lgd-duration-fast);
+    box-shadow var(--lgd-duration-fast),
+    color var(--lgd-duration-fast),
+    transform var(--lgd-duration-fast);
 }
 
 .lgd-button__label {
@@ -29,10 +33,9 @@
   gap: var(--lgd-space-8);
 }
 
-/* Secondary (the default): a stronger outline and a faint fill under the pointer. */
+/* Secondary (the default): a neutral fill, a step stronger under the pointer. */
 .lgd-button:not(:disabled):not([data-loading]):hover {
-  border-color: var(--lgd-color-fg-strong);
-  background: var(--lgd-color-hover);
+  background: var(--lgd-color-neutral-fill-hover);
 }
 
 /* Pressed: the button sinks by a pixel. */
@@ -58,27 +61,52 @@
   box-shadow: var(--lgd-shadow-glow);
 }
 
-/* Quiet: text only. An underline under the pointer; no fill, so its text keeps full contrast. */
+/* Quiet: text only, with a faint fill under the pointer. A button is never underlined. */
 .lgd-button--quiet {
-  border-color: transparent;
+  background: transparent;
   color: var(--lgd-color-action-text);
 }
 
 .lgd-button--quiet:not(:disabled):not([data-loading]):hover {
-  border-color: transparent;
-  background: transparent;
-  text-decoration: underline;
+  background: var(--lgd-color-hover);
 }
 
-/* Destructive: red outline and text, with the faint fill under the pointer. */
+/* Destructive: a red fill with white text, darker under the pointer. */
 .lgd-button--destructive {
-  border-color: var(--lgd-color-critical);
-  color: var(--lgd-color-critical);
+  background: var(--lgd-color-critical-fill);
+  color: var(--lgd-color-on-critical);
 }
 
 .lgd-button--destructive:not(:disabled):not([data-loading]):hover {
-  border-color: var(--lgd-color-critical);
-  text-decoration: underline;
+  background: var(--lgd-color-critical-fill-hover);
+}
+
+/* A LinkButton that is not primary: text, with no fill and no side padding, so it reads as going somewhere
+   rather than doing something. The text changes colour under the pointer. */
+.lgd-button.lgd-button--link {
+  padding-right: 0;
+  padding-left: 0;
+  background: transparent;
+}
+
+.lgd-button--link.lgd-button--secondary {
+  color: var(--lgd-color-fg-strong);
+}
+
+.lgd-button--link.lgd-button--quiet {
+  color: var(--lgd-color-action-text);
+}
+
+.lgd-button.lgd-button--link:not(:disabled):not([data-loading]):hover {
+  background: transparent;
+}
+
+.lgd-button--link.lgd-button--secondary:hover {
+  color: var(--lgd-color-action-text);
+}
+
+.lgd-button--link.lgd-button--quiet:hover {
+  color: var(--lgd-color-fg-strong);
 }
 
 /* `aria-disabled` is for a button that must stay focusable, such as Move up on the first item of a list. */
@@ -115,6 +143,13 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Large: 52px tall, for the one action of a hero or an empty state. */
+.lgd-button--lg {
+  min-height: var(--lgd-size-control-lg);
+  padding: var(--lgd-space-12) var(--lgd-space-24);
+  font-size: var(--lgd-font-size-name);
 }
 
 /* Compact: 32px tall, with the touch target stretched back to 44px. */

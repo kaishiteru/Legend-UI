@@ -12,6 +12,7 @@
   border-left: var(--lgd-border-width-strong) solid transparent;
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 
@@ -57,4 +58,5 @@
   flex: none;
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }

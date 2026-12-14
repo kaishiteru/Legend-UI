@@ -8,11 +8,13 @@
 .lgd-slider__value {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
   white-space: nowrap;
 }
 
-/* Plain: a thin outlined track, filled in orange up to the thumb. The input itself is the 44px target. */
+/* Plain: a thin track, filled in the action colour up to the thumb, which is the same colour. The input itself is the
+   44px target. */
 .lgd-slider__input {
   width: 100%;
   height: var(--lgd-size-control);
@@ -50,8 +52,8 @@
   height: var(--lgd-size-check);
   box-sizing: border-box;
   border: var(--lgd-border-width-strong) solid var(--lgd-color-action);
-  border-radius: 50%;
-  background: var(--lgd-color-fg-strong);
+  border-radius: var(--lgd-radius-round);
+  background: var(--lgd-color-action);
   appearance: none;
   transition: box-shadow var(--lgd-duration-fast);
 }
@@ -61,8 +63,8 @@
   height: var(--lgd-size-check);
   box-sizing: border-box;
   border: var(--lgd-border-width-strong) solid var(--lgd-color-action);
-  border-radius: 50%;
-  background: var(--lgd-color-fg-strong);
+  border-radius: var(--lgd-radius-round);
+  background: var(--lgd-color-action);
 }
 
 .lgd-slider--plain .lgd-slider__input:not(:disabled):hover::-webkit-slider-thumb {
@@ -88,7 +90,7 @@
   padding: 0 var(--lgd-space-12);
   overflow: hidden;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: var(--lgd-color-surface);
 }
 
@@ -115,6 +117,7 @@
   overflow: hidden;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
   text-overflow: ellipsis;
   white-space: nowrap;

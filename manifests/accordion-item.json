@@ -75,7 +75,8 @@
   "accessibility": [
     "The trigger is a button inside a heading, with `aria-expanded` and `aria-controls`.",
     "The content is a region named by its title, and is removed from the page while closed.",
-    "Open and closed differ by icon shape (plus, minus), never colour alone."
+    "Open and closed differ by icon shape (plus, minus), never colour alone.",
+    "The panel grows open and shrinks closed. It opens and closes at once when the system asks for reduced motion."
   ],
   "example": "<AccordionItem title=\"How was this owner suggested?\">\n  Three clues point to Dana Okafor: CloudTrail, git blame and the cost-centre tag.\n</AccordionItem>",
   "mistake": "// Inside an Accordion, set which items start open on the group, not on the item.\n<Accordion>\n  <AccordionItem title=\"Clues\" defaultOpen>...</AccordionItem>\n</Accordion>"

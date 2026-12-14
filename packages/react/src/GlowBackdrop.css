@@ -1,0 +1,8 @@
+/* Fills its positioned parent and sits behind everything in it: the page colour, with a glow rising from the foot. */
+.lgd-glow-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(125% 125% at 50% 10%, var(--lgd-color-page) 40%, var(--lgd-color-backdrop-glow) 100%);
+  pointer-events: none;
+}

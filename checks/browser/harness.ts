@@ -1,29 +1,34 @@
 import type { Page } from '@playwright/test';
 
+export const THEMES = ['techie', 'enterprise', 'consumer'] as const;
+export type Theme = (typeof THEMES)[number];
+
 export interface Variant {
   id: string;
-  theme: 'dark' | 'light';
+  theme: Theme;
+  mode: 'dark' | 'light';
   open: boolean;
   label: string;
   url: string;
 }
 
-/** Every example in both themes; examples with a sheet or toast are also visited with it open. */
-export async function variants(page: Page): Promise<Variant[]> {
+/** Every example in one theme, in both modes; examples with a sheet or toast are also visited with it open. */
+export async function variants(page: Page, theme: Theme = 'techie'): Promise<Variant[]> {
   await page.goto('/?example=__index');
   await page.waitForSelector('[data-lg-ready]');
   const examples = await page.evaluate(() => window.__LG_EXAMPLES__ ?? []);
   if (examples.length === 0) throw new Error('The docs harness listed no examples.');
   const out: Variant[] = [];
   for (const example of examples) {
-    for (const theme of ['dark', 'light'] as const) {
+    for (const mode of ['dark', 'light'] as const) {
       for (const open of example.overlay ? [false, true] : [false]) {
         out.push({
           id: example.id,
           theme,
+          mode,
           open,
-          label: `${example.id} (${theme}${open ? ', open' : ''})`,
-          url: `/?example=${example.id}&theme=${theme}${open ? '&open=1' : ''}`,
+          label: `${example.id} (${theme}, ${mode}${open ? ', open' : ''})`,
+          url: `/?example=${example.id}&theme=${theme}&mode=${mode}${open ? '&open=1' : ''}`,
         });
       }
     }

@@ -24,11 +24,16 @@ export interface BadgeProps {
    * @default "neutral"
    */
   tone?: 'critical' | 'caution' | 'success' | 'neutral';
+  /**
+   * `sm` for dense rows and table cells, `md` beside a name, `lg` beside a page or card heading.
+   * @default "md"
+   */
+  size?: 'sm' | 'md' | 'lg';
   /** One or two words. */
   children: ReactNode;
   className?: string;
 }
 
-export function Badge({ tone = 'neutral', children, className }: BadgeProps) {
-  return <span className={cx('lgd-badge', `lgd-badge--${tone}`, className)}>{children}</span>;
+export function Badge({ tone = 'neutral', size = 'md', children, className }: BadgeProps) {
+  return <span className={cx('lgd-badge', `lgd-badge--${tone}`, size !== 'md' && `lgd-badge--${size}`, className)}>{children}</span>;
 }

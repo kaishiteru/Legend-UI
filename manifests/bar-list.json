@@ -53,7 +53,7 @@
   ],
   "accessibility": [
     "A list named by its label. Each row reads as its label then its value; the bar is hidden from screen readers.",
-    "Bars follow the chart rule: an outlined track, a solid fill inset 2px, and the value as a number."
+    "Bars follow the chart rule: the value is written as a number. The theme draws the track: outlined with an inset fill, or a filled band."
   ],
   "example": "<BarList\n  label=\"Monthly cost by team\"\n  unit=\" $\"\n  items={[\n    { label: 'Checkout', value: 1180 },\n    { label: 'Payments', value: 412 },\n  ]}\n/>",
   "mistake": "// Bars with no values: people can see Checkout is bigger, but not by how much.\n<BarList label=\"Cost\" items={items} format={() => ''} />"

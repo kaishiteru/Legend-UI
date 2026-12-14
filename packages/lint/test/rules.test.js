@@ -171,6 +171,12 @@ describe('stylelint rules', () => {
     expect(await lint('.a { animation: spin var(--lgd-duration-loop) steps(2, start) infinite; }')).toEqual([]);
   });
 
+  it('rejects a selector that looks at the theme or the mode', async () => {
+    expect(await lint("[data-theme='consumer'] .a { gap: 0; margin: 0; }")).toEqual(['legend/no-theme-selector']);
+    expect(await lint(".a[data-mode='light'] { gap: 0; }")).toEqual(['legend/no-theme-selector']);
+    expect(await lint('.a[data-state="open"] { gap: 0; }')).toEqual([]);
+  });
+
   it('rejects spacing off the scale and says what to use', async () => {
     expect(await lint('.a { padding: 10px; }')).toEqual(['legend/spacing-scale']);
     expect(await lint('.a { margin-top: var(--lgd-space-12); gap: 6px 8px; }')).toEqual(['legend/spacing-scale']);

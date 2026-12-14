@@ -6,7 +6,7 @@ import { cx } from './cx';
  * @category Layout
  * @use Once, at the top of a landing page, a product home or an empty first-run screen.
  * @use Put one `primary` Button or LinkButton in `actions`, and at most one other.
- * @use Pass a DitherBackdrop as `backdrop` for a quiet moving texture behind the title.
+ * @use Pass a DitherBackdrop or PathBackdrop as `backdrop` for a quiet moving texture behind the title, or a GlowBackdrop for a still glow.
  * @avoid Working screens of an app. Use PageHead, which keeps the page calm and dense.
  * @avoid Long titles. Six words or fewer; the display face is set in capitals, which read slowly.
  * @avoid A Hero and a PageHead on the same screen. Each renders the page's only `h1`.

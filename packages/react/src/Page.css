@@ -17,18 +17,21 @@
 .lgd-page-head__eyebrow {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
+  letter-spacing: var(--lgd-font-label-tracking);
 }
 
 .lgd-page-head__title {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-title);
+  letter-spacing: var(--lgd-letter-spacing-title);
 }
 
 .lgd-page-head__lede {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-section {
@@ -48,4 +51,5 @@
 .lgd-section__heading {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
 }

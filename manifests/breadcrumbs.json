@@ -20,6 +20,13 @@
       "description": "Accessible name of the landmark."
     },
     {
+      "name": "onNavigate",
+      "type": "(href: string) => void",
+      "required": false,
+      "default": "Loads the level's `href` in the browser.",
+      "description": "Goes to a level picked from the \"…\" menu. Pass your router's navigate here."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false
@@ -27,7 +34,8 @@
   ],
   "variants": {},
   "whenToUse": [
-    "Pages three or more levels deep, above the PageHead."
+    "Pages three or more levels deep, above the PageHead.",
+    "More than four levels fold: the first, a \"…\" menu holding the levels between, then the last two."
   ],
   "whenNotToUse": [
     "Flat sites, or as the only navigation.",
@@ -37,7 +45,8 @@
   "accessibility": [
     "A `nav` landmark named \"Breadcrumb\", holding an ordered list.",
     "The last item is the current page: plain text with `aria-current=\"page\"`.",
-    "Separators are drawn in CSS and are not read out. Wraps at 320px rather than truncating."
+    "Separators are drawn in CSS and are not read out. Wraps at 320px rather than truncating.",
+    "The \"…\" button is named by how many levels it holds, such as \"Show 3 more levels\", and opens a Menu. Picking a level goes to its page."
   ],
   "example": "<Breadcrumbs\n  items={[\n    { label: 'Resources', href: '/resources' },\n    { label: 'eu-west-1', href: '/resources/eu-west-1' },\n    { label: 'vol-0a31f2' },\n  ]}\n/>",
   "mistake": "// The current page is missing, so the trail ends one level too high.\n<Breadcrumbs items={[{ label: 'Resources', href: '/resources' }]} />"

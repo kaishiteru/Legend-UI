@@ -26,6 +26,8 @@ export { CommandBar, type CommandBarProps, type CommandGroup } from './CommandBa
 export { ConfirmSheet, type ConfirmSheetProps } from './ConfirmSheet';
 export { DatePicker, fromIsoDate, toIsoDate, type DatePickerProps } from './DatePicker';
 export { DitherBackdrop, type DitherBackdropProps } from './DitherBackdrop';
+export { PathBackdrop, type PathBackdropProps } from './PathBackdrop';
+export { GlowBackdrop, type GlowBackdropProps } from './GlowBackdrop';
 export { Divider, type DividerProps } from './Divider';
 export { DonutChart, type DonutChartProps } from './DonutChart';
 export { Field, TextArea, type FieldProps, type TextAreaProps } from './Field';

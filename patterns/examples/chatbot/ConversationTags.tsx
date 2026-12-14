@@ -18,8 +18,7 @@ export function ConversationTags({ play = false }: { play?: boolean }) {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">{first.title}</p>
+      <Card title={first.title}>
         <TagInput
           label="Labels"
           value={labels}

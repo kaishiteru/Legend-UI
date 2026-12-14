@@ -6,6 +6,7 @@ import {
   FillSwatch,
   MAX_SERIES,
   fillProps,
+  groundProps,
   formatValue,
   niceTicks,
   scale,
@@ -18,7 +19,7 @@ import { cx } from './cx';
  * @purpose Values for a few categories as vertical bars, with each value written on its bar.
  * @category Charts
  * @use Comparing a handful of categories, or the same categories across up to three series: cost by month for two teams.
- * @use Series differ by fill (solid, hatched, outline), never by colour.
+ * @use Series differ by fill (solid, hatched, outline) in techie. A filled theme gives each series a solid colour instead.
  * @avoid Long category names or more than about twelve categories. Use a BarList, which has room for labels.
  * @avoid A trend over many points in time. Use a LineChart.
  * @a11y Every bar has its value written above it, and a hidden table holds every value.
@@ -116,6 +117,7 @@ export function BarChart({ label, categories, series, unit, yLabel, xLabel, heig
                   const centre = barX + barWidth / 2;
                   return (
                     <g key={item.name}>
+                      <rect x={barX + 0.5} y={barTop + 0.5} width={barWidth - 1} height={Math.max(0, Math.abs(zero - y(value)) - 1)} {...groundProps(s)} />
                       <rect x={barX + 0.5} y={barTop + 0.5} width={barWidth - 1} height={Math.max(0, Math.abs(zero - y(value)) - 1)} {...fillProps(patternId, s)} />
                       {upright ? (
                         <text x={centre} y={barTop - 6} textAnchor="start" dominantBaseline="middle" transform={`rotate(-90 ${centre} ${barTop - 6})`} className="lgd-chart__value">

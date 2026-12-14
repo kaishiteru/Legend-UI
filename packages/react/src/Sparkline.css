@@ -11,11 +11,12 @@
 }
 
 .lgd-sparkline__dot {
-  fill: var(--lgd-color-chart-fill);
+  fill: var(--lgd-color-chart-1);
 }
 
 .lgd-sparkline__value {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
 }

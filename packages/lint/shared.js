@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 export const SPACE_SCALE = [4, 8, 12, 16, 24, 32];
-export const TYPE_ROLES = ['display', 'display-wide', 'title', 'heading', 'name', 'body', 'caption'];
+export const TYPE_ROLES = ['display', 'display-wide', 'title', 'heading', 'name', 'body', 'caption', 'micro'];
 export const BADGE_TONES = ['critical', 'caution', 'success', 'neutral'];
 
 export const SPACE_VAR = new RegExp(`^var\\(--lgd-space-(${SPACE_SCALE.join('|')})\\)$`);
@@ -122,6 +122,8 @@ export function findRawTime(value) {
 }
 
 export const MESSAGES = {
+  themeSelector: (found) =>
+    `The selector "${found}" looks at the theme or the mode. A component reads tokens and nothing else, so it works in every theme. If a theme needs a different value here, add a token and give it a value per theme in tokens/themes/. See themes.md.`,
   time: (found) =>
     `Raw time "${found}". Use a duration token: var(--lgd-duration-fast) for a change of state, var(--lgd-duration-loop) for a spinner or caret. Nothing else moves; see motion.md.`,
   token: (found) =>

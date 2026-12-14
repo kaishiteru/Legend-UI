@@ -1,7 +1,8 @@
 // Spacing check: nothing off the 4px scale, no doubled gaps, left edges line up, the lead column holds,
-// controls are at least 44px, one primary button per view, and nothing overflows at 320px.
+// controls are at least 44px, button and dropdown text sits in the middle, the root font size is untouched,
+// one primary button per view, and nothing overflows at 320px.
 import { expect, test, type Page } from '@playwright/test';
-import { variants, visit } from './harness';
+import { THEMES, type Theme, variants, visit } from './harness';
 
 /** Runs in the page. Returns one plain-words problem per finding. */
 function audit(): string[] {
@@ -36,9 +37,11 @@ function audit(): string[] {
     }
   }
 
-  // One left edge: the direct children of a page column or a section start at the same x.
+  // One left edge: the direct children of a page column or a section start at the same x. A child fixed to the
+  // screen, such as the Toast region, sits outside the column, so it has no edge to line up.
+  const inColumn = (el: Element) => visible(el) && getComputedStyle(el).position !== 'fixed';
   for (const parent of scope.querySelectorAll('.lgd-page, .lgd-section')) {
-    const edges = [...parent.children].filter(visible).map((child) => Math.round(child.getBoundingClientRect().left));
+    const edges = [...parent.children].filter(inColumn).map((child) => Math.round(child.getBoundingClientRect().left));
     if (new Set(edges).size > 1) problems.push(`${describe(parent)} has children on different left edges: ${[...new Set(edges)].join(', ')}px`);
   }
 
@@ -78,6 +81,35 @@ function audit(): string[] {
     }
   }
 
+  // The root font size is the person's own (16px unless they changed it). Every size token is a rem, so a theme
+  // that sets a font on the root element shrinks or grows the whole kit.
+  const rootSize = getComputedStyle(document.documentElement).fontSize;
+  if (rootSize !== '16px') problems.push(`the root font size is ${rootSize}; a theme or mode must not set a font on the root element`);
+
+  // One line of text sits in the middle of its button or dropdown.
+  for (const control of scope.querySelectorAll('.lgd-button, .lgd-select__input')) {
+    if (!visible(control)) continue;
+    const box = control.getBoundingClientRect();
+    if (control instanceof HTMLSelectElement) {
+      const style = getComputedStyle(control);
+      const lean = parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth) - parseFloat(style.paddingBottom) - parseFloat(style.borderBottomWidth);
+      if (Math.abs(lean) > 1) problems.push(`${describe(control)} has ${lean}px more room above its text than below`);
+      continue;
+    }
+    // Every piece of text in the control. A label that wraps has no single middle, so it is left alone.
+    const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    const lines: DOMRect[] = [];
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+      if (!text.textContent?.trim() || text.parentElement?.closest('.lgd-visually-hidden')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      lines.push(...range.getClientRects());
+    }
+    if (lines.length === 0 || lines.some((line) => Math.abs(line.top - lines[0].top) > 1)) continue;
+    const off = (lines[0].top + lines[0].bottom) / 2 - (box.top + box.bottom) / 2;
+    if (Math.abs(off) > 1) problems.push(`${describe(control)} has its text ${Math.abs(off).toFixed(1)}px ${off < 0 ? 'above' : 'below'} the middle`);
+  }
+
   // One primary button per view.
   const primaries = [...scope.querySelectorAll('.lgd-button--primary')].filter(visible).length;
   if (primaries > 1) problems.push(`${primaries} primary buttons are visible at once; a view has one`);
@@ -89,19 +121,22 @@ function audit(): string[] {
   return problems;
 }
 
-async function run(page: Page) {
-  for (const variant of await variants(page)) {
-    if (variant.theme === 'light') continue; // Layout is the same in both themes.
+async function run(page: Page, theme: Theme) {
+  for (const variant of await variants(page, theme)) {
+    if (variant.mode === 'light') continue; // Layout is the same in both modes.
     await visit(page, variant);
     expect.soft(await page.evaluate(audit), variant.label).toEqual([]);
   }
 }
 
-test('spacing holds at 320px', async ({ page }) => {
-  await run(page);
-});
+// A theme changes type sizes and corners, so the layout is measured in each one.
+for (const theme of THEMES) {
+  test(`spacing holds at 320px (${theme})`, async ({ page }) => {
+    await run(page, theme);
+  });
 
-test('spacing holds at 1280px', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await run(page);
-});
+  test(`spacing holds at 1280px (${theme})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await run(page, theme);
+  });
+}

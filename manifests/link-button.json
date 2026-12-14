@@ -21,10 +21,10 @@
     },
     {
       "name": "size",
-      "type": "'md' | 'sm'",
+      "type": "'lg' | 'md' | 'sm'",
       "required": false,
       "default": "md",
-      "description": "`sm` is the compact size."
+      "description": "`lg` is 52px, `md` 44px, `sm` the compact size."
     }
   ],
   "variants": {
@@ -34,6 +34,7 @@
       "quiet"
     ],
     "size": [
+      "lg",
       "md",
       "sm"
     ]
@@ -49,7 +50,8 @@
   ],
   "accessibility": [
     "Renders a real link, so it opens in a new tab, shows its address and is announced as a link.",
-    "Same 44px height and focus ring as Button."
+    "Same 44px height and focus ring as Button.",
+    "`secondary` and `quiet` are text with no fill and no side padding, so a link never looks like a Button that acts in place. `primary` keeps its fill for the main next step."
   ],
   "example": "<LinkButton href=\"/resources/vol-0a31f2\" kind=\"primary\">Open resource</LinkButton>",
   "mistake": "// A link with no address that runs an action: it should be a Button.\n<LinkButton href=\"#\" onClick={archive}>Archive</LinkButton>",

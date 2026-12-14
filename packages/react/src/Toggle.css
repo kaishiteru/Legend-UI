@@ -6,6 +6,7 @@
   min-height: var(--lgd-size-control);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 
@@ -16,10 +17,13 @@
   height: var(--lgd-size-check);
   margin: 0;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-size-check);
+  border-radius: var(--lgd-radius-round);
   background: var(--lgd-color-surface);
   appearance: none;
   cursor: pointer;
+  transition:
+    border-color var(--lgd-duration-fast),
+    background-color var(--lgd-duration-fast);
 }
 
 /* The thumb. Its position, not only its colour, shows the state. */
@@ -29,10 +33,12 @@
   bottom: var(--lgd-border-width-strong);
   left: var(--lgd-border-width-strong);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--lgd-radius-round);
   background: var(--lgd-color-fg-strong);
   content: '';
-  transition: transform var(--lgd-duration-fast);
+  transition:
+    transform var(--lgd-duration-fast) var(--lgd-ease-out),
+    background-color var(--lgd-duration-fast);
 }
 
 .lgd-toggle__input:checked {

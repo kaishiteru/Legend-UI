@@ -46,7 +46,7 @@
   "variants": {},
   "whenToUse": [
     "Two to five parts of one total: spend by team, resources by owner status.",
-    "Slices differ by fill (solid, hatched, outline, dotted, cross-hatched), never by colour."
+    "Slices differ by fill (solid, hatched, outline, dotted, cross-hatched) in techie. A filled theme gives each slice a solid colour instead, and every slice is named with its value beside the ring."
   ],
   "whenNotToUse": [
     "More than five parts. Group the smallest into \"Other\", or use a BarList.",

@@ -59,6 +59,7 @@
 .lgd-notification__title {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
   font-weight: var(--lgd-font-weight-body);
 }
 
@@ -70,11 +71,13 @@
 .lgd-notification__body {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-notification__time {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-notification__action {
@@ -90,7 +93,7 @@
   height: var(--lgd-size-control);
   padding: 0;
   border: 0;
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
   background: none;
   color: var(--lgd-color-action-text);
   cursor: pointer;

@@ -27,8 +27,7 @@ export function ContextPortability() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Continue in the ticket tracker</p>
+      <Card title="Continue in the ticket tracker">
         <Card flush>
           <LeadList>
             <LeadRow lead="Goes to">Tracker, as a new ticket in the Platform project</LeadRow>

@@ -79,8 +79,7 @@ export function Orchestration({ play = false }: { play?: boolean }) {
           3 agents. {working ? `The ${working} is working; the others wait their turn.` : 'All of them are stopped.'}
         </AgentStatus>
       )}
-      <Card>
-        <p className="lgd-strong">Who does what, in order</p>
+      <Card title="Who does what, in order">
         <RunLog label="Ownership team" steps={steps} />
       </Card>
       <Replay onReplay={run.start} />

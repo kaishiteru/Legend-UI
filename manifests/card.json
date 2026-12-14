@@ -21,6 +21,19 @@
       "description": "Removes the 16px padding, for content that pads itself."
     },
     {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Names what the card is about. Shown as a heading above the content."
+    },
+    {
+      "name": "titleLevel",
+      "type": "2 | 3 | 4",
+      "required": false,
+      "default": "3",
+      "description": "The heading level of `title`. Pick the level that fits the page outline."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "required": true
@@ -41,14 +54,17 @@
   },
   "whenToUse": [
     "One subject: a resource, a suggestion, a list of rows.",
-    "With `flush` when it holds a RowList or LeadList, which bring their own padding."
+    "With `flush` when it holds a RowList or LeadList, which bring their own padding.",
+    "`title` to name what the card is about: a heading one step larger than the body text.",
+    "`className=\"lgd-detail\"` on supporting lines under the title, such as when something runs, so the title reads first."
   ],
   "whenNotToUse": [
     "Nesting a Card in a Card. Use a Section inside, or two Cards side by side.",
     "A shadow. Cards sit on the page; only sheets, toasts and tooltips float."
   ],
   "accessibility": [
-    "Has no role of its own. Pass `as=\"section\"` or `as=\"article\"` when it needs one."
+    "Has no role of its own. Pass `as=\"section\"` or `as=\"article\"` when it needs one.",
+    "`title` renders a real heading, level 3 unless `titleLevel` says otherwise, so the card shows in the page outline. With `as=\"section\"` the card is named by it."
   ],
   "example": "<Card flush>\n  <RowList label=\"Unowned resources\">\n    <Row name=\"vol-0a31f2\" detail=\"EBS volume\" />\n  </RowList>\n</Card>",
   "mistake": "// Padding doubled: the card pads, then the rows pad again.\n<Card>\n  <RowList label=\"Resources\">...</RowList>\n</Card>"

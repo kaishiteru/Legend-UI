@@ -2,7 +2,8 @@
   "name": "@legend-ui/react",
   "version": "0.1.0",
   "description": "Legend UI components for React: a calm, outlined UI kit for technical tools.",
-  "license": "MIT",
+  "license": "PolyForm-Shield-1.0.0",
+  "author": "Kai Ho",
   "type": "module",
   "sideEffects": ["**/*.css"],
   "main": "./dist/index.js",
@@ -12,7 +13,7 @@
     "./styles.css": "./dist/styles.css",
     "./src/*": "./src/*"
   },
-  "files": ["dist", "src"],
+  "files": ["LICENSE", "dist", "src"],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && node build-css.mjs"
   },

@@ -1,5 +1,5 @@
 import { Minus, Plus } from '@phosphor-icons/react';
-import { createContext, useContext, useId, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cx } from './cx';
 
 interface Group {
@@ -68,6 +68,7 @@ export function Accordion({ singleOpen = false, defaultOpenItems = [], children,
  * @a11y The trigger is a button inside a heading, with `aria-expanded` and `aria-controls`.
  * @a11y The content is a region named by its title, and is removed from the page while closed.
  * @a11y Open and closed differ by icon shape (plus, minus), never colour alone.
+ * @a11y The panel grows open and shrinks closed. It opens and closes at once when the system asks for reduced motion.
  * @example
  * <AccordionItem title="How was this owner suggested?">
  *   Three clues point to Dana Okafor: CloudTrail, git blame and the cost-centre tag.
@@ -107,6 +108,12 @@ export interface AccordionItemProps {
   className?: string;
 }
 
+/** Whether the panel will animate: its stylesheet is loaded and the system has not asked for reduced motion. */
+function moves(panel: HTMLElement | null) {
+  if (!panel || typeof matchMedia !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  return getComputedStyle(panel).getPropertyValue('--_moves').trim() === '1';
+}
+
 export function AccordionItem({
   title,
   id,
@@ -123,6 +130,23 @@ export function AccordionItem({
   const group = useContext(GroupContext);
   const [own, setOwn] = useState(defaultOpen);
   const isOpen = open ?? (group ? group.isOpen(itemId) : own);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // The panel moves while it opens and closes. While it closes, the content stays until the movement ends.
+  // Where nothing will move (no stylesheet, or the system asks for reduced motion) it opens and closes at once.
+  const [was, setWas] = useState(isOpen);
+  const [phase, setPhase] = useState<'opening' | 'closing' | null>(null);
+  if (was !== isOpen) {
+    setWas(isOpen);
+    setPhase(moves(panel.current) ? (isOpen ? 'opening' : 'closing') : null);
+  }
+  const closing = phase === 'closing';
+
+  // A closing panel is on its way out: keep the keyboard and screen readers out of it.
+  useEffect(() => {
+    if (panel.current) panel.current.inert = closing;
+  }, [closing]);
+
   const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
   const Icon = isOpen ? Minus : Plus;
 
@@ -151,13 +175,20 @@ export function AccordionItem({
         </button>
       </Heading>
       <div
+        ref={panel}
         id={`${itemId}-panel`}
         role="region"
         aria-labelledby={`${itemId}-trigger`}
-        hidden={!isOpen}
+        hidden={!isOpen && !closing}
+        data-phase={phase ?? undefined}
         className="lgd-accordion-item__panel"
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) setPhase(null);
+        }}
       >
-        {isOpen ? children : null}
+        <div className="lgd-accordion-item__clip">
+          <div className="lgd-accordion-item__content">{isOpen || closing ? children : null}</div>
+        </div>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@
   min-width: 0;
   padding: var(--lgd-space-12) var(--lgd-space-16);
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-8);
+  border-radius: var(--lgd-radius-panel);
   background: var(--lgd-color-surface);
 }
 
@@ -26,8 +26,10 @@
   justify-content: center;
   width: var(--lgd-size-avatar-sm);
   height: var(--lgd-size-avatar-sm);
-  border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-6);
+  /* Outlined in an outlined theme, filled in a filled one: the theme sets both tokens. */
+  border: var(--lgd-border-mark) solid var(--lgd-color-border-strong);
+  border-radius: var(--lgd-radius-control);
+  background: var(--lgd-color-mark-fill);
   color: var(--lgd-color-fg-strong);
 }
 
@@ -73,13 +75,15 @@
 .lgd-agent-status__label {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
 .lgd-agent-status__state {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-caption);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-caption);
+  text-transform: var(--lgd-font-label-case);
   white-space: nowrap;
 }
 
@@ -94,6 +98,7 @@
 .lgd-agent-status__detail {
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-agent-status__action {
@@ -109,7 +114,7 @@
   flex-wrap: nowrap;
   gap: var(--lgd-space-8);
   padding: var(--lgd-space-4) var(--lgd-space-8);
-  border-radius: var(--lgd-radius-6);
+  border-radius: var(--lgd-radius-control);
 }
 
 .lgd-agent-status--sm .lgd-agent-status__text {

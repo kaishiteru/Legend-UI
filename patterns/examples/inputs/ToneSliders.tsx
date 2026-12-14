@@ -41,8 +41,7 @@ export function ToneSliders() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Your note</p>
+      <Card title="Your note">
         <p>{used ?? MINE}</p>
         {used ? (
           <div>

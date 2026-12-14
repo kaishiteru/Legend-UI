@@ -64,7 +64,7 @@
   "variants": {},
   "whenToUse": [
     "Comparing a handful of categories, or the same categories across up to three series: cost by month for two teams.",
-    "Series differ by fill (solid, hatched, outline), never by colour."
+    "Series differ by fill (solid, hatched, outline) in techie. A filled theme gives each series a solid colour instead."
   ],
   "whenNotToUse": [
     "Long category names or more than about twelve categories. Use a BarList, which has room for labels.",

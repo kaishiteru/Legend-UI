@@ -27,8 +27,7 @@ export function TimeDelayed({ play = false }: { play?: boolean }) {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Send the owner note for vol-0a31f2</p>
+      <Card title="Send the owner note for vol-0a31f2">
         <Card flush>
           <LeadList>
             <LeadRow lead="To">Dana Okafor, in #payments</LeadRow>

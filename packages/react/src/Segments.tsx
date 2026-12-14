@@ -1,5 +1,6 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { cx } from './cx';
+import { useSelectionMark } from './useSelectionMark';
 
 /**
  * @purpose Switches between two to four views of the same content.
@@ -10,6 +11,7 @@ import { cx } from './cx';
  * @avoid Turning something on or off. Use a Checkbox.
  * @a11y A radio group: Tab reaches it once, arrow keys move the selection.
  * @a11y The selected option is shown by colour and by an outline, never colour alone.
+ * @a11y The outline slides to the new option. It jumps instead when the system asks for reduced motion.
  * @example
  * <Segments
  *   label="Show"
@@ -35,8 +37,11 @@ export interface SegmentsProps<T extends string = string> {
 
 export function Segments<T extends string = string>({ label, options, value, onChange, className }: SegmentsProps<T>) {
   const name = useId();
+  const list = useRef<HTMLDivElement>(null);
+  useSelectionMark(list, '.lgd-segment:has(:checked)', value);
   return (
-    <div role="radiogroup" aria-label={label} className={cx('lgd-segments', className)}>
+    <div ref={list} role="radiogroup" aria-label={label} className={cx('lgd-segments', className)}>
+      <span aria-hidden="true" className="lgd-segments__mark" />
       {options.map((option) => (
         <label key={option.value} className="lgd-segment">
           <input

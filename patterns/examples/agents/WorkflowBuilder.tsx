@@ -88,8 +88,7 @@ export function WorkflowBuilder() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Workflow: claim an unowned resource</p>
+      <Card title="Workflow: claim an unowned resource">
         <Flow label="Claim an unowned resource" nodes={nodes} />
         <p role="status">{said}</p>
       </Card>

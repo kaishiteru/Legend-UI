@@ -22,13 +22,11 @@ export function HumanInTheLoop({ play = false }: { play?: boolean }) {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">Claim vol-0a31f2</p>
+      <Card title="Claim vol-0a31f2">
         <RunLog label="Claim vol-0a31f2" steps={run.steps} />
       </Card>
       {run.waiting ? (
-        <Card>
-          <p className="lgd-strong">The agent wants to send this. Nothing is sent until you approve.</p>
+        <Card title="The agent wants to send this. Nothing is sent until you approve.">
           <Card flush>
             <LeadList>
               <LeadRow lead="To">Dana Okafor</LeadRow>

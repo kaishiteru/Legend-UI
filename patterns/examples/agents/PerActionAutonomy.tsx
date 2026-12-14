@@ -45,8 +45,7 @@ export function PerActionAutonomy() {
 
   return (
     <>
-      <Card>
-        <p className="lgd-strong">What the agent may do</p>
+      <Card title="What the agent may do">
         {CAPABILITIES.map((capability) => (
           <Select
             key={capability.id}
@@ -65,8 +64,7 @@ export function PerActionAutonomy() {
           </Select>
         ))}
       </Card>
-      <Card>
-        <p className="lgd-strong">With these settings, "Claim vol-0a31f2" goes like this</p>
+      <Card title={'With these settings, "Claim vol-0a31f2" goes like this'}>
         <RunLog label="Claim vol-0a31f2, previewed" steps={TASK.map((step) => ({ id: step.id, label: step.label, ...PREVIEW[levels[step.needs]] }))} />
       </Card>
     </>

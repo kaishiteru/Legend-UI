@@ -113,8 +113,10 @@ void main() {
 
 type Rgb = [number, number, number];
 
-/** Reads `#rgb` or `#rrggbb` from a token value. */
+/** Reads a colour the browser has resolved: `rgb(r, g, b)`, or `#rgb` and `#rrggbb`. */
 function parseColor(value: string): Rgb | null {
+  const channels = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(value.trim());
+  if (channels) return [1, 2, 3].map((i) => Number(channels[i]) / 255) as Rgb;
   const hex = value.trim().replace(/^#/, '');
   const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex.slice(0, 6);
   if (!/^[0-9a-f]{6}$/i.test(full)) return null;
@@ -140,7 +142,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
  * @avoid Tinting it. It draws only in the `page` and `border` tokens, because colour in Legend UI always means something.
  * @a11y Decorative: the canvas is hidden from screen readers and ignores the pointer.
  * @a11y Holds still for people who ask for reduced motion, and pauses while it is off screen or the tab is hidden.
- * @a11y Lit pixels use the `border` token, so `fg-faint` text over them still passes 4.5:1 in both themes.
+ * @a11y Lit pixels use the `border` token, so `fg-faint` text over them still passes 4.5:1 in every theme and mode.
  * @a11y Without WebGL it draws nothing and the plain page colour shows through.
  * @example
  * <Hero
@@ -225,8 +227,10 @@ export function DitherBackdrop({ pattern = 'spiral', center = [0.5, 0.5], pixelS
 
     const readColors = () => {
       const style = getComputedStyle(canvas);
-      const shadow = parseColor(style.getPropertyValue('--lgd-color-page')) ?? [0, 0, 0];
-      const highlight = parseColor(style.getPropertyValue('--lgd-color-border')) ?? [0.22, 0.22, 0.22];
+      // The stylesheet puts the two tokens on the canvas as real colours, so the browser resolves the theme and
+      // the mode. A token's own text may be a light-dark() pair, which can't be read as one colour.
+      const shadow = parseColor(style.backgroundColor) ?? [0, 0, 0];
+      const highlight = parseColor(style.color) ?? [0.22, 0.22, 0.22];
       gl!.uniform3fv(uShadow, shadow);
       gl!.uniform3fv(uHighlight, highlight);
     };
@@ -278,9 +282,9 @@ export function DitherBackdrop({ pattern = 'spiral', center = [0.5, 0.5], pixelS
         })
       : null;
     visibility?.observe(canvas);
-    // The theme can change on any ancestor, so watch for data-theme anywhere.
+    // The theme and the mode can change on any ancestor, so watch for both anywhere.
     const themeObserver = new MutationObserver(() => (readColors(), refresh()));
-    themeObserver.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] });
+    themeObserver.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'data-mode'] });
     reduced?.addEventListener('change', refresh);
     document.addEventListener('visibilitychange', refresh);
 

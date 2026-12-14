@@ -8,6 +8,7 @@
 .lgd-radio-group__label {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   font-weight: var(--lgd-font-weight-name);
 }
 
@@ -15,6 +16,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+/* Horizontal: the options on one line, wrapping when it runs out. */
+.lgd-radio-group--horizontal .lgd-radio-group__options {
+  flex-flow: row wrap;
+  column-gap: var(--lgd-space-16);
 }
 
 .lgd-radio {
@@ -25,6 +32,7 @@
   min-height: var(--lgd-size-control);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
   cursor: pointer;
 }
 

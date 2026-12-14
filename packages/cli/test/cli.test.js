@@ -24,9 +24,16 @@ describe('legend-ui add', () => {
     const result = add(['confirm-sheet'], { cwd });
     const files = readdirSync(join(cwd, 'src/components/legend')).sort();
     expect(files).toEqual(
-      ['Button.css', 'Button.tsx', 'ConfirmSheet.tsx', 'Sheet.css', 'Sheet.tsx', 'base.css', 'cx.ts', 'legend.css', 'tokens.css'].sort(),
+      ['Button.css', 'Button.tsx', 'ConfirmSheet.tsx', 'LICENSE', 'Sheet.css', 'Sheet.tsx', 'base.css', 'cx.ts', 'legend.css', 'tokens.css'].sort(),
     );
     expect(result.skipped).toEqual([]);
+  });
+
+  it('puts the licence beside the components it copies', () => {
+    add(['badge'], { cwd, dir: 'ui' });
+    const licence = readFileSync(join(cwd, 'ui/LICENSE'), 'utf8');
+    expect(licence).toContain('Required Notice: Copyright (c) 2026 Kai Ho');
+    expect(licence).toContain('PolyForm Shield License 1.0.0');
   });
 
   it('keeps files that were changed unless asked to overwrite', () => {

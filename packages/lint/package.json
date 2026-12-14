@@ -2,14 +2,15 @@
   "name": "eslint-plugin-legend",
   "version": "0.1.0",
   "description": "ESLint and Stylelint rules that enforce the Legend UI rules. Every message says what to do instead.",
-  "license": "MIT",
+  "license": "PolyForm-Shield-1.0.0",
+  "author": "Kai Ho",
   "type": "module",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
     "./stylelint": "./stylelint.js"
   },
-  "files": ["index.js", "stylelint.js", "shared.js"],
+  "files": ["LICENSE", "index.js", "stylelint.js", "shared.js"],
   "peerDependencies": {
     "@legend-ui/core": "*",
     "eslint": ">=9",

@@ -16,6 +16,7 @@ const GroupContext = createContext<Group | null>(null);
  * @category Inputs
  * @use Choosing one of two to six options in a form, where each option needs its full label visible.
  * @use `value=""` when the choice must be the person's own, such as accepting or overruling an AI suggestion: nothing starts chosen, so say a choice is needed and keep the next step disabled until one is made. Otherwise start on a safe default.
+ * @use `orientation="horizontal"` for two to four short options, such as sizes or kinds, that fit on one line.
  * @avoid Two to four short options that switch a view. Use Segments.
  * @avoid More than six options. Use Select.
  * @avoid A single on-or-off choice. Use Checkbox or Toggle.
@@ -50,10 +51,15 @@ export interface RadioGroupProps {
    * @default false
    */
   disabled?: boolean;
+  /**
+   * `vertical` stacks the options; `horizontal` puts them on one line, wrapping when the line runs out.
+   * @default "vertical"
+   */
+  orientation?: 'vertical' | 'horizontal';
   className?: string;
 }
 
-export function RadioGroup({ label, value, onChange, children, hint, error, disabled = false, className }: RadioGroupProps) {
+export function RadioGroup({ label, value, onChange, children, hint, error, disabled = false, orientation = 'vertical', className }: RadioGroupProps) {
   const name = useId();
   const labelId = useId();
   const messageId = useId();
@@ -63,7 +69,7 @@ export function RadioGroup({ label, value, onChange, children, hint, error, disa
       aria-labelledby={labelId}
       aria-describedby={error || hint ? messageId : undefined}
       aria-invalid={error ? true : undefined}
-      className={cx('lgd-radio-group', className)}
+      className={cx('lgd-radio-group', orientation === 'horizontal' && 'lgd-radio-group--horizontal', className)}
     >
       <span id={labelId} className="lgd-radio-group__label">
         {label}

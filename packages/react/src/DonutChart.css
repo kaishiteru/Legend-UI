@@ -29,11 +29,13 @@
 .lgd-donut-chart__total-value {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-name);
+  letter-spacing: var(--lgd-letter-spacing-name);
 }
 
 .lgd-donut-chart__total-label {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 /* Wide enough for a label and its numbers, never so wide that the numbers drift away from their labels. */
@@ -52,6 +54,7 @@
   gap: var(--lgd-space-8);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-body);
+  letter-spacing: var(--lgd-letter-spacing-body);
 }
 
 .lgd-donut-chart__part-label {

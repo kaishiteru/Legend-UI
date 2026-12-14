@@ -8,15 +8,17 @@
 .lgd-hero__eyebrow {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-weight: var(--lgd-font-weight-name);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: var(--lgd-font-label-case);
+  letter-spacing: var(--lgd-font-label-tracking);
 }
 
 .lgd-hero__title {
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-display);
-  text-transform: uppercase;
+  letter-spacing: var(--lgd-letter-spacing-display);
+  text-transform: var(--lgd-font-display-case);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -25,6 +27,7 @@
   max-width: var(--lgd-size-measure);
   color: var(--lgd-color-fg);
   font: var(--lgd-type-heading);
+  letter-spacing: var(--lgd-letter-spacing-heading);
   font-weight: var(--lgd-font-weight-body);
 }
 
@@ -39,6 +42,7 @@
 
   .lgd-hero__title {
     font: var(--lgd-type-display-wide);
+    letter-spacing: var(--lgd-letter-spacing-display-wide);
   }
 }
 

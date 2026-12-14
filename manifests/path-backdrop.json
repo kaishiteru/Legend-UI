@@ -1,0 +1,54 @@
+{
+  "name": "PathBackdrop",
+  "purpose": "Fine curved lines that drift slowly behind a hero banner, drawn in the neutral line colour.",
+  "category": "Layout",
+  "import": "import { PathBackdrop } from '@legend-ui/react';",
+  "source": "packages/react/src/PathBackdrop.tsx",
+  "add": "npx legend-ui add path-backdrop",
+  "props": [
+    {
+      "name": "pattern",
+      "type": "Pattern",
+      "required": false,
+      "default": "flow",
+      "description": "The lines. Flow sweeps across, crossing sweeps both ways, waves rise and fall, orbits circle the centre."
+    },
+    {
+      "name": "center",
+      "type": "readonly [number, number]",
+      "required": false,
+      "default": "[0.5, 0.5]",
+      "description": "Where the calm centre sits, from 0 to 1 across and down. Put it under the text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "variants": {
+    "pattern": [
+      "flow",
+      "crossing",
+      "waves",
+      "orbits"
+    ]
+  },
+  "whenToUse": [
+    "Behind a Hero, through its `backdrop` prop, when a screen wants calm movement without pixels. It suits the enterprise theme's smooth, quiet look.",
+    "Pick a `pattern`: flow, crossing, waves or orbits. All share the same colour, line weights and calm centre.",
+    "Elsewhere, as the first child of an element with `position: relative` and `isolation: isolate`."
+  ],
+  "whenNotToUse": [
+    "Working screens of an app. Motion behind content is a distraction when people are scanning.",
+    "More than one backdrop on a screen, or a PathBackdrop and a DitherBackdrop together.",
+    "Tinting it. It draws only in the `border-strong` token, because colour in Legend UI always means something."
+  ],
+  "accessibility": [
+    "Decorative: the drawing is hidden from screen readers and ignores the pointer.",
+    "Holds still for people who ask for reduced motion, and pauses while it is off screen or the tab is hidden.",
+    "The lines fade out around `center`, so the text over them sits on plain page colour."
+  ],
+  "example": "<Hero\n  title=\"Every resource gets an owner\"\n  backdrop={<PathBackdrop pattern=\"crossing\" center={[0.3, 0.5]} />}\n/>",
+  "mistake": "// Two backdrops on one screen: the motion doubles and neither reads as calm.\n<Hero title=\"Owners\" backdrop={<><PathBackdrop /><DitherBackdrop /></>} />"
+}

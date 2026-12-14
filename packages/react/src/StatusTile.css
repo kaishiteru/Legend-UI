@@ -7,10 +7,11 @@
   height: var(--lgd-size-tile);
   padding: 0;
   border: var(--lgd-border-width) solid var(--lgd-color-border-strong);
-  border-radius: var(--lgd-radius-2);
+  border-radius: var(--lgd-radius-mark);
   background: transparent;
   color: var(--lgd-color-fg-strong);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
   font-variant-numeric: tabular-nums;
 }
 
@@ -36,6 +37,7 @@ button.lgd-status-tile {
 .lgd-tile-group__label {
   color: var(--lgd-color-fg-faint);
   font: var(--lgd-type-caption);
+  letter-spacing: var(--lgd-letter-spacing-caption);
 }
 
 .lgd-tile-group__tiles {
