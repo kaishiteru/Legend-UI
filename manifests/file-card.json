@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { FileCard } from '@legendui/react';",
   "source": "packages/react/src/FileCard.tsx",
-  "add": "npx legendui add file-card",
+  "add": "npx @legendui/cli add file-card",
   "props": [
     {
       "name": "name",

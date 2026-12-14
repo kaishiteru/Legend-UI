@@ -73,7 +73,7 @@ function readFile(file) {
       category: category(one('category'), file, name),
       import: `import { ${name} } from '@legendui/react';`,
       source: `${SRC}/${file}`,
-      add: `npx legendui add ${kebab(file.replace(/\.tsx$/, ''))}`,
+      add: `npx @legendui/cli add ${kebab(file.replace(/\.tsx$/, ''))}`,
       props,
       variants,
       whenToUse: some('use'),

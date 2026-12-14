@@ -4,7 +4,7 @@
   "category": "Charts",
   "import": "import { LineChart } from '@legendui/react';",
   "source": "packages/react/src/LineChart.tsx",
-  "add": "npx legendui add line-chart",
+  "add": "npx @legendui/cli add line-chart",
   "props": [
     {
       "name": "label",

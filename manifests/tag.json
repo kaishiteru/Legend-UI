@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { Tag } from '@legendui/react';",
   "source": "packages/react/src/Tag.tsx",
-  "add": "npx legendui add tag",
+  "add": "npx @legendui/cli add tag",
   "props": [
     {
       "name": "children",

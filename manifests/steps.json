@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { Steps } from '@legendui/react';",
   "source": "packages/react/src/Steps.tsx",
-  "add": "npx legendui add steps",
+  "add": "npx @legendui/cli add steps",
   "props": [
     {
       "name": "label",

@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { Toggle } from '@legendui/react';",
   "source": "packages/react/src/Toggle.tsx",
-  "add": "npx legendui add toggle",
+  "add": "npx @legendui/cli add toggle",
   "props": [
     {
       "name": "label",

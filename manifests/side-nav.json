@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { SideNav } from '@legendui/react';",
   "source": "packages/react/src/SideNav.tsx",
-  "add": "npx legendui add side-nav",
+  "add": "npx @legendui/cli add side-nav",
   "props": [
     {
       "name": "label",

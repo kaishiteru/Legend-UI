@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { DatePicker } from '@legendui/react';",
   "source": "packages/react/src/DatePicker.tsx",
-  "add": "npx legendui add date-picker",
+  "add": "npx @legendui/cli add date-picker",
   "props": [
     {
       "name": "label",

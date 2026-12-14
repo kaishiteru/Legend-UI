@@ -4,7 +4,7 @@
   "category": "Actions",
   "import": "import { Menu } from '@legendui/react';",
   "source": "packages/react/src/Menu.tsx",
-  "add": "npx legendui add menu",
+  "add": "npx @legendui/cli add menu",
   "props": [
     {
       "name": "label",

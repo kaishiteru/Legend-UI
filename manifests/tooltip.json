@@ -4,7 +4,7 @@
   "category": "Overlays",
   "import": "import { Tooltip } from '@legendui/react';",
   "source": "packages/react/src/Tooltip.tsx",
-  "add": "npx legendui add tooltip",
+  "add": "npx @legendui/cli add tooltip",
   "props": [
     {
       "name": "content",

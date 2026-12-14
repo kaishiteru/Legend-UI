@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { Slider } from '@legendui/react';",
   "source": "packages/react/src/Slider.tsx",
-  "add": "npx legendui add slider",
+  "add": "npx @legendui/cli add slider",
   "props": [
     {
       "name": "label",

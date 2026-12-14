@@ -4,7 +4,7 @@
   "category": "AI",
   "import": "import { AiLabel } from '@legendui/react';",
   "source": "packages/react/src/AiLabel.tsx",
-  "add": "npx legendui add ai-label",
+  "add": "npx @legendui/cli add ai-label",
   "props": [
     {
       "name": "className",

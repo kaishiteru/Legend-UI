@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { LeadRow } from '@legendui/react';",
   "source": "packages/react/src/Row.tsx",
-  "add": "npx legendui add row",
+  "add": "npx @legendui/cli add row",
   "props": [
     {
       "name": "lead",

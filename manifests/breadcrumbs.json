@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { Breadcrumbs } from '@legendui/react';",
   "source": "packages/react/src/Breadcrumbs.tsx",
-  "add": "npx legendui add breadcrumbs",
+  "add": "npx @legendui/cli add breadcrumbs",
   "props": [
     {
       "name": "items",

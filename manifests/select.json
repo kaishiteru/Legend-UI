@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { Select } from '@legendui/react';",
   "source": "packages/react/src/Select.tsx",
-  "add": "npx legendui add select",
+  "add": "npx @legendui/cli add select",
   "props": [
     {
       "name": "label",

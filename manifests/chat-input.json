@@ -4,7 +4,7 @@
   "category": "AI",
   "import": "import { ChatInput } from '@legendui/react';",
   "source": "packages/react/src/Chat.tsx",
-  "add": "npx legendui add chat",
+  "add": "npx @legendui/cli add chat",
   "props": [
     {
       "name": "label",

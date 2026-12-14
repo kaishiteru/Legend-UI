@@ -4,7 +4,7 @@
   "category": "Overlays",
   "import": "import { ConfirmSheet } from '@legendui/react';",
   "source": "packages/react/src/ConfirmSheet.tsx",
-  "add": "npx legendui add confirm-sheet",
+  "add": "npx @legendui/cli add confirm-sheet",
   "props": [
     {
       "name": "open",

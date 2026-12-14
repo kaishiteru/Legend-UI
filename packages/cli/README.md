@@ -1,11 +1,11 @@
-# legendui
+# @legendui/cli
 
 Copy [Legend UI](https://github.com/kaishiteru/Legend-UI) components into your app as source, so you and your agent
 can read and change them.
 
 ```sh
-npx legendui list
-npx legendui add button card page
+npx @legendui/cli list
+npx @legendui/cli add button card page
 ```
 
 `add` copies each component with its CSS, the components it depends on, the core CSS and the LICENSE file, into

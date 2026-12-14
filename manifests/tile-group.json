@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { TileGroup } from '@legendui/react';",
   "source": "packages/react/src/StatusTile.tsx",
-  "add": "npx legendui add status-tile",
+  "add": "npx @legendui/cli add status-tile",
   "props": [
     {
       "name": "label",

@@ -31,8 +31,8 @@ import { Button, Card, Page, PageHead, Section } from '@legendui/react';
 Or copy the source into your app, so you and your agent can read and change it:
 
 ```sh
-npx legendui list
-npx legendui add button card page
+npx @legendui/cli list
+npx @legendui/cli add button card page
 ```
 
 Pick a theme and a mode on the `html` element, or on any element to change just that part. Techie is the default

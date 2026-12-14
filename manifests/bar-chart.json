@@ -4,7 +4,7 @@
   "category": "Charts",
   "import": "import { BarChart } from '@legendui/react';",
   "source": "packages/react/src/BarChart.tsx",
-  "add": "npx legendui add bar-chart",
+  "add": "npx @legendui/cli add bar-chart",
   "props": [
     {
       "name": "label",

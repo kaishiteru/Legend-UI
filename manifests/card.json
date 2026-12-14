@@ -4,7 +4,7 @@
   "category": "Layout",
   "import": "import { Card } from '@legendui/react';",
   "source": "packages/react/src/Card.tsx",
-  "add": "npx legendui add card",
+  "add": "npx @legendui/cli add card",
   "props": [
     {
       "name": "as",

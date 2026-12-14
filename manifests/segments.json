@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { Segments } from '@legendui/react';",
   "source": "packages/react/src/Segments.tsx",
-  "add": "npx legendui add segments",
+  "add": "npx @legendui/cli add segments",
   "props": [
     {
       "name": "label",

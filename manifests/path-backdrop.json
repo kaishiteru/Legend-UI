@@ -4,7 +4,7 @@
   "category": "Layout",
   "import": "import { PathBackdrop } from '@legendui/react';",
   "source": "packages/react/src/PathBackdrop.tsx",
-  "add": "npx legendui add path-backdrop",
+  "add": "npx @legendui/cli add path-backdrop",
   "props": [
     {
       "name": "pattern",

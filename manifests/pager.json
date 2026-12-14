@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { Pager } from '@legendui/react';",
   "source": "packages/react/src/Pager.tsx",
-  "add": "npx legendui add pager",
+  "add": "npx @legendui/cli add pager",
   "props": [
     {
       "name": "label",

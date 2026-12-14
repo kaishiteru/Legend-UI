@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { Meter } from '@legendui/react';",
   "source": "packages/react/src/Meter.tsx",
-  "add": "npx legendui add meter",
+  "add": "npx @legendui/cli add meter",
   "props": [
     {
       "name": "label",

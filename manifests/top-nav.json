@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { TopNav } from '@legendui/react';",
   "source": "packages/react/src/TopNav.tsx",
-  "add": "npx legendui add top-nav",
+  "add": "npx @legendui/cli add top-nav",
   "props": [
     {
       "name": "brand",

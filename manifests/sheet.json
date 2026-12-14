@@ -4,7 +4,7 @@
   "category": "Overlays",
   "import": "import { Sheet } from '@legendui/react';",
   "source": "packages/react/src/Sheet.tsx",
-  "add": "npx legendui add sheet",
+  "add": "npx @legendui/cli add sheet",
   "props": [
     {
       "name": "open",

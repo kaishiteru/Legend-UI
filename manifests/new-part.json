@@ -4,7 +4,7 @@
   "category": "Layout",
   "import": "import { NewPart } from '@legendui/react';",
   "source": "packages/react/src/NewPart.tsx",
-  "add": "npx legendui add new-part",
+  "add": "npx @legendui/cli add new-part",
   "props": [
     {
       "name": "name",

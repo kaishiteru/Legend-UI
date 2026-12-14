@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { TreeView } from '@legendui/react';",
   "source": "packages/react/src/TreeView.tsx",
-  "add": "npx legendui add tree-view",
+  "add": "npx @legendui/cli add tree-view",
   "props": [
     {
       "name": "label",

@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { Kbd } from '@legendui/react';",
   "source": "packages/react/src/Kbd.tsx",
-  "add": "npx legendui add kbd",
+  "add": "npx @legendui/cli add kbd",
   "props": [
     {
       "name": "children",

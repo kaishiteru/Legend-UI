@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { OtpInput } from '@legendui/react';",
   "source": "packages/react/src/OtpInput.tsx",
-  "add": "npx legendui add otp-input",
+  "add": "npx @legendui/cli add otp-input",
   "props": [
     {
       "name": "label",

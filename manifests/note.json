@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { Note } from '@legendui/react';",
   "source": "packages/react/src/Note.tsx",
-  "add": "npx legendui add note",
+  "add": "npx @legendui/cli add note",
   "props": [
     {
       "name": "tone",

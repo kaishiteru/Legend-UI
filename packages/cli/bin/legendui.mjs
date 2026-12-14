@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // legendui: copy component source into your app, so you (and your agent) can read and change it.
-//   npx legendui list
-//   npx legendui add button confirm-sheet [--dir src/components/legend] [--overwrite]
-import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+//   npx @legendui/cli list
+//   npx @legendui/cli add button confirm-sheet [--dir src/components/legend] [--overwrite]
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const packed = join(here, '../registry');
@@ -109,7 +109,16 @@ function main(argv) {
   console.log(`\nNext: import "${where.replaceAll('\\', '/')}/legend.css" once in your app, then the CSS file of each component you use.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// npx may start this file through a link, so compare real paths, not the paths as given.
+const runDirectly = () => {
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+};
+
+if (process.argv[1] && runDirectly()) {
   try {
     main(process.argv.slice(2));
   } catch (error) {

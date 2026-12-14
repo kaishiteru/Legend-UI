@@ -4,7 +4,7 @@
   "category": "Charts",
   "import": "import { Sparkline } from '@legendui/react';",
   "source": "packages/react/src/Sparkline.tsx",
-  "add": "npx legendui add sparkline",
+  "add": "npx @legendui/cli add sparkline",
   "props": [
     {
       "name": "label",

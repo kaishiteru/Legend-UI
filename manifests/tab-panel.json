@@ -4,7 +4,7 @@
   "category": "Navigation",
   "import": "import { TabPanel } from '@legendui/react';",
   "source": "packages/react/src/Tabs.tsx",
-  "add": "npx legendui add tabs",
+  "add": "npx @legendui/cli add tabs",
   "props": [
     {
       "name": "tabsId",

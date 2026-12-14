@@ -133,7 +133,7 @@ function GettingStarted({ theme }: { theme: ThemeName }) {
       </Section>
       <Section heading="Install">
         <Code label="Install commands">
-          {`npm install @legendui/react @legendui/core @phosphor-icons/react\n\n# or copy the source into your app\nnpx legendui add button card page`}
+          {`npm install @legendui/react @legendui/core @phosphor-icons/react\n\n# or copy the source into your app\nnpx @legendui/cli add button card page`}
         </Code>
         <Code label="Setup code">
           {`import '@legendui/core/legend.css';\nimport '@legendui/react/styles.css';\nimport { Button } from '@legendui/react';`}

@@ -4,7 +4,7 @@
   "category": "Actions",
   "import": "import { ButtonGroup } from '@legendui/react';",
   "source": "packages/react/src/ButtonGroup.tsx",
-  "add": "npx legendui add button-group",
+  "add": "npx @legendui/cli add button-group",
   "props": [
     {
       "name": "label",

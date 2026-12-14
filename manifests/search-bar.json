@@ -4,7 +4,7 @@
   "category": "Inputs",
   "import": "import { SearchBar } from '@legendui/react';",
   "source": "packages/react/src/SearchBar.tsx",
-  "add": "npx legendui add search-bar",
+  "add": "npx @legendui/cli add search-bar",
   "props": [
     {
       "name": "label",

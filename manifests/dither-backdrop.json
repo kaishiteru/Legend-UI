@@ -4,7 +4,7 @@
   "category": "Layout",
   "import": "import { DitherBackdrop } from '@legendui/react';",
   "source": "packages/react/src/DitherBackdrop.tsx",
-  "add": "npx legendui add dither-backdrop",
+  "add": "npx @legendui/cli add dither-backdrop",
   "props": [
     {
       "name": "pattern",

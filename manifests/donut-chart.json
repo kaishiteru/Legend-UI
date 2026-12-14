@@ -4,7 +4,7 @@
   "category": "Charts",
   "import": "import { DonutChart } from '@legendui/react';",
   "source": "packages/react/src/DonutChart.tsx",
-  "add": "npx legendui add donut-chart",
+  "add": "npx @legendui/cli add donut-chart",
   "props": [
     {
       "name": "label",

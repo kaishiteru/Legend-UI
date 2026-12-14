@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { NotificationList } from '@legendui/react';",
   "source": "packages/react/src/Notification.tsx",
-  "add": "npx legendui add notification",
+  "add": "npx @legendui/cli add notification",
   "props": [
     {
       "name": "label",

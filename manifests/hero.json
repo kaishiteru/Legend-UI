@@ -4,7 +4,7 @@
   "category": "Layout",
   "import": "import { Hero } from '@legendui/react';",
   "source": "packages/react/src/Hero.tsx",
-  "add": "npx legendui add hero",
+  "add": "npx @legendui/cli add hero",
   "props": [
     {
       "name": "eyebrow",

@@ -4,7 +4,7 @@
   "category": "Overlays",
   "import": "import { StatusSheet } from '@legendui/react';",
   "source": "packages/react/src/StatusSheet.tsx",
-  "add": "npx legendui add status-sheet",
+  "add": "npx @legendui/cli add status-sheet",
   "props": [
     {
       "name": "open",

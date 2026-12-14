@@ -4,7 +4,7 @@
   "category": "AI",
   "import": "import { RunLog } from '@legendui/react';",
   "source": "packages/react/src/RunLog.tsx",
-  "add": "npx legendui add run-log",
+  "add": "npx @legendui/cli add run-log",
   "props": [
     {
       "name": "label",

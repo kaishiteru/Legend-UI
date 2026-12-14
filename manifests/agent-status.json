@@ -4,7 +4,7 @@
   "category": "AI",
   "import": "import { AgentStatus } from '@legendui/react';",
   "source": "packages/react/src/AgentStatus.tsx",
-  "add": "npx legendui add agent-status",
+  "add": "npx @legendui/cli add agent-status",
   "props": [
     {
       "name": "label",

@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { Table } from '@legendui/react';",
   "source": "packages/react/src/Table.tsx",
-  "add": "npx legendui add table",
+  "add": "npx @legendui/cli add table",
   "props": [
     {
       "name": "label",

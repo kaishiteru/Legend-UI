@@ -4,7 +4,7 @@
   "category": "Layout",
   "import": "import { GlowBackdrop } from '@legendui/react';",
   "source": "packages/react/src/GlowBackdrop.tsx",
-  "add": "npx legendui add glow-backdrop",
+  "add": "npx @legendui/cli add glow-backdrop",
   "props": [
     {
       "name": "className",

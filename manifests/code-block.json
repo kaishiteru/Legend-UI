@@ -4,7 +4,7 @@
   "category": "Display",
   "import": "import { CodeBlock } from '@legendui/react';",
   "source": "packages/react/src/CodeBlock.tsx",
-  "add": "npx legendui add code-block",
+  "add": "npx @legendui/cli add code-block",
   "props": [
     {
       "name": "label",
