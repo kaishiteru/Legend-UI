@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Flow, Select, Slider, type FlowNode } from '@legend-ui/react';
+import { Card, Flow, Select, Slider, type FlowNode } from '@legendui/react';
 
 const RESOURCES = [
   { id: 'fn-resize-thumbs', cost: 3 },

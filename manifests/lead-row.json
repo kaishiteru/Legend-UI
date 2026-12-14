@@ -2,9 +2,9 @@
   "name": "LeadRow",
   "purpose": "A short label in the lead column, then text. Text starts 120px from the card edge in every such list.",
   "category": "Display",
-  "import": "import { LeadRow } from '@legend-ui/react';",
+  "import": "import { LeadRow } from '@legendui/react';",
   "source": "packages/react/src/Row.tsx",
-  "add": "npx legend-ui add row",
+  "add": "npx legendui add row",
   "props": [
     {
       "name": "lead",

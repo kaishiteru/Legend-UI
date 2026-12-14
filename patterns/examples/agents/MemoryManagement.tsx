@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, Field, Toast, Toggle } from '@legend-ui/react';
+import { AiLabel, Button, Card, Field, Toast, Toggle } from '@legendui/react';
 
 interface Memory {
   id: string;

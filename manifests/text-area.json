@@ -2,9 +2,9 @@
   "name": "TextArea",
   "purpose": "A multi-line text input with its label inside the box.",
   "category": "Inputs",
-  "import": "import { TextArea } from '@legend-ui/react';",
+  "import": "import { TextArea } from '@legendui/react';",
   "source": "packages/react/src/Field.tsx",
-  "add": "npx legend-ui add field",
+  "add": "npx legendui add field",
   "props": [
     {
       "name": "label",

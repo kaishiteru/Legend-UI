@@ -1,17 +1,48 @@
 {
-  "name": "@legend-ui/core",
+  "name": "@legendui/core",
   "version": "0.1.0",
   "description": "Legend UI tokens as CSS variables, plus base styles.",
   "license": "PolyForm-Shield-1.0.0",
   "author": "Kai Ho",
+  "homepage": "https://github.com/kaishiteru/Legend-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaishiteru/Legend-UI.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/kaishiteru/Legend-UI/issues",
+  "keywords": [
+    "ui-kit",
+    "design-tokens",
+    "css-variables",
+    "design-system",
+    "legend-ui"
+  ],
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     "./legend.css": "./legend.css",
     "./tokens.css": "./tokens.css",
     "./base.css": "./base.css",
-    "./tokens": "./tokens.ts",
+    "./tokens": {
+      "types": "./tokens.d.ts",
+      "default": "./tokens.js"
+    },
     "./tokens.flat.json": "./tokens.flat.json"
   },
-  "files": ["LICENSE", "legend.css", "tokens.css", "base.css", "tokens.ts", "tokens.flat.json"]
+  "files": [
+    "LICENSE",
+    "README.md",
+    "legend.css",
+    "tokens.css",
+    "base.css",
+    "tokens.js",
+    "tokens.d.ts",
+    "tokens.flat.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

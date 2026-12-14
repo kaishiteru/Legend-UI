@@ -1,4 +1,4 @@
-import { AgentStatus, Button, Card, RunLog } from '@legend-ui/react';
+import { AgentStatus, Button, Card, RunLog } from '@legendui/react';
 import { Replay, useRun, type ScriptStep } from './sim';
 
 // Three agents, one after the other. Each step names the agent as its tool and, as its output, what it hands on.

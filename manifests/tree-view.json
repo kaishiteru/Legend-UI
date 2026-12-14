@@ -2,9 +2,9 @@
   "name": "TreeView",
   "purpose": "A nested list that people expand and collapse: accounts, regions, folders, resources.",
   "category": "Navigation",
-  "import": "import { TreeView } from '@legend-ui/react';",
+  "import": "import { TreeView } from '@legendui/react';",
   "source": "packages/react/src/TreeView.tsx",
-  "add": "npx legend-ui add tree-view",
+  "add": "npx legendui add tree-view",
   "props": [
     {
       "name": "label",

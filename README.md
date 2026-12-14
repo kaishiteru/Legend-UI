@@ -19,20 +19,20 @@ reasoning and [AGENTS.md](AGENTS.md) for the rules.
 Install the packages:
 
 ```sh
-npm install @legend-ui/react @legend-ui/core @phosphor-icons/react
+npm install @legendui/react @legendui/core @phosphor-icons/react
 ```
 
 ```tsx
-import '@legend-ui/core/legend.css';
-import '@legend-ui/react/styles.css';
-import { Button, Card, Page, PageHead, Section } from '@legend-ui/react';
+import '@legendui/core/legend.css';
+import '@legendui/react/styles.css';
+import { Button, Card, Page, PageHead, Section } from '@legendui/react';
 ```
 
 Or copy the source into your app, so you and your agent can read and change it:
 
 ```sh
-npx legend-ui list
-npx legend-ui add button card page
+npx legendui list
+npx legendui add button card page
 ```
 
 Pick a theme and a mode on the `html` element, or on any element to change just that part. Techie is the default
@@ -62,7 +62,7 @@ changes.
 | `packages/core` | The tokens as CSS variables (`--lgd-*`), a TypeScript object and flat JSON, plus base styles |
 | `packages/react` | 78 components in 62 files, each with its CSS |
 | `packages/lint` | `eslint-plugin-legend`: ten ESLint rules and six Stylelint rules |
-| `packages/cli` | `legend-ui add`, the copy-in installer |
+| `packages/cli` | `legendui add`, the copy-in installer |
 | `manifests/` | One generated JSON file per component, for agents |
 | `decision-map.md` | Every component by the job it does, generated from the manifests, plus what the kit does not have (`not-built.json`) |
 | `patterns/` | Six recipes with working examples, and in `patterns/chatbot/` fourteen chatbot patterns, eighteen input patterns in `patterns/inputs/` and, in `patterns/agents/`, twenty-seven agent patterns, all with scripted simulations |
@@ -113,7 +113,7 @@ Legend UI was created by Kai Ho and is released under the [PolyForm Shield licen
 copy and change it, and ship it in your own products, paid ones included, free of charge. You may not use it to make
 a product that competes with Legend UI, such as another UI kit or design system. Anyone who gets a copy from you must
 also get the licence terms and the line "Required Notice: Copyright (c) 2026 Kai Ho". Each published package carries
-the same LICENSE file, and `legend-ui add` copies it beside the components it adds.
+the same LICENSE file, and `legendui add` copies it beside the components it adds.
 
 Code published before 13 December 2026 was released under the MIT licence, and copies of that code keep it.
 

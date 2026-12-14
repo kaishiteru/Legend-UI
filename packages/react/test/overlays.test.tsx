@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Button, ConfirmSheet, Sheet, Toast, Tooltip } from '@legend-ui/react';
+import { Button, ConfirmSheet, Sheet, Toast, Tooltip } from '@legendui/react';
 
 describe('Sheet', () => {
   it('opens as a modal dialog named by its title', () => {

@@ -2,9 +2,9 @@
   "name": "TagInput",
   "purpose": "A field that turns typed words into removable Tags.",
   "category": "Inputs",
-  "import": "import { TagInput } from '@legend-ui/react';",
+  "import": "import { TagInput } from '@legendui/react';",
   "source": "packages/react/src/TagInput.tsx",
-  "add": "npx legend-ui add tag-input",
+  "add": "npx legendui add tag-input",
   "props": [
     {
       "name": "label",

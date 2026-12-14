@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, Radio, RadioGroup, Slider, Steps, TextArea } from '@legend-ui/react';
+import { AiLabel, Button, Card, Radio, RadioGroup, Slider, Steps, TextArea } from '@legendui/react';
 
 type Goal = 'owners' | 'cost' | 'cleanup';
 

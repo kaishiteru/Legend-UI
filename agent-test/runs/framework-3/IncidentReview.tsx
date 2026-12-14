@@ -19,7 +19,7 @@ import {
   RowList,
   Section,
   StatusSheet,
-} from '@legend-ui/react';
+} from '@legendui/react';
 import './IncidentReview.css';
 
 type Severity = 'low' | 'medium' | 'high' | 'critical';

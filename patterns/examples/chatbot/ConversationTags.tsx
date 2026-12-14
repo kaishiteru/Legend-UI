@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, Row, RowList, Select, TagInput } from '@legend-ui/react';
+import { AiLabel, Button, Card, Row, RowList, Select, TagInput } from '@legendui/react';
 import { CHATS } from './chats';
 
 const LABEL = /^[a-z0-9]+(-[a-z0-9]+)*$/;

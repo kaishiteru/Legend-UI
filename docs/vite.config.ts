@@ -9,10 +9,10 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
-      { find: '@legend-ui/react/styles.css', replacement: path('../packages/react/src/styles.css') },
-      { find: '@legend-ui/react', replacement: path('../packages/react/src/index.ts') },
-      { find: '@legend-ui/core/legend.css', replacement: path('../packages/core/legend.css') },
-      { find: '@legend-ui/core/tokens', replacement: path('../packages/core/tokens.ts') },
+      { find: '@legendui/react/styles.css', replacement: path('../packages/react/src/styles.css') },
+      { find: '@legendui/react', replacement: path('../packages/react/src/index.ts') },
+      { find: '@legendui/core/legend.css', replacement: path('../packages/core/legend.css') },
+      { find: '@legendui/core/tokens', replacement: path('../packages/core/tokens.ts') },
     ],
   },
   server: { fs: { allow: [path('..')] } },

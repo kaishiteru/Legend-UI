@@ -2,9 +2,9 @@
   "name": "Page",
   "purpose": "The page column: a 16px gutter, one left edge, and sections 32px apart.",
   "category": "Layout",
-  "import": "import { Page } from '@legend-ui/react';",
+  "import": "import { Page } from '@legendui/react';",
   "source": "packages/react/src/Page.tsx",
-  "add": "npx legend-ui add page",
+  "add": "npx legendui add page",
   "props": [
     {
       "name": "as",

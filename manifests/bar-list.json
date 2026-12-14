@@ -2,9 +2,9 @@
   "name": "BarList",
   "purpose": "A ranked list where each row has a label, an outlined bar and its value written out.",
   "category": "Charts",
-  "import": "import { BarList } from '@legend-ui/react';",
+  "import": "import { BarList } from '@legendui/react';",
   "source": "packages/react/src/BarList.tsx",
-  "add": "npx legend-ui add bar-list",
+  "add": "npx legendui add bar-list",
   "props": [
     {
       "name": "label",

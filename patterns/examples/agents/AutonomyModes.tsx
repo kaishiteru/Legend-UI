@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, RunLog, Segments } from '@legend-ui/react';
+import { Button, Card, RunLog, Segments } from '@legendui/react';
 import { Replay, useRun, type ScriptStep } from './sim';
 
 type Mode = 'suggest' | 'ask' | 'act';

@@ -14,7 +14,7 @@ import {
   formatBytes,
   fromIsoDate,
   toIsoDate,
-} from '@legend-ui/react';
+} from '@legendui/react';
 
 describe('Slider', () => {
   it('is a range named by its label that reads its value with the unit', () => {

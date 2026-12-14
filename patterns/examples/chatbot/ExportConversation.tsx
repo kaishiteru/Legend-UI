@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Checkbox, FileCard, Radio, RadioGroup, formatBytes } from '@legend-ui/react';
+import { Button, Card, Checkbox, FileCard, Radio, RadioGroup, formatBytes } from '@legendui/react';
 import { CHATS, type SavedChat } from './chats';
 
 type Format = 'md' | 'json' | 'pdf';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread, Tag } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread, Tag } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 // What can be mentioned. A mention is a reference: the assistant reads the thing, not just its name.

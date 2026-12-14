@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatInput, ChatMessage, ChatSuggestions, ChatThread } from '@legend-ui/react';
+import { Button, Card, ChatInput, ChatMessage, ChatSuggestions, ChatThread } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 // Two sets, so "Show others" has somewhere to go. Each starter is a whole question about what is on screen.

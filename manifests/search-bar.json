@@ -2,9 +2,9 @@
   "name": "SearchBar",
   "purpose": "A search field with an icon and a clear button.",
   "category": "Inputs",
-  "import": "import { SearchBar } from '@legend-ui/react';",
+  "import": "import { SearchBar } from '@legendui/react';",
   "source": "packages/react/src/SearchBar.tsx",
-  "add": "npx legend-ui add search-bar",
+  "add": "npx legendui add search-bar",
   "props": [
     {
       "name": "label",

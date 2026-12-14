@@ -22,7 +22,7 @@ import {
   SideNav,
   Tag,
   Toggle,
-} from '@legend-ui/react';
+} from '@legendui/react';
 
 describe('Button size and LinkButton', () => {
   it('adds the compact class only for sm', () => {

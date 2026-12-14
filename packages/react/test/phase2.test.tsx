@@ -12,7 +12,7 @@ import {
   TopNav,
   TreeView,
   type TreeNode,
-} from '@legend-ui/react';
+} from '@legendui/react';
 
 describe('TopNav', () => {
   const links = [

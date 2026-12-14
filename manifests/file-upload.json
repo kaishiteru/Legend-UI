@@ -2,9 +2,9 @@
   "name": "FileUpload",
   "purpose": "A drop zone with a button for choosing files to upload.",
   "category": "Inputs",
-  "import": "import { FileUpload } from '@legend-ui/react';",
+  "import": "import { FileUpload } from '@legendui/react';",
   "source": "packages/react/src/FileUpload.tsx",
-  "add": "npx legend-ui add file-upload",
+  "add": "npx legendui add file-upload",
   "props": [
     {
       "name": "label",

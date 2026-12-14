@@ -2,9 +2,9 @@
   "name": "ConfirmSheet",
   "purpose": "Asks before an action that can't be taken back.",
   "category": "Overlays",
-  "import": "import { ConfirmSheet } from '@legend-ui/react';",
+  "import": "import { ConfirmSheet } from '@legendui/react';",
   "source": "packages/react/src/ConfirmSheet.tsx",
-  "add": "npx legend-ui add confirm-sheet",
+  "add": "npx legendui add confirm-sheet",
   "props": [
     {
       "name": "open",

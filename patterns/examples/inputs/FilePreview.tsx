@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, FileCard, FileUpload, LeadList, LeadRow, Section, formatBytes } from '@legend-ui/react';
+import { Button, Card, FileCard, FileUpload, LeadList, LeadRow, Section, formatBytes } from '@legendui/react';
 
 interface Chosen {
   name: string;

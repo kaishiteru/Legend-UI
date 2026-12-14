@@ -2,9 +2,9 @@
   "name": "Divider",
   "purpose": "A line that separates two groups of content: a hairline, or a strip of slashes.",
   "category": "Display",
-  "import": "import { Divider } from '@legend-ui/react';",
+  "import": "import { Divider } from '@legendui/react';",
   "source": "packages/react/src/Divider.tsx",
-  "add": "npx legend-ui add divider",
+  "add": "npx legendui add divider",
   "props": [
     {
       "name": "orientation",

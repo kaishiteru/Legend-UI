@@ -2,12 +2,18 @@
 
 Version 0.1.0, not yet released. One line per change, newest first.
 
+## 14 December 2026
+
+- The packages are renamed for npm: `@legendui/core`, `@legendui/react` and the `legendui` command, because `legend-ui` was taken.
+- `@legendui/core/tokens` ships as JavaScript with type definitions, so any app can import it.
+- Each package has its own README and links back to the repository.
+
 ## 13 December 2026
 
 - Legend UI moves from the MIT licence to the PolyForm Shield licence 1.0.0: free to use in any product that does not compete with it.
 - Every package's LICENSE, `license` field and built notice name the new licence.
 - The LICENSE names Legend UI's line of business, so the no-competing rule holds even if the kit stops being offered.
-- `legend-ui add` copies the LICENSE file beside the components it adds.
+- `legendui add` copies the LICENSE file beside the components it adds.
 - The docs link the licence to its page on polyformproject.org instead of GitHub.
 - The docs site has a `robots.txt` that asks AI training crawlers to stay away and lets AI assistants and search engines in.
 - ButtonGroup separates its buttons with a hairline of space instead of a drawn line.

@@ -2,9 +2,9 @@
   "name": "OtpInput",
   "purpose": "A one-time code typed into a row of boxes, one character each.",
   "category": "Inputs",
-  "import": "import { OtpInput } from '@legend-ui/react';",
+  "import": "import { OtpInput } from '@legendui/react';",
   "source": "packages/react/src/OtpInput.tsx",
-  "add": "npx legend-ui add otp-input",
+  "add": "npx legendui add otp-input",
   "props": [
     {
       "name": "label",

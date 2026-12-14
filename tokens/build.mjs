@@ -198,10 +198,38 @@ export function buildTokens() {
     '',
   ].join('\n');
 
+  // The published package ships plain JavaScript with its types beside it, so any app can import it.
+  const themeNames = JSON.stringify(themes.map((theme) => theme.name));
+  const js = [
+    `// ${HEADER}`,
+    `export const tokens = ${JSON.stringify(flat, null, 2)};`,
+    '',
+    `export const themes = ${themeNames};`,
+    '',
+    'export const cssVar = (name) => `var(${tokens[name].var})`;',
+    '',
+  ].join('\n');
+  const dts = [
+    `// ${HEADER}`,
+    `export declare const tokens: ${JSON.stringify(flat, null, 2)};`,
+    '',
+    'export type TokenName = keyof typeof tokens;',
+    '',
+    '/** The themes, default first. Set one with `data-theme` on any element; set dark or light with `data-mode`. */',
+    `export declare const themes: readonly ${themeNames};`,
+    'export type ThemeName = (typeof themes)[number];',
+    '',
+    '/** `cssVar("color.action")` returns `var(--lgd-color-action)`. */',
+    'export declare const cssVar: (name: TokenName) => string;',
+    '',
+  ].join('\n');
+
   return {
     'packages/core/tokens.css': css,
     'packages/core/tokens.flat.json': json,
     'packages/core/tokens.ts': ts,
+    'packages/core/tokens.js': js,
+    'packages/core/tokens.d.ts': dts,
   };
 }
 

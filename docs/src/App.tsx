@@ -25,8 +25,8 @@ import {
   Sheet,
   SideNav,
   Tag,
-} from '@legend-ui/react';
-import { themes, tokens, type ThemeName } from '@legend-ui/core/tokens';
+} from '@legendui/react';
+import { themes, tokens, type ThemeName } from '@legendui/core/tokens';
 import agentsMd from '../../AGENTS.md?raw';
 import changelogMd from '../../CHANGELOG.md?raw';
 import motionMd from '../../motion.md?raw';
@@ -133,10 +133,10 @@ function GettingStarted({ theme }: { theme: ThemeName }) {
       </Section>
       <Section heading="Install">
         <Code label="Install commands">
-          {`npm install @legend-ui/react @legend-ui/core @phosphor-icons/react\n\n# or copy the source into your app\nnpx legend-ui add button card page`}
+          {`npm install @legendui/react @legendui/core @phosphor-icons/react\n\n# or copy the source into your app\nnpx legendui add button card page`}
         </Code>
         <Code label="Setup code">
-          {`import '@legend-ui/core/legend.css';\nimport '@legend-ui/react/styles.css';\nimport { Button } from '@legend-ui/react';`}
+          {`import '@legendui/core/legend.css';\nimport '@legendui/react/styles.css';\nimport { Button } from '@legendui/react';`}
         </Code>
       </Section>
       <Section heading="Pick a theme">
@@ -411,7 +411,7 @@ function Backdrops() {
           clear of it.
         </p>
         <Code label="Hero with a backdrop">
-          {`import { DitherBackdrop, Hero } from '@legend-ui/react';
+          {`import { DitherBackdrop, Hero } from '@legendui/react';
 
 <Hero
   title="Every resource gets an owner"

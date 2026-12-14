@@ -5,7 +5,7 @@ export default [
   {
     // Generated token output holds the raw values by design; everything else must use tokens.
     // agent-test/runs holds what agents built for the agent test, mistakes included; agent-test/score.mjs scores it.
-    ignores: ['**/dist/**', '**/node_modules/**', 'packages/core/tokens.ts', 'packages/cli/registry/**', 'test-results/**', 'agent-test/runs/**'],
+    ignores: ['**/dist/**', '**/node_modules/**', 'packages/core/tokens.ts', 'packages/core/tokens.js', 'packages/core/tokens.d.ts','packages/cli/registry/**', 'test-results/**', 'agent-test/runs/**'],
   },
   {
     files: ['**/*.{ts,tsx,js,mjs}'],

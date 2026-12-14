@@ -2,9 +2,9 @@
   "name": "ChatInput",
   "purpose": "A message box that grows as you type, with a send button that turns into Stop while an answer is written.",
   "category": "AI",
-  "import": "import { ChatInput } from '@legend-ui/react';",
+  "import": "import { ChatInput } from '@legendui/react';",
   "source": "packages/react/src/Chat.tsx",
-  "add": "npx legend-ui add chat",
+  "add": "npx legendui add chat",
   "props": [
     {
       "name": "label",

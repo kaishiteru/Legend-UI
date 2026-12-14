@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, LeadList, LeadRow, Row, RowList, SearchBar, Sheet } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, Row, RowList, SearchBar, Sheet } from '@legendui/react';
 
 interface Listing {
   id: string;

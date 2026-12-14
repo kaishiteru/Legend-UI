@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatMessage, ChatThread, Segments } from '@legend-ui/react';
+import { Card, ChatMessage, ChatThread, Segments } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 type Persona = 'newcomer' | 'engineer' | 'finance';

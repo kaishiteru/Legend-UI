@@ -1,19 +1,43 @@
 {
-  "name": "@legend-ui/react",
+  "name": "@legendui/react",
   "version": "0.1.0",
-  "description": "Legend UI components for React: a calm, outlined UI kit for technical tools.",
+  "description": "Legend UI components for React: a calm UI kit for tech-focused apps, in three themes.",
   "license": "PolyForm-Shield-1.0.0",
   "author": "Kai Ho",
+  "homepage": "https://github.com/kaishiteru/Legend-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaishiteru/Legend-UI.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/kaishiteru/Legend-UI/issues",
+  "keywords": [
+    "react",
+    "ui-kit",
+    "components",
+    "design-system",
+    "legend-ui"
+  ],
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./src/*": "./src/*"
   },
-  "files": ["LICENSE", "dist", "src"],
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && node build-css.mjs"
   },
@@ -21,5 +45,8 @@
     "@phosphor-icons/react": ">=2",
     "react": ">=18",
     "react-dom": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

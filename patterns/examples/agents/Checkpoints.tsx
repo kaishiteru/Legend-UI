@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Field, LeadList, LeadRow, Row, RowList, Toast } from '@legend-ui/react';
+import { Button, Card, Field, LeadList, LeadRow, Row, RowList, Toast } from '@legendui/react';
 
 interface Checkpoint {
   id: string;

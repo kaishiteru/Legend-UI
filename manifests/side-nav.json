@@ -2,9 +2,9 @@
   "name": "SideNav",
   "purpose": "The main navigation of an app or a docs site: grouped links in a column on the left.",
   "category": "Navigation",
-  "import": "import { SideNav } from '@legend-ui/react';",
+  "import": "import { SideNav } from '@legendui/react';",
   "source": "packages/react/src/SideNav.tsx",
-  "add": "npx legend-ui add side-nav",
+  "add": "npx legendui add side-nav",
   "props": [
     {
       "name": "label",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Note, Radio, RadioGroup, RunLog, type RunStep } from '@legend-ui/react';
+import { Button, Card, Note, Radio, RadioGroup, RunLog, type RunStep } from '@legendui/react';
 import { Replay, useFrames } from './sim';
 
 type Strategy = 'retry' | 'fallback' | 'stop';

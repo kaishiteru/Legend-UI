@@ -2,9 +2,9 @@
   "name": "Metric",
   "purpose": "One headline number with its label, its change and, if useful, a sparkline of its history.",
   "category": "Display",
-  "import": "import { Metric } from '@legend-ui/react';",
+  "import": "import { Metric } from '@legendui/react';",
   "source": "packages/react/src/Metric.tsx",
-  "add": "npx legend-ui add metric",
+  "add": "npx legendui add metric",
   "props": [
     {
       "name": "label",

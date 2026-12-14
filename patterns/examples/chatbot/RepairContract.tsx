@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatMessage, ChatThread, Checkbox, TagInput } from '@legend-ui/react';
+import { Button, Card, ChatMessage, ChatThread, Checkbox, TagInput } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 const WRONG =

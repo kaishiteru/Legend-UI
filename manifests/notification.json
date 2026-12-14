@@ -2,9 +2,9 @@
   "name": "Notification",
   "purpose": "Something that happened while the person was away, waiting in a list until they read it.",
   "category": "Display",
-  "import": "import { Notification } from '@legend-ui/react';",
+  "import": "import { Notification } from '@legendui/react';",
   "source": "packages/react/src/Notification.tsx",
-  "add": "npx legend-ui add notification",
+  "add": "npx legendui add notification",
   "props": [
     {
       "name": "title",

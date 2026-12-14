@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AiLabel, Card, Menu, type MenuItem } from '@legend-ui/react';
+import { AiLabel, Card, Menu, type MenuItem } from '@legendui/react';
 
 const PARAGRAPHS = [
   {

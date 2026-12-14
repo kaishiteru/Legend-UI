@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarList, Card, LineChart, Metric, Segments } from '@legend-ui/react';
+import { BarList, Card, LineChart, Metric, Segments } from '@legendui/react';
 
 type Period = '7' | '30' | '90';
 

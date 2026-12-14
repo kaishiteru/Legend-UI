@@ -2,9 +2,9 @@
   "name": "ChatMessage",
   "purpose": "One message in a conversation, from a person or from AI.",
   "category": "AI",
-  "import": "import { ChatMessage } from '@legend-ui/react';",
+  "import": "import { ChatMessage } from '@legendui/react';",
   "source": "packages/react/src/Chat.tsx",
-  "add": "npx legend-ui add chat",
+  "add": "npx legendui add chat",
   "props": [
     {
       "name": "kind",

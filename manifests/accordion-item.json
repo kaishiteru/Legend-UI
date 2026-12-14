@@ -2,9 +2,9 @@
   "name": "AccordionItem",
   "purpose": "A heading that shows or hides the content under it.",
   "category": "Actions",
-  "import": "import { AccordionItem } from '@legend-ui/react';",
+  "import": "import { AccordionItem } from '@legendui/react';",
   "source": "packages/react/src/Accordion.tsx",
-  "add": "npx legend-ui add accordion",
+  "add": "npx legendui add accordion",
   "props": [
     {
       "name": "title",

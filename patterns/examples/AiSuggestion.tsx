@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Button, Card, LeadList, LeadRow, Row, RowList, Section } from '@legend-ui/react';
+import { Avatar, Button, Card, LeadList, LeadRow, Row, RowList, Section } from '@legendui/react';
 
 const suggestion = {
   owner: 'Dana Okafor',

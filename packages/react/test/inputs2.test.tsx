@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ChatInput, CommandBar } from '@legend-ui/react';
+import { ChatInput, CommandBar } from '@legendui/react';
 import { CommandBarPattern } from '../../../patterns/examples/inputs/CommandBarPattern';
 import { ContextMentions, mentionedIn, mentionsFor } from '../../../patterns/examples/inputs/ContextMentions';
 import { PredictiveType, endingFor } from '../../../patterns/examples/inputs/PredictiveType';

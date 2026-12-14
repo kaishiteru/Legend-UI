@@ -2,9 +2,9 @@
   "name": "TopNav",
   "purpose": "The bar across the top of an app: brand, a few main links and one or two actions.",
   "category": "Navigation",
-  "import": "import { TopNav } from '@legend-ui/react';",
+  "import": "import { TopNav } from '@legendui/react';",
   "source": "packages/react/src/TopNav.tsx",
-  "add": "npx legend-ui add top-nav",
+  "add": "npx legendui add top-nav",
   "props": [
     {
       "name": "brand",

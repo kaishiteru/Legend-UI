@@ -2,9 +2,9 @@
   "name": "PathBackdrop",
   "purpose": "Fine curved lines that drift slowly behind a hero banner, drawn in the neutral line colour.",
   "category": "Layout",
-  "import": "import { PathBackdrop } from '@legend-ui/react';",
+  "import": "import { PathBackdrop } from '@legendui/react';",
   "source": "packages/react/src/PathBackdrop.tsx",
-  "add": "npx legend-ui add path-backdrop",
+  "add": "npx legendui add path-backdrop",
   "props": [
     {
       "name": "pattern",

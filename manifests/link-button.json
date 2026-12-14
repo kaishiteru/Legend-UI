@@ -2,9 +2,9 @@
   "name": "LinkButton",
   "purpose": "A link that looks like a button, for navigation that deserves a button's weight.",
   "category": "Actions",
-  "import": "import { LinkButton } from '@legend-ui/react';",
+  "import": "import { LinkButton } from '@legendui/react';",
   "source": "packages/react/src/Button.tsx",
-  "add": "npx legend-ui add button",
+  "add": "npx legendui add button",
   "props": [
     {
       "name": "href",

@@ -67,7 +67,7 @@ async function score(run) {
   for (const file of files.filter((name) => name.endsWith('.tsx'))) {
     const code = readFileSync(join(folder, file), 'utf8');
     row.inlineStyles += (code.match(/\sstyle=\{/g) ?? []).length;
-    for (const [, names] of code.matchAll(/import\s*\{([^}]+)\}\s*from\s*'@legend-ui\/react'/g)) {
+    for (const [, names] of code.matchAll(/import\s*\{([^}]+)\}\s*from\s*'@legendui\/react'/g)) {
       for (const name of names.split(',')) if (name.trim() && !name.includes('type ')) detail.components.add(name.trim());
     }
   }

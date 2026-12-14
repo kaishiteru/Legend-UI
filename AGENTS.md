@@ -34,8 +34,8 @@ Before changing how the kit looks, read `themes.md`.
 
 ## Building an app with Legend UI
 
-1. Install `@legend-ui/react`, `@legend-ui/core` and `@phosphor-icons/react`, and import `@legend-ui/core/legend.css`
-   and `@legend-ui/react/styles.css`. To read and change the source, copy it in instead: `npx legend-ui add button card`.
+1. Install `@legendui/react`, `@legendui/core` and `@phosphor-icons/react`, and import `@legendui/core/legend.css`
+   and `@legendui/react/styles.css`. To read and change the source, copy it in instead: `npx legendui add button card`.
 2. Set `data-theme` and `data-mode` on the `html` element, and load that theme's fonts. `themes.md` lists them.
 3. Start each screen from the page structure: `Page`, then `PageHead` with the one title, then a `Section` for each
    part, with `Card` inside. Give a card a `title`, and set its short supporting lines in `lgd-detail`.

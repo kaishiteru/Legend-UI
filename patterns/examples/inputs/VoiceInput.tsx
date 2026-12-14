@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, ChatInput, ChatMessage, ChatThread, Meter } from '@legend-ui/react';
+import { Button, Card, ChatInput, ChatMessage, ChatThread, Meter } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 import { useDictation } from './voice';
 

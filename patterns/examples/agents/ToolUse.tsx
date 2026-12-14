@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Card, ChatMessage, ChatThread, RunLog } from '@legend-ui/react';
+import { Card, ChatMessage, ChatThread, RunLog } from '@legendui/react';
 import { useStream } from '../chatbot/sim';
 import { Replay, useRun, type ScriptStep } from './sim';
 

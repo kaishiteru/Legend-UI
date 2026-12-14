@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread, Menu, type MenuItem } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread, Menu, type MenuItem } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 type Tool = 'ask' | 'scan' | 'web' | 'draft';

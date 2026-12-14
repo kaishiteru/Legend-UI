@@ -2,9 +2,9 @@
   "name": "Hero",
   "purpose": "The opening banner of a landing or marketing page: a large display title in capitals, a lede and actions.",
   "category": "Layout",
-  "import": "import { Hero } from '@legend-ui/react';",
+  "import": "import { Hero } from '@legendui/react';",
   "source": "packages/react/src/Hero.tsx",
-  "add": "npx legend-ui add hero",
+  "add": "npx legendui add hero",
   "props": [
     {
       "name": "eyebrow",

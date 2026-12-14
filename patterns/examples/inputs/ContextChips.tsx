@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread, Menu, Tag, type MenuItem } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread, Menu, Tag, type MenuItem } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 // What the assistant could be given to read. Nothing is included until the person adds it.

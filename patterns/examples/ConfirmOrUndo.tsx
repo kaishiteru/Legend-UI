@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ConfirmSheet, Row, RowList, Section, Toast } from '@legend-ui/react';
+import { Button, Card, ConfirmSheet, Row, RowList, Section, Toast } from '@legendui/react';
 
 type State = 'active' | 'archived' | 'deleted';
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, LeadList, LeadRow, RunLog, type RunStep } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, RunLog, type RunStep } from '@legendui/react';
 import { Replay, useRun, type ScriptStep } from './sim';
 
 // Each step names the tool it would use and exactly what it would write. That is the side effect.

@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { add, registry } from '../bin/legend-ui.mjs';
+import { add, registry } from '../bin/legendui.mjs';
 
 let cwd;
 beforeEach(() => {
@@ -11,7 +11,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 
-describe('legend-ui add', () => {
+describe('legendui add', () => {
   it('knows every component by file name and by export name', () => {
     const entries = registry();
     expect(entries.get('button')).toBe('Button.tsx');
@@ -46,6 +46,6 @@ describe('legend-ui add', () => {
   });
 
   it('says what to do when the name is unknown', () => {
-    expect(() => add(['datepicker'], { cwd })).toThrow(/legend-ui list/);
+    expect(() => add(['datepicker'], { cwd })).toThrow(/legendui list/);
   });
 });

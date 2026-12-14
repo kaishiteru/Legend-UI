@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread, Toggle } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread, Toggle } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 // How questions on this screen usually end. A real product learns these; the simulation has four.

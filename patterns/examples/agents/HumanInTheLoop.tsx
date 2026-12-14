@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, LeadList, LeadRow, RunLog, TextArea } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, RunLog, TextArea } from '@legendui/react';
 import { Replay, useRun, type ScriptStep } from './sim';
 
 const SCRIPT: ScriptStep[] = [

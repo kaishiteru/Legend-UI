@@ -2,9 +2,9 @@
   "name": "Pager",
   "purpose": "Steps through a short, numbered set one at a time: \"2 / 3\" between a back and a forward button.",
   "category": "Navigation",
-  "import": "import { Pager } from '@legend-ui/react';",
+  "import": "import { Pager } from '@legendui/react';",
   "source": "packages/react/src/Pager.tsx",
-  "add": "npx legend-ui add pager",
+  "add": "npx legendui add pager",
   "props": [
     {
       "name": "label",

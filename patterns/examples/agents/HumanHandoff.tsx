@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, ChatInput, ChatMessage, ChatThread, LeadList, LeadRow } from '@legend-ui/react';
+import { Button, Card, ChatInput, ChatMessage, ChatThread, LeadList, LeadRow } from '@legendui/react';
 import { Replay } from './sim';
 
 type Phase = 'assistant' | 'connecting' | 'person';

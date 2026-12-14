@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 const QUESTION = 'Why is vol-0a31f2 on the unowned list?';

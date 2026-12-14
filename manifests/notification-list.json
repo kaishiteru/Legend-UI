@@ -2,9 +2,9 @@
   "name": "NotificationList",
   "purpose": "A list of Notifications that the person opens: a bell menu, an inbox, an activity panel.",
   "category": "Display",
-  "import": "import { NotificationList } from '@legend-ui/react';",
+  "import": "import { NotificationList } from '@legendui/react';",
   "source": "packages/react/src/Notification.tsx",
-  "add": "npx legend-ui add notification",
+  "add": "npx legendui add notification",
   "props": [
     {
       "name": "label",

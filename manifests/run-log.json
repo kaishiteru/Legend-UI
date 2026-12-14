@@ -2,9 +2,9 @@
   "name": "RunLog",
   "purpose": "The steps of an agent's run, in order, each with its state written out and what its tool was asked and gave back.",
   "category": "AI",
-  "import": "import { RunLog } from '@legend-ui/react';",
+  "import": "import { RunLog } from '@legendui/react';",
   "source": "packages/react/src/RunLog.tsx",
-  "add": "npx legend-ui add run-log",
+  "add": "npx legendui add run-log",
   "props": [
     {
       "name": "label",

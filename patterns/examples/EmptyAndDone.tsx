@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Button, Card, Meter, Section, Segments } from '@legend-ui/react';
+import { Badge, Button, Card, Meter, Section, Segments } from '@legendui/react';
 
 type View = 'empty' | 'done' | 'filtered';
 const VIEWS: ReadonlyArray<{ value: View; label: string }> = [

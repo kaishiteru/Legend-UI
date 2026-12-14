@@ -1,13 +1,37 @@
 {
-  "name": "legend-ui",
+  "name": "legendui",
   "version": "0.1.0",
-  "description": "Copy Legend UI components into your app: npx legend-ui add button",
+  "description": "Copy Legend UI components into your app: npx legendui add button",
   "license": "PolyForm-Shield-1.0.0",
   "author": "Kai Ho",
+  "homepage": "https://github.com/kaishiteru/Legend-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaishiteru/Legend-UI.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/kaishiteru/Legend-UI/issues",
+  "keywords": [
+    "cli",
+    "ui-kit",
+    "react",
+    "components",
+    "legend-ui"
+  ],
   "type": "module",
-  "bin": { "legend-ui": "./bin/legend-ui.mjs" },
-  "files": ["LICENSE", "bin", "registry"],
+  "bin": {
+    "legendui": "./bin/legendui.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "bin",
+    "registry"
+  ],
   "scripts": {
-    "prepack": "node bin/legend-ui.mjs pack-registry"
+    "prepack": "node bin/legendui.mjs pack-registry"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

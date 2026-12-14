@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Card, LeadList, LeadRow, Section, TextArea, Toast } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, Section, TextArea, Toast } from '@legendui/react';
 
 const START =
   'hey dana, that volume vol-0a31f2 is still sitting there doing nothing and its costing us like $412 a month. can you tell us if its yours?? thanks';

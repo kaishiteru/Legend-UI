@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, Checkbox, LeadList, LeadRow, TextArea } from '@legend-ui/react';
+import { AiLabel, Button, Card, Checkbox, LeadList, LeadRow, TextArea } from '@legendui/react';
 
 interface Item {
   id: string;

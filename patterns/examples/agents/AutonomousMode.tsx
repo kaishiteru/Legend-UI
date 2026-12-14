@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AgentStatus, Button, Card, Row, RowList } from '@legend-ui/react';
+import { AgentStatus, Button, Card, Row, RowList } from '@legendui/react';
 import { Replay } from './sim';
 
 const TOTAL = 42;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Field, Select, Toggle } from '@legend-ui/react';
+import { Button, Card, Field, Select, Toggle } from '@legendui/react';
 
 interface Task {
   id: string;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// legend-ui: copy component source into your app, so you (and your agent) can read and change it.
-//   npx legend-ui list
-//   npx legend-ui add button confirm-sheet [--dir src/components/legend] [--overwrite]
+// legendui: copy component source into your app, so you (and your agent) can read and change it.
+//   npx legendui list
+//   npx legendui add button confirm-sheet [--dir src/components/legend] [--overwrite]
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -48,7 +48,7 @@ export function add(names, { dir = 'src/components/legend', overwrite = false, c
   const entries = registry();
   const unknown = names.filter((name) => !entries.has(kebab(name)));
   if (unknown.length) {
-    throw new Error(`Unknown component: ${unknown.join(', ')}. Run "legend-ui list" to see what you can add.`);
+    throw new Error(`Unknown component: ${unknown.join(', ')}. Run "legendui list" to see what you can add.`);
   }
   const target = resolve(cwd, dir);
   mkdirSync(target, { recursive: true });
@@ -75,10 +75,10 @@ function packRegistry() {
   for (const name of CORE_FILES) copyFileSync(join(repo.core, name), join(packed, 'core', name));
 }
 
-const HELP = `legend-ui: copy Legend UI components into your app
+const HELP = `legendui: copy Legend UI components into your app
 
-  legend-ui list                       Show every component you can add
-  legend-ui add <name...>              Copy components, their styles and what they depend on
+  legendui list                        Show every component you can add
+  legendui add <name...>               Copy components, their styles and what they depend on
       --dir <path>                     Where to put them (default: src/components/legend)
       --overwrite                      Replace files that already exist
 

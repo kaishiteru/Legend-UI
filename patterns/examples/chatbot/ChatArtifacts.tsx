@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, ChatMessage, ChatThread, CodeBlock, FileCard, Sheet } from '@legend-ui/react';
+import { AiLabel, Button, Card, ChatMessage, ChatThread, CodeBlock, FileCard, Sheet } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 const ANSWER = 'I drafted the Terraform change that tags Dana Okafor as the owner. Nothing is applied: review it, then run it yourself.';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatInput, ChatMessage, ChatThread, Row, RowList } from '@legend-ui/react';
+import { Button, Card, ChatInput, ChatMessage, ChatThread, Row, RowList } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 interface Template {

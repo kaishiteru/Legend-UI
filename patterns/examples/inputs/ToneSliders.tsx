@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Section, Slider } from '@legend-ui/react';
+import { Button, Card, Section, Slider } from '@legendui/react';
 
 const MINE = 'hey dana, vol-0a31f2 is doing nothing and costs $412 a month. is it yours?';
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AgentStatus, Button, Card, Segments, TopNav, type AgentState } from '@legend-ui/react';
+import { AgentStatus, Button, Card, Segments, TopNav, type AgentState } from '@legendui/react';
 
 type Shown = 'idle' | 'working' | 'waiting';
 

@@ -2,9 +2,9 @@
   "name": "Sheet",
   "purpose": "A panel for one focused task: a bottom sheet on phones, a side panel or centred modal on desktop.",
   "category": "Overlays",
-  "import": "import { Sheet } from '@legend-ui/react';",
+  "import": "import { Sheet } from '@legendui/react';",
   "source": "packages/react/src/Sheet.tsx",
-  "add": "npx legend-ui add sheet",
+  "add": "npx legendui add sheet",
   "props": [
     {
       "name": "open",

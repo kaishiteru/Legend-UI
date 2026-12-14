@@ -2,9 +2,9 @@
   "name": "GlowBackdrop",
   "purpose": "A soft glow that rises from the foot of a hero banner, in the theme's backdrop colour. It does not move.",
   "category": "Layout",
-  "import": "import { GlowBackdrop } from '@legend-ui/react';",
+  "import": "import { GlowBackdrop } from '@legendui/react';",
   "source": "packages/react/src/GlowBackdrop.tsx",
-  "add": "npx legend-ui add glow-backdrop",
+  "add": "npx legendui add glow-backdrop",
   "props": [
     {
       "name": "className",

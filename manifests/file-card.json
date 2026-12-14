@@ -2,9 +2,9 @@
   "name": "FileCard",
   "purpose": "A file shown as one compact card: its type, name, size and one action.",
   "category": "Display",
-  "import": "import { FileCard } from '@legend-ui/react';",
+  "import": "import { FileCard } from '@legendui/react';",
   "source": "packages/react/src/FileCard.tsx",
-  "add": "npx legend-ui add file-card",
+  "add": "npx legendui add file-card",
   "props": [
     {
       "name": "name",

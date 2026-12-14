@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Pager } from '@legend-ui/react';
+import { Pager } from '@legendui/react';
 import { MemoryScope } from '../../../patterns/examples/chatbot/MemoryScope';
 import { RegenerationCarousel } from '../../../patterns/examples/chatbot/RegenerationCarousel';
 import { RepairContract } from '../../../patterns/examples/chatbot/RepairContract';

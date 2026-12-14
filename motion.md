@@ -31,13 +31,13 @@ Where a layer comes from says what it is. A sheet rises from the bottom edge on 
 - Use a duration token. `fast` (160ms) is for a change of state; `move` (240ms) is for something arriving or sliding to a new place; `loop` is one turn of a spinner or one blink of a caret; `drift` (24s) is one slow pass of a backdrop, and nothing else.
 - Easing is `--lgd-ease-out` for anything that arrives or slides: it starts fast and settles gently, so the response feels immediate. A change of state uses the browser's default, a spinner `linear` and a caret `steps()`. Legend has no springs and no overshoot.
 - Travel is short: 4 to 32px, from the spacing scale. A small panel may also start at 96% of its size.
-- To make a new layer arrive, use the shared `lgd-enter` animation from `@legend-ui/core` and set `--_enter` to where it comes from. Do not write a new keyframe for it.
+- To make a new layer arrive, use the shared `lgd-enter` animation from `@legendui/core` and set `--_enter` to where it comes from. Do not write a new keyframe for it.
 - No delays. A change starts when the person acts.
 - `--lgd-duration-toast` is how long a toast waits, not how long anything moves.
 
 ## When someone asks for less motion
 
-`@legend-ui/core` stops every transition and animation when the system asks for reduced motion. Build so that nothing is lost when it does.
+`@legendui/core` stops every transition and animation when the system asks for reduced motion. Build so that nothing is lost when it does.
 
 - Never wait for an animation to end before showing or doing something.
 - A selection mark jumps to its new place, and a layer appears whole.

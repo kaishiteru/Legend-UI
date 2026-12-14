@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, Meter, Note, RunLog, type RunStep } from '@legend-ui/react';
+import { Button, Card, Meter, Note, RunLog, type RunStep } from '@legendui/react';
 import { Replay } from '../chatbot/sim';
 
 // Five files to read. The third is not what it says it is, so the batch has something to recover from.

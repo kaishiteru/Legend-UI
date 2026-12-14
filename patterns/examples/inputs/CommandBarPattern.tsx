@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, CommandBar, Kbd, type CommandGroup } from '@legend-ui/react';
+import { Button, Card, CommandBar, Kbd, type CommandGroup } from '@legendui/react';
 
 const GROUPS: CommandGroup[] = [
   {

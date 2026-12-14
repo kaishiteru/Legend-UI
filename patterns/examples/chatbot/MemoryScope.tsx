@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatMessage, ChatThread, Section, Segments } from '@legend-ui/react';
+import { Button, Card, ChatMessage, ChatThread, Section, Segments } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 const ANSWER = 'Understood. I will write client emails in a formal tone for the rest of this chat.';

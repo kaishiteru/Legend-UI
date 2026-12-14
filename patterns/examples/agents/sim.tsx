@@ -1,7 +1,7 @@
 // A stand-in for a real agent, so the agent patterns can be shown without one.
 // In a real app, replace `useRun` with your agent's events; the components and the rules stay the same.
 import { useEffect, useState } from 'react';
-import type { RunStep } from '@legend-ui/react';
+import type { RunStep } from '@legendui/react';
 
 export { Replay } from '../chatbot/sim';
 

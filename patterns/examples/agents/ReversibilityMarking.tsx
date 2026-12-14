@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Button, Card, Checkbox, ConfirmSheet, Toast } from '@legend-ui/react';
+import { Badge, Button, Card, Checkbox, ConfirmSheet, Toast } from '@legendui/react';
 
 type Undo = 'easy' | 'hard' | 'never';
 

@@ -2,9 +2,9 @@
   "name": "Kbd",
   "purpose": "Shows a key on the keyboard, as a small outlined cap.",
   "category": "Display",
-  "import": "import { Kbd } from '@legend-ui/react';",
+  "import": "import { Kbd } from '@legendui/react';",
   "source": "packages/react/src/Kbd.tsx",
-  "add": "npx legend-ui add kbd",
+  "add": "npx legendui add kbd",
   "props": [
     {
       "name": "children",

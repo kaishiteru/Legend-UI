@@ -2,9 +2,9 @@
   "name": "AgentStatus",
   "purpose": "Says what an agent is doing right now: its name, its state in a word, one line of detail and one way to step in.",
   "category": "AI",
-  "import": "import { AgentStatus } from '@legend-ui/react';",
+  "import": "import { AgentStatus } from '@legendui/react';",
   "source": "packages/react/src/AgentStatus.tsx",
-  "add": "npx legend-ui add agent-status",
+  "add": "npx legendui add agent-status",
   "props": [
     {
       "name": "label",

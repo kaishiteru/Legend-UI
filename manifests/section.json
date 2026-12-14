@@ -2,9 +2,9 @@
   "name": "Section",
   "purpose": "A headed group of items, 12px apart, labelled by its heading.",
   "category": "Layout",
-  "import": "import { Section } from '@legend-ui/react';",
+  "import": "import { Section } from '@legendui/react';",
   "source": "packages/react/src/Page.tsx",
-  "add": "npx legend-ui add page",
+  "add": "npx legendui add page",
   "props": [
     {
       "name": "heading",

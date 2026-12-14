@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AiLabel, Button, Card, Row, RowList, Select, SketchPad, type Stroke } from '@legend-ui/react';
+import { AiLabel, Button, Card, Row, RowList, Select, SketchPad, type Stroke } from '@legendui/react';
 
 const RESOURCES = ['db-replica-7', 'vol-0a31f2', 'fn-resize-thumbs'];
 

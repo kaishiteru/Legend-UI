@@ -176,7 +176,7 @@ Written recipes with working examples, in `patterns/`:
    - no component CSS looks at the theme or the mode
 
    Each failure message says what to do instead.
-5. **Copy-in install.** `npx legend-ui add button` copies the component source into the app, as well as the normal
+5. **Copy-in install.** `npx legendui add button` copies the component source into the app, as well as the normal
    package install. Agents work better with code they can read and change.
 6. **Stable names.** Props use the same words everywhere (`tone`, `size`, `kind`). No synonyms.
 7. **Later:** an MCP server that answers "which component for X?" and returns the manifest.
@@ -211,7 +211,7 @@ legend-ui/
     core/        CSS variables and base styles
     react/       components
     lint/        eslint-plugin-legend, stylelint rules
-    cli/         npx legend-ui add
+    cli/         npx legendui add
   patterns/      recipes with examples
   manifests/     generated, one JSON per component
   docs/          the docs site, built from manifests and patterns

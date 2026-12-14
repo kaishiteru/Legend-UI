@@ -2,9 +2,9 @@
   "name": "StatusSheet",
   "purpose": "Tells the person how something big turned out, and waits until they have read it.",
   "category": "Overlays",
-  "import": "import { StatusSheet } from '@legend-ui/react';",
+  "import": "import { StatusSheet } from '@legendui/react';",
   "source": "packages/react/src/StatusSheet.tsx",
-  "add": "npx legend-ui add status-sheet",
+  "add": "npx legendui add status-sheet",
   "props": [
     {
       "name": "open",

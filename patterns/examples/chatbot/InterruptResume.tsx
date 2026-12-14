@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatInput, ChatMessage, ChatThread } from '@legend-ui/react';
+import { Button, Card, ChatInput, ChatMessage, ChatThread } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 const QUESTION = 'Plan how to find owners for the unowned resources in eu-west-1.';

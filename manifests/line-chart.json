@@ -2,9 +2,9 @@
   "name": "LineChart",
   "purpose": "Values over an ordered axis, such as time, as thin lines on a hairline grid.",
   "category": "Charts",
-  "import": "import { LineChart } from '@legend-ui/react';",
+  "import": "import { LineChart } from '@legendui/react';",
   "source": "packages/react/src/LineChart.tsx",
-  "add": "npx legend-ui add line-chart",
+  "add": "npx legendui add line-chart",
   "props": [
     {
       "name": "label",

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ChatMessage } from '@legend-ui/react';
+import { ChatMessage } from '@legendui/react';
 import { ContextPortability } from '../../../patterns/examples/agents/ContextPortability';
 import { ErrorRecovery } from '../../../patterns/examples/agents/ErrorRecovery';
 import { HumanHandoff } from '../../../patterns/examples/agents/HumanHandoff';

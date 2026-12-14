@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatMessage, ChatThread, Row, RowList } from '@legend-ui/react';
+import { Button, Card, ChatMessage, ChatThread, Row, RowList } from '@legendui/react';
 import { CHATS } from './chats';
 
 const chat = CHATS[0];

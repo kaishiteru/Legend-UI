@@ -2,9 +2,9 @@
   "name": "Table",
   "purpose": "Rows of records compared across the same columns: resources, owners, costs, events.",
   "category": "Display",
-  "import": "import { Table } from '@legend-ui/react';",
+  "import": "import { Table } from '@legendui/react';",
   "source": "packages/react/src/Table.tsx",
-  "add": "npx legend-ui add table",
+  "add": "npx legendui add table",
   "props": [
     {
       "name": "label",

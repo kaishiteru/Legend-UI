@@ -2,9 +2,9 @@
   "name": "CommandBar",
   "purpose": "A search box in a dialog that finds any place or action by name and runs it from the keyboard.",
   "category": "Navigation",
-  "import": "import { CommandBar } from '@legend-ui/react';",
+  "import": "import { CommandBar } from '@legendui/react';",
   "source": "packages/react/src/CommandBar.tsx",
-  "add": "npx legend-ui add command-bar",
+  "add": "npx legendui add command-bar",
   "props": [
     {
       "name": "open",

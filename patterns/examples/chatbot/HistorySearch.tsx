@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Row, RowList, SearchBar, Segments } from '@legend-ui/react';
+import { Button, Card, Row, RowList, SearchBar, Segments } from '@legendui/react';
 import { CHATS, type SavedChat } from './chats';
 
 type Team = 'all' | SavedChat['team'];

@@ -2,9 +2,9 @@
   "name": "Accordion",
   "purpose": "Coordinates a set of AccordionItems, with a hairline between each.",
   "category": "Actions",
-  "import": "import { Accordion } from '@legend-ui/react';",
+  "import": "import { Accordion } from '@legendui/react';",
   "source": "packages/react/src/Accordion.tsx",
-  "add": "npx legend-ui add accordion",
+  "add": "npx legendui add accordion",
   "props": [
     {
       "name": "singleOpen",

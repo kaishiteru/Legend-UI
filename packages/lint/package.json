@@ -4,21 +4,51 @@
   "description": "ESLint and Stylelint rules that enforce the Legend UI rules. Every message says what to do instead.",
   "license": "PolyForm-Shield-1.0.0",
   "author": "Kai Ho",
+  "homepage": "https://github.com/kaishiteru/Legend-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaishiteru/Legend-UI.git",
+    "directory": "packages/lint"
+  },
+  "bugs": "https://github.com/kaishiteru/Legend-UI/issues",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "stylelint",
+    "design-system",
+    "legend-ui"
+  ],
   "type": "module",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
     "./stylelint": "./stylelint.js"
   },
-  "files": ["LICENSE", "index.js", "stylelint.js", "shared.js"],
+  "files": [
+    "LICENSE",
+    "README.md",
+    "index.js",
+    "stylelint.js",
+    "shared.js"
+  ],
   "peerDependencies": {
-    "@legend-ui/core": "*",
+    "@legendui/core": "*",
     "eslint": ">=9",
     "stylelint": ">=16"
   },
   "peerDependenciesMeta": {
-    "@legend-ui/core": { "optional": true },
-    "eslint": { "optional": true },
-    "stylelint": { "optional": true }
+    "@legendui/core": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
+    "stylelint": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

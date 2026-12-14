@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RunLog } from '@legend-ui/react';
+import { RunLog } from '@legendui/react';
 import { AutonomyBudget } from '../../../patterns/examples/agents/AutonomyBudget';
 import { AutonomyModes } from '../../../patterns/examples/agents/AutonomyModes';
 import { HumanInTheLoop } from '../../../patterns/examples/agents/HumanInTheLoop';

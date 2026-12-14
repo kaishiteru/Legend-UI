@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, RunLog, Slider } from '@legend-ui/react';
+import { Button, Card, RunLog, Slider } from '@legendui/react';
 import { Replay, useRun, type ScriptStep } from './sim';
 
 // The agent archives idle resources, cheapest first. What each one costs decides whether it may go ahead alone.

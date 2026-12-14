@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Button, Card, ChatInput, ChatMessage, ChatThread, FileCard, Tag, formatBytes } from '@legend-ui/react';
+import { Button, Card, ChatInput, ChatMessage, ChatThread, FileCard, Tag, formatBytes } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 interface Attached {

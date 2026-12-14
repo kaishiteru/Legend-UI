@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, LeadList, LeadRow, Meter, Note } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, Meter, Note } from '@legendui/react';
 import { Replay } from './sim';
 
 const DELAY = 10;

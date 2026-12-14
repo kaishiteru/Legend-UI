@@ -2,9 +2,9 @@
   "name": "Toggle",
   "purpose": "Turns a setting on or off, taking effect at once.",
   "category": "Inputs",
-  "import": "import { Toggle } from '@legend-ui/react';",
+  "import": "import { Toggle } from '@legendui/react';",
   "source": "packages/react/src/Toggle.tsx",
-  "add": "npx legend-ui add toggle",
+  "add": "npx legendui add toggle",
   "props": [
     {
       "name": "label",

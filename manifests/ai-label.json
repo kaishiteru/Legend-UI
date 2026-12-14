@@ -2,9 +2,9 @@
   "name": "AiLabel",
   "purpose": "Marks content as written by AI: a small chip with the letters \"AI\".",
   "category": "AI",
-  "import": "import { AiLabel } from '@legend-ui/react';",
+  "import": "import { AiLabel } from '@legendui/react';",
   "source": "packages/react/src/AiLabel.tsx",
-  "add": "npx legend-ui add ai-label",
+  "add": "npx legendui add ai-label",
   "props": [
     {
       "name": "className",

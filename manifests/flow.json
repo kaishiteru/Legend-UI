@@ -2,9 +2,9 @@
   "name": "Flow",
   "purpose": "A workflow drawn as a chain of boxes joined by lines, top to bottom, splitting where a condition has more than one answer.",
   "category": "AI",
-  "import": "import { Flow } from '@legend-ui/react';",
+  "import": "import { Flow } from '@legendui/react';",
   "source": "packages/react/src/Flow.tsx",
-  "add": "npx legend-ui add flow",
+  "add": "npx legendui add flow",
   "props": [
     {
       "name": "label",

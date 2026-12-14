@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AgentStatus, Button, Card, ChatInput, Segments } from '@legend-ui/react';
+import { AgentStatus, Button, Card, ChatInput, Segments } from '@legendui/react';
 import { useDictation } from './voice';
 
 type Mode = 'type' | 'dictate' | 'talk';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarList, Button, Card, Slider, StatusTile, TileGroup, Toast } from '@legend-ui/react';
+import { BarList, Button, Card, Slider, StatusTile, TileGroup, Toast } from '@legendui/react';
 
 interface Volume {
   id: string;

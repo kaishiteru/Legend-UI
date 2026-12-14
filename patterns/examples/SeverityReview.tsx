@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Button, Card, LeadList, LeadRow, Section, Segments, Sheet, TextArea } from '@legend-ui/react';
+import { Badge, Button, Card, LeadList, LeadRow, Section, Segments, Sheet, TextArea } from '@legendui/react';
 
 type Level = 'critical' | 'caution' | 'none';
 const LEVELS: ReadonlyArray<{ value: Level; label: string }> = [

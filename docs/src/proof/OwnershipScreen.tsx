@@ -21,7 +21,7 @@ import {
   StatusTile,
   TileGroup,
   Toast,
-} from '@legend-ui/react';
+} from '@legendui/react';
 
 interface Resource {
   id: string;

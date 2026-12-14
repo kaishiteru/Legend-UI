@@ -2,9 +2,9 @@
   "name": "RadioGroup",
   "purpose": "A labelled set of Radios, of which exactly one is chosen.",
   "category": "Inputs",
-  "import": "import { RadioGroup } from '@legend-ui/react';",
+  "import": "import { RadioGroup } from '@legendui/react';",
   "source": "packages/react/src/Radio.tsx",
-  "add": "npx legend-ui add radio",
+  "add": "npx legendui add radio",
   "props": [
     {
       "name": "label",

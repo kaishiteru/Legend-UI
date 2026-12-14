@@ -2,9 +2,9 @@
   "name": "ChatSuggestions",
   "purpose": "Suggested next messages, as a short row of chips under an answer or in an empty chat.",
   "category": "AI",
-  "import": "import { ChatSuggestions } from '@legend-ui/react';",
+  "import": "import { ChatSuggestions } from '@legendui/react';",
   "source": "packages/react/src/Chat.tsx",
-  "add": "npx legend-ui add chat",
+  "add": "npx legendui add chat",
   "props": [
     {
       "name": "label",

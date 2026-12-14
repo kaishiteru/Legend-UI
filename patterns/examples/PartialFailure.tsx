@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, LeadList, LeadRow, Note, Section } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, Note, Section } from '@legendui/react';
 
 const failed = [
   { who: 'Dana Okafor', why: 'Slack did not answer in time' },

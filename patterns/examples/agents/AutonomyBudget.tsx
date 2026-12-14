@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, Meter, Note, Slider } from '@legend-ui/react';
+import { Button, Card, Meter, Note, Slider } from '@legendui/react';
 import { Replay } from './sim';
 
 const RESOURCES = 42;

@@ -2,9 +2,9 @@
   "name": "NewPart",
   "purpose": "Wraps a part you had to build because no Legend component does the job, and labels it so it can be found and reviewed.",
   "category": "Layout",
-  "import": "import { NewPart } from '@legend-ui/react';",
+  "import": "import { NewPart } from '@legendui/react';",
   "source": "packages/react/src/NewPart.tsx",
-  "add": "npx legend-ui add new-part",
+  "add": "npx legendui add new-part",
   "props": [
     {
       "name": "name",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Flow, Select, Toast, type FlowNode } from '@legend-ui/react';
+import { Button, Card, Flow, Select, Toast, type FlowNode } from '@legendui/react';
 
 interface Step {
   id: string;

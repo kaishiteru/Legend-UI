@@ -2,9 +2,9 @@
   "name": "ImageUpload",
   "purpose": "Chooses one picture and shows it as a square preview, with Replace and Remove.",
   "category": "Inputs",
-  "import": "import { ImageUpload } from '@legend-ui/react';",
+  "import": "import { ImageUpload } from '@legendui/react';",
   "source": "packages/react/src/FileUpload.tsx",
-  "add": "npx legend-ui add file-upload",
+  "add": "npx legendui add file-upload",
   "props": [
     {
       "name": "label",

@@ -9,7 +9,7 @@ Build one screen for Terra One, a tool that finds the owners of cloud resources.
 review** for a storage bucket, `logs-export-2023`, that was public by mistake for three hours.
 
 Write it as a React component in TypeScript, exported as `IncidentReview`, importing components from
-`@legend-ui/react`. Add one CSS file beside it if you need styles. Use made-up but realistic data, written inline.
+`@legendui/react`. Add one CSS file beside it if you need styles. Use made-up but realistic data, written inline.
 It must work on a phone 320px wide.
 
 The screen shows, in this order:

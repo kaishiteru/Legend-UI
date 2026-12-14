@@ -12,7 +12,7 @@ import {
   Sparkline,
   Table,
   niceTicks,
-} from '@legend-ui/react';
+} from '@legendui/react';
 
 describe('niceTicks', () => {
   it('picks round steps that cover the data', () => {

@@ -2,9 +2,9 @@
   "name": "Radio",
   "purpose": "One option in a RadioGroup.",
   "category": "Inputs",
-  "import": "import { Radio } from '@legend-ui/react';",
+  "import": "import { Radio } from '@legendui/react';",
   "source": "packages/react/src/Radio.tsx",
-  "add": "npx legend-ui add radio",
+  "add": "npx legendui add radio",
   "props": [
     {
       "name": "value",

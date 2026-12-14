@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { CodeBlock, Flow, NewPart } from '@legend-ui/react';
+import { CodeBlock, Flow, NewPart } from '@legendui/react';
 import { ConditionalLogic } from '../../../patterns/examples/agents/ConditionalLogic';
 import { Marketplace } from '../../../patterns/examples/agents/Marketplace';
 import { MultiStepForm } from '../../../patterns/examples/agents/MultiStepForm';

@@ -1,7 +1,7 @@
 // A stand-in for a model's stream, so the chatbot patterns can be shown without a model.
 // In a real app, replace `useStream` with your stream; the components and the rules stay the same.
 import { useEffect, useMemo, useState } from 'react';
-import { Button } from '@legend-ui/react';
+import { Button } from '@legendui/react';
 
 const ALL = Number.MAX_SAFE_INTEGER;
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;

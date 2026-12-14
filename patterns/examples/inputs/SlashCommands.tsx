@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 // Each command: what to type after it, and what the simulation answers.

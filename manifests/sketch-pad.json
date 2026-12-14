@@ -2,9 +2,9 @@
   "name": "SketchPad",
   "purpose": "An area to draw on with a finger, a pen or a mouse: a signature, a mark on a picture, a gesture.",
   "category": "Inputs",
-  "import": "import { SketchPad } from '@legend-ui/react';",
+  "import": "import { SketchPad } from '@legendui/react';",
   "source": "packages/react/src/SketchPad.tsx",
-  "add": "npx legend-ui add sketch-pad",
+  "add": "npx legendui add sketch-pad",
   "props": [
     {
       "name": "label",

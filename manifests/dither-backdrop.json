@@ -2,9 +2,9 @@
   "name": "DitherBackdrop",
   "purpose": "A slow, moving field of square pixels behind a hero banner, drawn in the neutral page and border colours.",
   "category": "Layout",
-  "import": "import { DitherBackdrop } from '@legend-ui/react';",
+  "import": "import { DitherBackdrop } from '@legendui/react';",
   "source": "packages/react/src/DitherBackdrop.tsx",
-  "add": "npx legend-ui add dither-backdrop",
+  "add": "npx legendui add dither-backdrop",
   "props": [
     {
       "name": "pattern",

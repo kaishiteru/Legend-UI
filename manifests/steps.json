@@ -2,9 +2,9 @@
   "name": "Steps",
   "purpose": "Shows where the person is in a flow with a fixed number of steps.",
   "category": "Navigation",
-  "import": "import { Steps } from '@legend-ui/react';",
+  "import": "import { Steps } from '@legendui/react';",
   "source": "packages/react/src/Steps.tsx",
-  "add": "npx legend-ui add steps",
+  "add": "npx legendui add steps",
   "props": [
     {
       "name": "label",

@@ -2,9 +2,9 @@
   "name": "DatePicker",
   "purpose": "Picks one day from a calendar that opens from a field-like button.",
   "category": "Inputs",
-  "import": "import { DatePicker } from '@legend-ui/react';",
+  "import": "import { DatePicker } from '@legendui/react';",
   "source": "packages/react/src/DatePicker.tsx",
-  "add": "npx legend-ui add date-picker",
+  "add": "npx legendui add date-picker",
   "props": [
     {
       "name": "label",

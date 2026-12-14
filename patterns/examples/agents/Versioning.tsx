@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, LeadList, LeadRow, Slider, Table, Toast } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, Slider, Table, Toast } from '@legendui/react';
 
 // The runs each version has had so far in the test, and how they went.
 const STABLE = { id: 'v2.1', name: 'v2.1', success: 94, cost: 0.42 };

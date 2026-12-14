@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ChatMessage, ChatThread, Pager } from '@legend-ui/react';
+import { Button, Card, ChatMessage, ChatThread, Pager } from '@legendui/react';
 import { Replay, useStream } from './sim';
 
 // Three answers to the same question. A real model writes a new one each time; the simulation has these three.

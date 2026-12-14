@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, RunLog, Select, type RunStep } from '@legend-ui/react';
+import { Card, RunLog, Select, type RunStep } from '@legendui/react';
 
 type Level = 'always' | 'ask' | 'never';
 

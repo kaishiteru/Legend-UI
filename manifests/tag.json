@@ -2,9 +2,9 @@
   "name": "Tag",
   "purpose": "A neutral label for a category, a filter or a key-value pair.",
   "category": "Display",
-  "import": "import { Tag } from '@legend-ui/react';",
+  "import": "import { Tag } from '@legendui/react';",
   "source": "packages/react/src/Tag.tsx",
-  "add": "npx legend-ui add tag",
+  "add": "npx legendui add tag",
   "props": [
     {
       "name": "children",

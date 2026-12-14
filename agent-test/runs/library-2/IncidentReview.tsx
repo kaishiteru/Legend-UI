@@ -19,7 +19,7 @@ import {
   RowList,
   Section,
   Toast,
-} from '@legend-ui/react';
+} from '@legendui/react';
 import './IncidentReview.css';
 
 const RESOURCE = 'logs-export-2023';

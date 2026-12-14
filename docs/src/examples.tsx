@@ -82,7 +82,7 @@ import {
   TopNav,
   TreeView,
   type TreeNode,
-} from '@legend-ui/react';
+} from '@legendui/react';
 import { AiContextMenu } from '../../patterns/examples/inputs/AiContextMenu';
 import { BatchInput } from '../../patterns/examples/inputs/BatchInput';
 import { CommandBarPattern } from '../../patterns/examples/inputs/CommandBarPattern';

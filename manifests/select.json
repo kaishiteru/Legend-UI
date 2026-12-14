@@ -2,9 +2,9 @@
   "name": "Select",
   "purpose": "A dropdown for choosing one option from a list.",
   "category": "Inputs",
-  "import": "import { Select } from '@legend-ui/react';",
+  "import": "import { Select } from '@legendui/react';",
   "source": "packages/react/src/Select.tsx",
-  "add": "npx legend-ui add select",
+  "add": "npx legendui add select",
   "props": [
     {
       "name": "label",

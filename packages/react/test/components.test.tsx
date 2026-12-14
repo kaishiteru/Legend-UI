@@ -26,7 +26,7 @@ import {
   TextArea,
   TileGroup,
   initials,
-} from '@legend-ui/react';
+} from '@legendui/react';
 
 describe('Button', () => {
   it('is a secondary, non-submitting button by default', () => {

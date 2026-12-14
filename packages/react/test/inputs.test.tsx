@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { ChatInput, Kbd, Menu } from '@legend-ui/react';
+import { ChatInput, Kbd, Menu } from '@legendui/react';
 import { ContextChips } from '../../../patterns/examples/inputs/ContextChips';
 import { MultimodalInput } from '../../../patterns/examples/inputs/MultimodalInput';
 import { PromptStarters } from '../../../patterns/examples/inputs/PromptStarters';

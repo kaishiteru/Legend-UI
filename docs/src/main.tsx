@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@legend-ui/core/legend.css';
-import '@legend-ui/react/styles.css';
+import '@legendui/core/legend.css';
+import '@legendui/react/styles.css';
 import './docs.css';
-import { themes } from '@legend-ui/core/tokens';
+import { themes } from '@legendui/core/tokens';
 import { App, MODES } from './App';
 import { exampleById, examples } from './examples';
 

@@ -28,7 +28,7 @@ import {
   Toast,
   Toggle,
   Tooltip,
-} from '@legend-ui/react';
+} from '@legendui/react';
 import type { Manifest } from './data';
 import { exampleFor } from './examples';
 

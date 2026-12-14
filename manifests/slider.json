@@ -2,9 +2,9 @@
   "name": "Slider",
   "purpose": "Picks a number from a range by dragging, with the value always written out.",
   "category": "Inputs",
-  "import": "import { Slider } from '@legend-ui/react';",
+  "import": "import { Slider } from '@legendui/react';",
   "source": "packages/react/src/Slider.tsx",
-  "add": "npx legend-ui add slider",
+  "add": "npx legendui add slider",
   "props": [
     {
       "name": "label",

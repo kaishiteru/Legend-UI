@@ -18,7 +18,7 @@ import {
   Row,
   RowList,
   Section,
-} from '@legend-ui/react';
+} from '@legendui/react';
 import './IncidentReview.css';
 
 type Level = 'low' | 'medium' | 'high' | 'critical';

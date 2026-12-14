@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, LeadList, LeadRow, Section, Toast } from '@legend-ui/react';
+import { Button, Card, LeadList, LeadRow, Section, Toast } from '@legendui/react';
 
 type Answer = 'yes' | 'no' | null;
 

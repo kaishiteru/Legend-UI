@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SketchPad, type Stroke } from '@legend-ui/react';
+import { SketchPad, type Stroke } from '@legendui/react';
 import { BatchInput } from '../../../patterns/examples/inputs/BatchInput';
 import { FilePreview } from '../../../patterns/examples/inputs/FilePreview';
 import { GestureInput, readGesture } from '../../../patterns/examples/inputs/GestureInput';

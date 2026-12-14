@@ -2,9 +2,9 @@
   "name": "Segments",
   "purpose": "Switches between two to four views of the same content.",
   "category": "Inputs",
-  "import": "import { Segments } from '@legend-ui/react';",
+  "import": "import { Segments } from '@legendui/react';",
   "source": "packages/react/src/Segments.tsx",
-  "add": "npx legend-ui add segments",
+  "add": "npx legendui add segments",
   "props": [
     {
       "name": "label",

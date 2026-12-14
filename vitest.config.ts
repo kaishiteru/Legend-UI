@@ -8,8 +8,8 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@legend-ui/react': path('./packages/react/src/index.ts'),
-      '@legend-ui/core/tokens': path('./packages/core/tokens.ts'),
+      '@legendui/react': path('./packages/react/src/index.ts'),
+      '@legendui/core/tokens': path('./packages/core/tokens.ts'),
     },
   },
   test: {

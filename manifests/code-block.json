@@ -2,9 +2,9 @@
   "name": "CodeBlock",
   "purpose": "Shows code or a command in a box, with a name, a way to copy it and marks on the lines that matter.",
   "category": "Display",
-  "import": "import { CodeBlock } from '@legend-ui/react';",
+  "import": "import { CodeBlock } from '@legendui/react';",
   "source": "packages/react/src/CodeBlock.tsx",
-  "add": "npx legend-ui add code-block",
+  "add": "npx legendui add code-block",
   "props": [
     {
       "name": "label",

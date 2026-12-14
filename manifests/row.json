@@ -2,9 +2,9 @@
   "name": "Row",
   "purpose": "One item in a list: a name first, then detail, then metadata.",
   "category": "Display",
-  "import": "import { Row } from '@legend-ui/react';",
+  "import": "import { Row } from '@legendui/react';",
   "source": "packages/react/src/Row.tsx",
-  "add": "npx legend-ui add row",
+  "add": "npx legendui add row",
   "props": [
     {
       "name": "name",

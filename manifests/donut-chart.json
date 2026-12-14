@@ -2,9 +2,9 @@
   "name": "DonutChart",
   "purpose": "How a whole splits into a few parts, with every part's value and share written beside the ring.",
   "category": "Charts",
-  "import": "import { DonutChart } from '@legend-ui/react';",
+  "import": "import { DonutChart } from '@legendui/react';",
   "source": "packages/react/src/DonutChart.tsx",
-  "add": "npx legend-ui add donut-chart",
+  "add": "npx legendui add donut-chart",
   "props": [
     {
       "name": "label",

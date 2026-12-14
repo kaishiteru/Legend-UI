@@ -70,10 +70,10 @@ export function nearestSpace(part) {
 
 export const isSpaceValue = (part) => part === '0' || part === 'auto' || part === 'inherit' || SPACE_VAR.test(part);
 
-/** Every `--lgd-` variable the tokens define, read from @legend-ui/core. Null if the tokens can't be found. */
+/** Every `--lgd-` variable the tokens define, read from @legendui/core. Null if the tokens can't be found. */
 function readTokens() {
   const require = createRequire(import.meta.url);
-  const places = [() => require.resolve('@legend-ui/core/tokens.css'), () => new URL('../core/tokens.css', import.meta.url)];
+  const places = [() => require.resolve('@legendui/core/tokens.css'), () => new URL('../core/tokens.css', import.meta.url)];
   for (const place of places) {
     try {
       const names = readFileSync(place(), 'utf8').match(/--lgd-[\w-]+(?=\s*:)/g);

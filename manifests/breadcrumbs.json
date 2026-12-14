@@ -2,9 +2,9 @@
   "name": "Breadcrumbs",
   "purpose": "Shows where a page sits in the hierarchy, with links back up.",
   "category": "Navigation",
-  "import": "import { Breadcrumbs } from '@legend-ui/react';",
+  "import": "import { Breadcrumbs } from '@legendui/react';",
   "source": "packages/react/src/Breadcrumbs.tsx",
-  "add": "npx legend-ui add breadcrumbs",
+  "add": "npx legendui add breadcrumbs",
   "props": [
     {
       "name": "items",

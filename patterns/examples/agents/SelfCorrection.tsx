@@ -1,4 +1,4 @@
-import { Card, LeadList, LeadRow, RunLog, type RunStep } from '@legend-ui/react';
+import { Card, LeadList, LeadRow, RunLog, type RunStep } from '@legendui/react';
 import { Replay, useFrames } from './sim';
 
 type State = RunStep['state'];

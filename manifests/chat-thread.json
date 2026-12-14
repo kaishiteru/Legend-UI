@@ -2,9 +2,9 @@
   "name": "ChatThread",
   "purpose": "The transcript of a conversation: ChatMessages in order, newest last.",
   "category": "AI",
-  "import": "import { ChatThread } from '@legend-ui/react';",
+  "import": "import { ChatThread } from '@legendui/react';",
   "source": "packages/react/src/Chat.tsx",
-  "add": "npx legend-ui add chat",
+  "add": "npx legendui add chat",
   "props": [
     {
       "name": "label",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChatInput, ChatMessage, ChatThread } from '@legend-ui/react';
+import { Card, ChatInput, ChatMessage, ChatThread } from '@legendui/react';
 import { Replay, useStream } from '../chatbot/sim';
 
 // The real things in this workspace. A completion is always one of these, never a guess at a name.
