@@ -127,16 +127,17 @@
   height: var(--lgd-size-icon);
 }
 
-/* "Buy me a coffee" floats in the top right corner of every page, on its own small surface so it reads over
+/* "Buy Kai a coffee" floats in the top right corner of every page, on its own small surface so it reads over
    anything. On phones it moves to the bottom right corner, as the icon alone, out of the way of the bar. */
-/* The one link that asks for something. It is a second primary button on pages that already have one: Kai chose
-   that, knowing rule 5, so the link is easy to find on every page. */
 .docs-coffee {
   position: fixed;
   right: var(--lgd-space-16);
   bottom: var(--lgd-space-16);
   z-index: 6;
   display: flex;
+  border: var(--lgd-border-width) solid var(--lgd-color-border);
+  border-radius: var(--lgd-radius-control);
+  background: var(--lgd-color-surface);
 }
 
 .docs-coffee svg {
@@ -153,6 +154,7 @@
     top: var(--lgd-space-16);
     right: var(--lgd-space-24);
     bottom: auto;
+    padding: 0 var(--lgd-space-12);
   }
 
   .docs-coffee__label {

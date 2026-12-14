@@ -189,7 +189,7 @@ export const navSections: NavSection[] = [
 export const routes = navSections.flatMap((section) => section.items.map((item) => item.href.slice(2)));
 
 /**
- * Where "Buy me a coffee" goes: a PayPal.Me link, such as https://paypal.me/yourname. The button shows on every
+ * Where "Buy Kai a coffee" goes: a PayPal.Me link, such as https://paypal.me/yourname. The button shows on every
  * page once this is set, and is hidden while it is empty.
  */
 export const COFFEE_URL: string = 'https://paypal.me/legendui';

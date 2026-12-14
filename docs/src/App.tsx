@@ -747,9 +747,9 @@ export function App({ initialTheme, initialMode }: { initialTheme: ThemeName; in
       </button>
       {COFFEE_URL ? (
         <div className="docs-coffee">
-          <LinkButton kind="primary" href={COFFEE_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee, on PayPal">
+          <LinkButton href={COFFEE_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy Kai a coffee, on PayPal">
             <CoffeeIcon aria-hidden="true" />
-            <span className="docs-coffee__label">Buy me a coffee</span>
+            <span className="docs-coffee__label">Buy Kai a coffee</span>
           </LinkButton>
         </div>
       ) : null}
