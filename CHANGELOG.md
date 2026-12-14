@@ -4,6 +4,7 @@ Version 0.1.0, not yet released. One line per change, newest first.
 
 ## 14 December 2026
 
+- The "Buy me a coffee" link in the docs is a filled button in the theme's action colour.
 - The docs site is live at https://legendui.pages.dev, linked from the README and each package.
 - The packages are renamed for npm: `@legendui/core`, `@legendui/react` and `@legendui/cli`, whose command is `legendui`, because `legend-ui` was taken and npm turns away names too close to it.
 - `@legendui/core/tokens` ships as JavaScript with type definitions, so any app can import it.
