@@ -4,7 +4,7 @@
   "description": "ESLint and Stylelint rules that enforce the Legend UI rules. Every message says what to do instead.",
   "license": "PolyForm-Shield-1.0.0",
   "author": "Kai Ho",
-  "homepage": "https://github.com/kaishiteru/Legend-UI#readme",
+  "homepage": "https://legendui.pages.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kaishiteru/Legend-UI.git",

@@ -26,4 +26,5 @@ export default { plugins: ['eslint-plugin-legend/stylelint'], rules: recommended
 Created by Kai Ho. Released under the [PolyForm Shield licence 1.0.0](LICENSE): use it in your own products, paid ones
 included, but not to make a product that competes with Legend UI. Keep the LICENSE file with any copy.
 
-Docs and source: https://github.com/kaishiteru/Legend-UI
+Docs: https://legendui.pages.dev
+Source: https://github.com/kaishiteru/Legend-UI

@@ -4,7 +4,7 @@
   "description": "Copy Legend UI components into your app: npx @legendui/cli add button",
   "license": "PolyForm-Shield-1.0.0",
   "author": "Kai Ho",
-  "homepage": "https://github.com/kaishiteru/Legend-UI#readme",
+  "homepage": "https://legendui.pages.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kaishiteru/Legend-UI.git",

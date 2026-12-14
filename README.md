@@ -3,6 +3,8 @@
 A UI kit for tech-focused apps: infrastructure, developer tools, data and AI products. Created by Kai Ho, and free
 to use in your own products under the PolyForm Shield licence.
 
+**Docs:** [legendui.pages.dev](https://legendui.pages.dev)
+
 - **Calm by default.** Colour and chips appear only when something needs doing.
 - **Instrument, not toy.** Tabular numbers, one hidden grid, and the facts first.
 - **Three themes.** Techie (outlined, square, orange), enterprise (filled, quiet, navy in dark) and consumer (filled,

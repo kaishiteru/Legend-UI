@@ -4,6 +4,7 @@ Version 0.1.0, not yet released. One line per change, newest first.
 
 ## 14 December 2026
 
+- The docs site is live at https://legendui.pages.dev, linked from the README and each package.
 - The packages are renamed for npm: `@legendui/core`, `@legendui/react` and `@legendui/cli`, whose command is `legendui`, because `legend-ui` was taken and npm turns away names too close to it.
 - `@legendui/core/tokens` ships as JavaScript with type definitions, so any app can import it.
 - Each package has its own README and links back to the repository.
